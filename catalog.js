@@ -5,7 +5,7 @@ const bundledTitles = new Map(films.map(f => [f.id, f]))
 // Only public catalog fields enter the existing HTML templates.
 function readTitle({id,metadata:m}) {
   if (!Number.isSafeInteger(id) || id<0 || !m || !m.title || !m.creator || !m.type || !m.genre || !m.description || !Number.isInteger(m.year)) throw Error('Invalid title')
-  const f={id,year:m.year,collection:esc(m.collection)}
+  const f={id,year:m.year,collection:esc(m.collection),aliases:esc(m.aliases)}
   for(const k of ['title','creator','genre','type','description','runtime','award']){
     if(m[k]!=null) f[k]=esc(m[k])
   }
@@ -16,6 +16,11 @@ function readTitle({id,metadata:m}) {
   if(!f.source) throw Error('Missing source')
   if(/^art\/[\w.-]+\.(jpg|png|webp|jpeg)$/i.test(m.img)) f.img=m.img
   const local=bundledTitles.get(id)
+  if(local?.title===f.title && local.type==='剧集'){
+    if(local.specials){f.specials=local.specials;f.aliases=local.aliases}
+    if(local.unavailable&&local.source===f.source){delete f.watchUrl;f.unavailable=true}
+    if(local.episodes)f.episodes=local.episodes
+  }
   if(local?.priorSource===f.source){f.source=local.source;f.watchUrl=local.watchUrl}
   if(local?.source!==f.source)return f
   if(local.priorDescription===m.description)f.description=local.description
@@ -29,7 +34,7 @@ async function loadCatalog(){
       headers:{apikey:publishableKey},signal:AbortSignal.timeout(6000)
     })
     if(!response.ok) throw Error('Catalog HTTP '+response.status)
-    const next=(await response.json()).map(readTitle)
+    const next=(await response.json()).filter(t=>t.id!==72||t.metadata.title!=='我是地狱外传：东欧篇').map(readTitle)
     heroes.splice(0,heroes.length,...[...new Set([7,12,0,...next.map(x=>x.id)])].filter(id=>next.some(x=>x.id===id&&x.img)).slice(0,3))
     const ids=new Set(next.map(f=>f.id))
     const sorted=[...new Set([...order.filter(id=>ids.has(id)),...ids])]

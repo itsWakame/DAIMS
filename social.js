@@ -201,7 +201,7 @@ async function act(k,ref){
  await result(rpc('manage',{remove_id:Number(id)}));await loadCatalog();location.hash='admin'
  }
  if(k==='addTitle'&&admin){
- sheet(tx('添加作品','Add title'),fieldSocial('title',tx('片名','Title'))+'<select name="type">'+['短片','电影','剧集'].map(x=>'<option value="'+x+'">'+tr(x)+'</option>').join('')+'</select>'+fieldSocial('creator',tx('创作者','Creator'))+fieldSocial('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+fieldSocial('genre',tx('类型','Genre'))+fieldSocial('source',tx('播放链接','Watch link'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea name="description" required></textarea></label>',async x=>{
+ sheet(tx('添加作品','Add title'),fieldSocial('title',tx('片名','Title'))+'<select name="type">'+['短片','电影','剧集'].map(x=>'<option value="'+x+'">'+tr(x)+'</option>').join('')+'</select>'+fieldSocial('creator',tx('创作者','Creator'))+fieldSocial('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+fieldSocial('genre',tx('类型','Genre'))+fieldSocial('source',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea name="description" required></textarea></label>',async x=>{
  const n=await result(rpc('manage',{entry:{...x,watchUrl:x.source,year:Number(x.year)}}));await loadCatalog();location.hash='film/'+n
  });return
  }

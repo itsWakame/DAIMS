@@ -82,7 +82,7 @@ function decide(k,id){
  await result(rpc('decide',{sid:id,decision:'declined',revised:null,reason:x.body.trim()}))
  })
  const field=(key,label,attrs='')=>fieldSocial(key,label,'value="'+esc(v[key])+'" '+attrs)
- sheet(tx('编辑并收录','Edit & publish'),field('title',tx('片名','Title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+field('genre',tx('题材','Genre'))+field('url',tx('播放地址','Watch URL'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label>',async x=>{
+ sheet(tx('编辑并收录','Edit & publish'),field('title',tx('片名','Title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+field('genre',tx('题材','Genre'))+field('url',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label>',async x=>{
  const {url,...entry}=x
  await result(rpc('decide',{sid:id,decision:'accepted',reason:'',revised:{...entry,source:url,watchUrl:url,year:Number(x.year)}}))
  await loadCatalog()

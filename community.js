@@ -59,7 +59,7 @@ function panel(mode){
  ${field('genre',tx('题材','Genre'))}
  ${field('creator',tx('创作者或团队','Creator or studio'))}
  ${field('year',tx('年份','Year'),'number',4,'min="1900" max="2100"')}
- ${field('url',tx('官方播放地址','Official viewing link'),'url',700,'pattern="https://.+" placeholder="https://"')}
+ ${field('url',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'url',700,'pattern="https://.+" placeholder="https://"')}
  ${field('ai',tx('AI 参与制作的环节','How was AI used?'),'text',350)}
  <label>${tx('简介','Synopsis')}<textarea name="description" required maxlength="1500"></textarea></label>
  <small>${tx('编辑可查看你的邮箱。审核结果会显示在「我的投稿」。','Editors can see your email. Check My submissions for updates.')}</small>

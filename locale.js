@@ -27,7 +27,7 @@ Six AI shorts revisit ancient Chinese myths, from Nüwa repairing the sky to Kua
 On a distant planet, farming robots carry humanity’s hopes for survival. Tom Paton explores generative AI in feature animation.`.split('\n')
 films.forEach(f=>{if(summaries[f.id])dictionary[f.description]=summaries[f.id]})
 Object.assign(dictionary,{'武侠':'Martial arts','AI 全民制作人':'Bilibili AI Creators'});for(const f of films)if(f.en)dictionary[f.description]=f.en
-dictionary['讨论区']='Discuss';dictionary['DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。']='DAIMS is a catalog of AI films, shorts and series from around the world. Find something to watch, keep a viewing diary, rate and review titles, and join discussions with other viewers.'
+dictionary['从第一集看']='Start at episode 1';dictionary['番外']='Special';dictionary['动作']='Action';dictionary['讨论区']='Discuss';dictionary['DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。']='DAIMS is a catalog of AI films, shorts and series from around the world. Find something to watch, keep a viewing diary, rate and review titles, and join discussions with other viewers.'
 const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g')
 const english=s=>s.replace(pattern,k=>dictionary[k]).replace('1 titles ·','1 title ·')
