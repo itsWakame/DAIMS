@@ -34,6 +34,7 @@ async function rate(f,n){
  try{
  const query=api.from('daims_ratings')
  const {error}=votes[f.id]===n?await query.delete().eq('user_id',user.id).eq('title_id',f.id):await query.upsert({user_id:user.id,title_id:f.id,score:n},{onConflict:'user_id,title_id'})
+ if(error?.code==='23503'&&votes[f.id]===n){alert(tx('请先删除自己的评论，再取消评分。','Delete your review before removing your rating.'));return}
  if(error)throw error
  await refresh()
  }catch{alert(tx('评分未保存，请检查网络及作品是否已入库。','Rating failed. Check connectivity and catalog availability.'))}
@@ -42,7 +43,7 @@ async function rate(f,n){
 const dialog=document.createElement('dialog')
 document.body.append(dialog)
 function controls(){
- $('#join').textContent=user?tx('账号','Account'):tx('登录','Sign in')
+ $('#join').textContent=user?tx('个人主页','Profile'):tx('登录','Sign in')
  $('#contribute').textContent=tx('＋ 投稿','＋ Submit')
 }
 let afterLogin=false
@@ -101,12 +102,13 @@ function panel(mode){
  finally{form.querySelector('.primary').disabled=false}
  }
 }
-$('#join').onclick=()=>{afterLogin=false;panel(user?'account':'login')}
+$('#join').onclick=()=>{afterLogin=false;user?location.hash='profile':panel('login')}
 $('#contribute').onclick=()=>panel('submit')
 if(api)api.auth.onAuthStateChange((event,session)=>{
  if(event==='TOKEN_REFRESHED')return
  user=session?.user||null
  votes={}
+ syncIdentity()
  repaint()
  setTimeout(refresh,0)
 })

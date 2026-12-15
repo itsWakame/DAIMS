@@ -49,3 +49,29 @@ img[src="art/21.png"]{object-position:center 75%}
 .grid .cover:is(.c29,.c43):after{content:'DAIMS  /  文字封面';position:absolute;bottom:6%;font:10px monospace;letter-spacing:1px}
 html[lang=en] .grid .cover:is(.c29,.c43):after{content:'DAIMS  /  TITLE CARD'}
 .row .cover:is(.c29,.c43){font-size:10px;padding:5px}
+
+#social{max-width:1080px;margin:auto;overflow-wrap:anywhere}
+#social .line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+#social .heading{justify-content:space-between}
+#social h2{margin:18px 0}
+#social h2 a{font-size:inherit;font-weight:bold;margin:0;color:inherit}
+#social button{padding:8px 14px;font-size:14px}
+#social button.marked{color:var(--hot);background:#fc704724}
+#social button:disabled{opacity:.55;cursor:default}
+#social .push{margin-left:auto}
+.entry{padding:18px 0;border-bottom:1px solid #8884}
+#social p{white-space:pre-wrap;color:inherit;line-height:1.85}
+#social summary{cursor:pointer;color:var(--hot);padding:14px;background:#8881;border-radius:10px}
+.person{display:inline-flex;align-items:center;gap:10px;font-weight:600;overflow-wrap:anywhere;max-width:100%}
+.avatar{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#743728;color:#fff;display:inline-grid;place-items:center;font-style:normal}
+.profile{padding:22px;border-radius:18px;background:linear-gradient(125deg,#f8664224,#86837f0a)}
+.profile .avatar{width:90px;height:90px;font-size:36px}
+.profile h1{font-size:30px;margin:8px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:18px 0}
+.metrics strong{font-size:26px}
+.topic{font-weight:700;font-size:19px}
+select{border:1px solid #8886;background:Canvas;color:CanvasText;border-radius:9px;padding:10px;max-width:100%}
+dialog select{width:100%}dialog textarea{height:160px}
+dialog .person{margin:9px}
+dialog [hidden]{display:none}
+@media(max-width:760px){#social .line{gap:7px}.profile{padding:15px}#social button{padding:8px 10px}.profile .avatar{width:60px;height:60px}.metrics strong{font-size:21px}nav{gap:6px}html[lang=en] nav{font-size:11px}}

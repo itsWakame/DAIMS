@@ -26,8 +26,7 @@ async function loadCatalog(){
     })
     if(!response.ok) throw Error('Catalog HTTP '+response.status)
     const next=(await response.json()).map(readTitle)
-    for(const f of films)if(f.collection&&!next.some(x=>x.id===f.id))next.push(f)
-    if(!heroes.every(id=>next.some(f=>f.id===id && f.img))) throw Error('Incomplete catalog')
+    heroes.splice(0,heroes.length,...[...new Set([7,12,0,...next.map(x=>x.id)])].filter(id=>next.some(x=>x.id===id&&x.img)).slice(0,3))
     const ids=new Set(next.map(f=>f.id))
     const sorted=[...new Set([...order.filter(id=>ids.has(id)),...ids])]
     const draft=$('main textarea')?.value
