@@ -17,3 +17,6 @@
 
 
 右上角可切换中英文与深浅主题，默认中文深色，设置保存在当前浏览器。locale.js 管理英文词典和按作品 ID 排列的英文简介。
+
+## Supabase
+在目标项目 SQL Editor 运行 setup.sql，初始化 22 条公开片目。重复运行跳过已有 ID。只允许前端读取已发布的片目，写入请用后台。catalog.js 通过发布密钥读取，浏览器检查 document.documentElement.dataset.catalog 可见 supabase 或 local。未建表、网络失败或首页精选不完整时回退本地数据。公开仓库的 data.js 和 setup.sql 只应包含公开资料。评分、片单与短评仍在本地。
