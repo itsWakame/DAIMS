@@ -1,6 +1,7 @@
 const project = 'https://jblggacjgnpjqihdtgbl.supabase.co'
 const publishableKey = 'sb_publishable_vXjAX-L1a5s9ctpPOOn39w_wf2w_bml'
 
+const bundledTitles = new Map(films.map(f => [f.id, f]))
 // Only public catalog fields enter the existing HTML templates.
 function readTitle({id,metadata:m}) {
   if (!Number.isSafeInteger(id) || id<0 || !m || !m.title || !m.creator || !m.type || !m.genre || !m.description || !Number.isInteger(m.year)) throw Error('Invalid title')
@@ -14,7 +15,10 @@ function readTitle({id,metadata:m}) {
   }
   if(!f.source) throw Error('Missing source')
   if(/^art\/[\w.-]+\.(jpg|png|webp|jpeg)$/i.test(m.img)) f.img=m.img
-  const local=films.find(x=>x.id===id && x.source===f.source)
+  const local=bundledTitles.get(id)
+  if(local?.priorSource===f.source){f.source=local.source;f.watchUrl=local.watchUrl}
+  if(local?.source!==f.source)return f
+  if(local.priorDescription===m.description)f.description=local.description
   if(!f.img && local?.img) f.img=local.img
   return f
 }

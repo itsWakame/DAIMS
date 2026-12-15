@@ -32,7 +32,7 @@ body+='<p>'+a.length+' 部作品　·　电影节短片按入选年份标记</p>
 else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
 else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+x.creator+' ↗<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
-else body='<p>DAIMS 收录全球使用生成式 AI 创作的电影、短片和剧集。</p><p>B 站条目使用原视频封面。《中国神话》使用公开预告图，Where the Robots Grow 配图来自 <a href="https://scifi.radio/2024/10/22/where-the-robots-grow/">SCIFI.radio ↗</a>。电影节配图来自 <a href="https://aiff.runwayml.com/screening-room">Runway AI Festival ↗</a>，版权归原权利人所有。其他作品使用文字封面。各作品详情可查资料来源。</p><p></p>'
+else body='<p>DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。</p>'
 html='<section><h2>'+title+'</h2>'+body+'</section>'
 }
 main.innerHTML=html

@@ -487,13 +487,14 @@ const films = [
     "genre": "悬疑",
     "creator": "foooga",
     "year": 2026,
-    "description": "从第一幕「拜佛」进入这个原创悬疑恐怖故事。",
-    "en": "A horror mystery opening with an act of worship.",
+    "description": "谢山一行人误入深山禁地，发现当地人供奉的佛像里藏着邪祟。",
+    "en": "Xie Shan and his companions stumble into a forbidden mountain shrine where a spirit inhabits a statue of Buddha.",
     "source": "https://www.bilibili.com/video/BV1TQtB6FErA/",
     "watchUrl": "https://www.bilibili.com/video/BV1TQtB6FErA/",
     "collection": "AI全民制作人",
     "img": "art/32.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/ab127f10e292d7ea6bea3a387a5949ab50ee974e.jpg"
+    "credit": "https://i2.hdslb.com/bfs/archive/ab127f10e292d7ea6bea3a387a5949ab50ee974e.jpg",
+    "priorDescription": "从第一幕「拜佛」进入这个原创悬疑恐怖故事。"
   },
   {
     "id": 33,
@@ -502,13 +503,14 @@ const films = [
     "genre": "惊悚",
     "creator": "九二说YiFan",
     "year": 2026,
-    "description": "九二说YiFan的原创恐怖短剧，收录入口为第一集。",
-    "en": "An original horror series linked from episode one.",
+    "description": "《借相》是一部恐怖短剧。",
+    "en": "A horror series by 九二说YiFan.",
     "source": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
     "watchUrl": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
     "collection": "AI全民制作人",
     "img": "art/33.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/daee742e1091355af44aee2c3ac23977119d9d08.jpg"
+    "credit": "https://i1.hdslb.com/bfs/archive/daee742e1091355af44aee2c3ac23977119d9d08.jpg",
+    "priorDescription": "九二说YiFan的原创恐怖短剧，收录入口为第一集。"
   },
   {
     "id": 34,
@@ -517,13 +519,15 @@ const films = [
     "genre": "惊悚",
     "creator": "方块超会剪",
     "year": 2026,
-    "description": "雨夜怪谈系列，来源链接指向第八集。",
-    "en": "A rainy-night horror anthology. The link opens episode eight.",
-    "source": "https://www.bilibili.com/video/BV1zQeG6REg7/",
-    "watchUrl": "https://www.bilibili.com/video/BV1zQeG6REg7/",
+    "description": "雨夜降临，学校里接连发生怪事。宿管王阿姨的话，到底能信几分？",
+    "en": "Strange things happen on campus after dark. How much of the dorm supervisor’s story can the students believe?",
+    "source": "https://www.bilibili.com/video/BV1XYgw69Epc/",
+    "watchUrl": "https://www.bilibili.com/video/BV1XYgw69Epc/",
     "collection": "AI全民制作人",
     "img": "art/34.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/65ebafa435fa9cab71a0e33ae4d20673ccaff0a1.jpg"
+    "credit": "https://i2.hdslb.com/bfs/archive/b791e90f2f91676204e21ab2e4affd8a333d5964.jpg",
+    "priorDescription": "雨夜怪谈系列，来源链接指向第八集。",
+    "priorSource": "https://www.bilibili.com/video/BV1zQeG6REg7/"
   },
   {
     "id": 35,
@@ -532,13 +536,14 @@ const films = [
     "genre": "惊悚",
     "creator": "4Bの叁贰号",
     "year": 2026,
-    "description": "微恐系列作品，来源为第二话。",
-    "en": "A short-form horror series linked from chapter two.",
+    "description": "踏过村口的桥，怪事接踵而至。",
+    "en": "Trouble begins on the bridge into the village.",
     "source": "https://www.bilibili.com/video/BV1XVM36rEmq/",
     "watchUrl": "https://www.bilibili.com/video/BV1XVM36rEmq/",
     "collection": "AI全民制作人",
     "img": "art/35.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/b07adf6dfc22da03ca0d0558af12bfbcd7214372.jpg"
+    "credit": "https://i0.hdslb.com/bfs/archive/b07adf6dfc22da03ca0d0558af12bfbcd7214372.jpg",
+    "priorDescription": "微恐系列作品，来源为第二话。"
   },
   {
     "id": 36,
@@ -637,13 +642,14 @@ const films = [
     "genre": "奇幻",
     "creator": "增文居士",
     "year": 2026,
-    "description": "以女儿国一章重访西游故事，链接为上篇。",
-    "en": "A return to the Kingdom of Women in Journey to the West, part one.",
+    "description": "唐僧师徒西行途中来到女儿国。",
+    "en": "On their journey west, the pilgrims reach the Kingdom of Women.",
     "source": "https://www.bilibili.com/video/BV1877G6cERF/",
     "watchUrl": "https://www.bilibili.com/video/BV1877G6cERF/",
     "collection": "AI全民制作人",
     "img": "art/42.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/2d3eee6f9fc93de7c9a68b99d113afb1916d149a.jpg"
+    "credit": "https://i0.hdslb.com/bfs/archive/2d3eee6f9fc93de7c9a68b99d113afb1916d149a.jpg",
+    "priorDescription": "以女儿国一章重访西游故事，链接为上篇。"
   },
   {
     "id": 43,
@@ -652,11 +658,12 @@ const films = [
     "genre": "奇幻",
     "creator": "林中梦AI",
     "year": 2026,
-    "description": "将特摄与西游题材结合，链接为第二集「同行」。",
-    "en": "A tokusatsu take on Journey to the West, linked from episode two.",
+    "description": "用特摄风格重讲西游故事。",
+    "en": "A tokusatsu retelling of Journey to the West.",
     "source": "https://www.bilibili.com/video/BV1Pq866NES8/",
     "watchUrl": "https://www.bilibili.com/video/BV1Pq866NES8/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "priorDescription": "将特摄与西游题材结合，链接为第二集「同行」。"
   },
   {
     "id": 44,
@@ -680,13 +687,14 @@ const films = [
     "genre": "科幻",
     "creator": "艺一111",
     "year": 2026,
-    "description": "艺一111的末日题材原创故事，链接为第一集。",
-    "en": "An original end-of-the-world story, starting with episode one.",
+    "description": "地球成了斗兽场，所有生灵都被迫参战。",
+    "en": "Earth becomes an arena where every living creature must fight.",
     "source": "https://www.bilibili.com/video/BV1yG8j6PERJ/",
     "watchUrl": "https://www.bilibili.com/video/BV1yG8j6PERJ/",
     "collection": "AI全民制作人",
     "img": "art/45.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/12f500a21a023bd0ac349d8cbf1401b36d59c792.jpg"
+    "credit": "https://i0.hdslb.com/bfs/archive/12f500a21a023bd0ac349d8cbf1401b36d59c792.jpg",
+    "priorDescription": "艺一111的末日题材原创故事，链接为第一集。"
   },
   {
     "id": 46,
@@ -710,13 +718,15 @@ const films = [
     "genre": "科幻",
     "creator": "华萧AIGC",
     "year": 2026,
-    "description": "极寒环境下的末日故事，入口为第三季第三集。",
-    "en": "An apocalypse in extreme cold, linked from season three, episode three.",
-    "source": "https://www.bilibili.com/video/BV1WVb96NEUd/",
-    "watchUrl": "https://www.bilibili.com/video/BV1WVb96NEUd/",
+    "description": "全球陷入极寒，幸存者在冰雪中寻找生路。",
+    "en": "Survivors struggle to stay alive as the world freezes over.",
+    "source": "https://www.bilibili.com/video/BV1MpVY6CEPE/",
+    "watchUrl": "https://www.bilibili.com/video/BV1MpVY6CEPE/",
     "collection": "AI全民制作人",
     "img": "art/47.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/3afed7e54b305d42ad82df4a7df266c0fec22be3.jpg"
+    "credit": "https://i2.hdslb.com/bfs/archive/ec52704342c1abd365c72c4196fa8ab677b1a154.jpg",
+    "priorDescription": "极寒环境下的末日故事，入口为第三季第三集。",
+    "priorSource": "https://www.bilibili.com/video/BV1WVb96NEUd/"
   },
   {
     "id": 48,
@@ -740,12 +750,14 @@ const films = [
     "genre": "悬疑",
     "creator": "方块超会剪",
     "year": 2026,
-    "description": "以校园怪谈为线索的系列悬疑剧，入口为第二集。",
-    "en": "A school mystery series linked from episode two.",
-    "source": "https://www.bilibili.com/video/BV1zyhW6EEZV/",
-    "watchUrl": "https://www.bilibili.com/video/BV1zyhW6EEZV/",
+    "description": "大学建在三千米的高空，学生们要怎样才能毕业？",
+    "en": "How do you graduate from a university three thousand meters above the ground?",
+    "source": "https://www.bilibili.com/video/BV1yFev6fEhb/",
+    "watchUrl": "https://www.bilibili.com/video/BV1yFev6fEhb/",
     "collection": "AI全民制作人",
     "img": "art/49.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/412f6a9cb31a417b4cea69606df081902cc30a7f.jpg"
+    "credit": "https://i2.hdslb.com/bfs/archive/3748260b48eb2dc4a7705831c1ad03489758e928.jpg",
+    "priorDescription": "以校园怪谈为线索的系列悬疑剧，入口为第二集。",
+    "priorSource": "https://www.bilibili.com/video/BV1zyhW6EEZV/"
   }
 ]
