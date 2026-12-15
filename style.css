@@ -91,7 +91,6 @@ dialog form textarea,.light dialog form textarea{resize:vertical;min-height:140p
 dialog form textarea.tall,.light dialog form textarea.tall{height:52dvh}
 dialog form :is(input,textarea,select):focus,.light dialog form :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px #fc70471c}
 dialog form :is(input,textarea)::placeholder{color:var(--mid);opacity:.72}
-dialog form .otp{font:600 23px monospace;text-align:center;letter-spacing:.28em}
 dialog .writebar{display:flex;justify-content:space-between;align-items:center;color:var(--mid);font-size:12px;margin:6px 0 14px}
 dialog .writebar button,.light dialog .writebar button{border:0;background:none;color:var(--mid);font-size:13px;padding:5px;margin:0}
 dialog form>.primary{margin-top:12px;padding:12px 23px}

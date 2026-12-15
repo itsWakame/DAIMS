@@ -94,10 +94,10 @@ function panel(mode){
  form.hidden=true
  msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ↗</a>';mountSocial()
  }else{
- const {data,error}=signup?await api.auth.signUp({...item,options:{emailRedirectTo:location.protocol==='https:'?location.origin+location.pathname:undefined}}):await api.auth.signInWithPassword(item)
- if(error?.code==='email_not_confirmed'){codePanel(item.email);return}
+ const {data,error}=signup?await api.auth.signUp({...item,options:{emailRedirectTo:confirmationRedirect()}}):await api.auth.signInWithPassword(item)
+ if(error?.code==='email_not_confirmed'){linkPanel(item.email,false);return}
  if(error)throw error
- if(!data.session){nextCodeAt=Date.now()+60000;codePanel(item.email);return}
+ if(!data.session){linkPanel(item.email,true);return}
  user=data.user
  if(afterLogin){afterLogin=false;panel('submit')}else dialog.close()
  }
@@ -110,6 +110,7 @@ $('#contribute').onclick=()=>panel('submit')
 if(api)api.auth.onAuthStateChange((event,session)=>{
  if(event==='TOKEN_REFRESHED')return
  user=session?.user||null
+ if(user&&dialog.open&&dialog.querySelector("#resend"))dialog.close()
  votes={}
  syncIdentity()
  repaint()

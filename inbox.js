@@ -1,4 +1,5 @@
-let inbox=new Map(),nextCodeAt=0
+let inbox=new Map()
+const linkTimers=new Map()
 function editTools(form,action){
  const primary=form.querySelector('.primary')
  if(primary&&action)primary.textContent=action
@@ -20,36 +21,37 @@ function editTools(form,action){
  bar.append(count,expand);area.after(bar)
  }
 }
-function codePanel(email){
- dialog.innerHTML=`<button id="close">×</button><h2>${tx('验证邮箱','Verify email')}</h2><p>${esc(email)}</p><form>
- <label>${tx('邮箱验证码','Email code')}<input class="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" name="token" required></label>
- <button class="primary">${tx('验证并登录','Verify and sign in')}</button>
- <button type="button" id="resend"></button></form><small role="status"></small>`
- const form=dialog.querySelector('form'),msg=dialog.querySelector('[role=status]'),btn=$('#resend')
+function confirmationRedirect(){
+ return location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://itswakame.github.io/DAIMS/'
+}
+function linkPanel(email,requested){
+ const key=email.toLowerCase()
+ if(requested)linkTimers.set(key,Date.now()+60000)
+ dialog.innerHTML='<button id="close" aria-label="Close">×</button><h2>'+tx('验证邮箱','Verify your email')+'</h2><strong></strong><p></p><button class="primary" id="resend"></button> <button id="back">'+tx('返回登录','Sign in')+'</button><small role="status"></small>'
+ dialog.querySelector('strong').textContent=email
+ dialog.querySelector('p').textContent=requested?tx('请打开注册邮件，点击「验证邮箱」返回 DAIMS。','Open the confirmation email and click Verify email to return to DAIMS.'):tx('邮箱尚未验证。请打开之前的确认邮件，或重新发送验证链接。','Open your previous confirmation email or request a new link.')
+ const btn=$('#resend'), msg=dialog.querySelector('[role=status]')
  $('#close').onclick=()=>dialog.close()
- const tick=()=>{
- if(!btn.isConnected||!dialog.open)return
- const wait=Math.ceil((nextCodeAt-Date.now())/1000)
- btn.disabled=wait>0
- btn.textContent=tx('重新发送','Resend')+(wait>0?' '+wait+'s':'')
- if(wait>0)setTimeout(tick,1000)
+ $('#back').onclick=()=>{panel('login');dialog.querySelector('[name=email]').value=email}
+ function tick(){
+   if(!btn.isConnected||!dialog.open)return
+   const wait=Math.ceil(((linkTimers.get(key)||0)-Date.now())/1000)
+   btn.disabled=wait>0
+   btn.textContent=tx('重新发送链接','Resend link')+(wait>0?' · '+wait+'s':'')
+   if(wait>0)setTimeout(tick,1000)
  }
- tick();form.elements.token.focus()
+ tick()
  btn.onclick=async()=>{
- btn.disabled=true
- const {error}=await api.auth.resend({type:'signup',email})
- msg.textContent=error?error.message:tx('验证码已发送','Code sent')
- nextCodeAt=Date.now()+60000;tick()
- }
- form.onsubmit=async e=>{
- e.preventDefault()
- const send=form.querySelector('.primary')
- send.disabled=true
- const {data,error}=await api.auth.verifyOtp({email,token:form.elements.token.value.trim(),type:'email'})
- send.disabled=false
- if(error||!data.session){msg.textContent=tx('验证码错误或已过期','Invalid or expired code');return}
- user=data.user
- if(afterLogin){afterLogin=false;panel('submit')}else dialog.close()
+   btn.disabled=true
+   msg.textContent=tx('发送中…','Sending…')
+   try{
+     const {error}=await api.auth.resend({type:'signup',email,options:{emailRedirectTo:confirmationRedirect()}})
+     if(error)throw error
+     linkTimers.set(key,Date.now()+60000)
+     msg.textContent=tx('已请求重发，请检查收件箱和垃圾邮件。','Request received. Check your inbox and spam folder.')
+   }catch(e){
+     msg.textContent=e.status===429?tx('邮件发送已达限额，请稍后再试。','Email limit reached. Try again later.'):e.message
+   }finally{tick()}
  }
 }
 async function submissions(manage,state){
