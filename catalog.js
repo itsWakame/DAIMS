@@ -4,7 +4,7 @@ const publishableKey = 'sb_publishable_vXjAX-L1a5s9ctpPOOn39w_wf2w_bml'
 // Only public catalog fields enter the existing HTML templates.
 function readTitle({id,metadata:m}) {
   if (!Number.isSafeInteger(id) || id<0 || !m || !m.title || !m.creator || !m.type || !m.genre || !m.description || !Number.isInteger(m.year)) throw Error('Invalid title')
-  const f={id,year:m.year}
+  const f={id,year:m.year,collection:esc(m.collection)}
   for(const k of ['title','creator','genre','type','description','runtime','award']){
     if(m[k]!=null) f[k]=esc(m[k])
   }
@@ -24,18 +24,18 @@ async function loadCatalog(){
     })
     if(!response.ok) throw Error('Catalog HTTP '+response.status)
     const next=(await response.json()).map(readTitle)
+    for(const f of films)if(f.collection&&!next.some(x=>x.id===f.id))next.push(f)
     if(!heroes.every(id=>next.some(f=>f.id===id && f.img))) throw Error('Incomplete catalog')
     const ids=new Set(next.map(f=>f.id))
     const sorted=[...new Set([...order.filter(id=>ids.has(id)),...ids])]
-    const draft=$('textarea')?.value
+    const draft=$('main textarea')?.value
     films.splice(0,films.length,...next)
     order.splice(0,order.length,...sorted)
     for(const f of films) if(summaries[f.id])dictionary[f.description]=summaries[f.id]
     document.documentElement.dataset.catalog='supabase'
     if(document.activeElement?.tagName!=='TEXTAREA'){
       render()
-      if(draft!=null && $('textarea'))$('textarea').value=draft
+      if(draft!=null && $('main textarea'))$('main textarea').value=draft
     }
   }catch(error){console.warn('DAIMS: using bundled catalog',error.message)}
 }
-loadCatalog()

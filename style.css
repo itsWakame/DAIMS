@@ -21,3 +21,23 @@ header{gap:2vw}nav{gap:2vw}.prefs{display:flex;gap:5px}.prefs button{padding:0;w
 @media(max-width:760px){header{gap:7px}.prefs{gap:3px}.prefs button{width:32px;height:32px}.mine{font-size:0;gap:0}input{width:clamp(60px,26vw,180px)}.light .hero:after{background:linear-gradient(0deg,#121416 42%,transparent 90%)}html[lang=en] .hero{height:610px}html[lang=en] .meta{line-height:1.6}html[lang=en] h2{font-size:18px}h2 a{white-space:nowrap}.row div{overflow-wrap:anywhere}}
 @media(max-width:365px){.logo{font-size:24px}input{width:19vw}.actions{gap:5px}.actions>*{font-size:13px}}
 @media(max-width:400px){.logo{font-size:23px}input{width:20vw}}@media(max-width:345px){input{width:15vw}}
+.community{display:flex;gap:6px;align-items:center}
+.community button{font-size:14px;padding:9px 12px;white-space:nowrap}
+header{gap:1.4vw}
+header input{width:11vw}
+dialog{width:min(460px,94vw);border:1px solid #8884;border-radius:18px;background:#17191e;color:#eee;padding:28px;max-height:90vh}
+dialog::backdrop{background:#060811b0;backdrop-filter:blur(6px)}
+dialog label{display:block;background:none;border:0;padding:0;font-size:14px;margin:14px 0}
+dialog input,dialog select,dialog textarea{display:block;padding:11px;border:1px solid #8886;background:#8881;border-radius:7px;font:inherit;width:100%;margin-top:6px;color:inherit;outline-color:coral}
+dialog input:focus{outline:1px solid coral}
+dialog button{margin:5px 5px 0 0}
+dialog [role=status]{overflow-wrap:anywhere;color:inherit}
+#close{float:right;padding:4px 11px;font-size:20px;margin:0}
+.light dialog{background:white;color:#24252a}
+.cover{font-size:clamp(14px,1.5vw,24px);padding:6%;overflow:hidden;overflow-wrap:anywhere}
+.row .cover{padding:6px;flex-shrink:0}
+article:nth-child(3n) .cover{background:linear-gradient(140deg,#162431,#296269)}
+article:nth-child(3n+1) .cover{background:linear-gradient(120deg,#41223c,#92505e)}
+@media(max-width:1150px){header{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}nav{order:6;width:100%;justify-content:space-evenly}header input{width:24vw}}
+@media(max-width:650px){header{gap:6px}header label{order:4;width:100%;padding:6px 12px}header input{width:85%}.mine{margin-left:auto}.community button{padding:7px 6px;font-size:12px}.prefs button{width:28px}.row .cover{font-size:10px}.cover{font-size:14px}}
+

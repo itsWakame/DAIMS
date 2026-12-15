@@ -29,6 +29,7 @@ After seventeen years underground, people return to the surface. What awaits the
 Six AI shorts revisit ancient Chinese myths, from Nüwa repairing the sky to Kuafu chasing the sun, through the lens of modern life.
 On a distant planet, farming robots carry humanity’s hopes for survival. Tom Paton explores generative AI in feature animation.`.split('\n')
 films.forEach(f=>{if(summaries[f.id])dictionary[f.description]=summaries[f.id]})
+Object.assign(dictionary,{'武侠':'Martial arts','AI 全民制作人':'Bilibili AI Creators','电影节配图来自':'Festival artwork from','评分同步至云端，短评保存在本机':'Ratings sync online. Reviews stay on this device.','个人片单和短评保存在此浏览器，账号评分同步至云端。':'Lists and reviews stay in this browser. Account ratings sync online.'});for(const f of films)if(f.en)dictionary[f.description]=f.en
 const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g')
 const english=s=>s.replace(pattern,k=>dictionary[k]).replace('1 titles ·','1 title ·')
@@ -58,14 +59,14 @@ function localize(){
  while(walk.nextNode())if(walk.currentNode.parentNode.tagName!=='TEXTAREA')walk.currentNode.nodeValue=english(walk.currentNode.nodeValue)
  root.querySelectorAll('[aria-label]').forEach(x=>x.setAttribute('aria-label',english(x.getAttribute('aria-label'))))
  }
- if(document.querySelector('textarea'))document.querySelector('textarea').placeholder=english(document.querySelector('textarea').placeholder)
+ if(document.querySelector('main textarea'))document.querySelector('main textarea').placeholder=english(document.querySelector('main textarea').placeholder)
 }
 header.addEventListener('click',e=>{
  const id=e.target.id
  if(!['lang','theme'].includes(id))return
- const draft=document.querySelector('textarea')?.value
+ const draft=document.querySelector('main textarea')?.value
  if(id==='lang')en=!en;else light=!light
  try{localStorage.aimsLang=en?'en':'zh';localStorage.aimsTheme=light?'light':'dark'}catch{}
  render()
- if(draft!=null)document.querySelector('textarea').value=draft
+ if(draft!=null)document.querySelector('main textarea').value=draft
 })
