@@ -56,12 +56,13 @@ function panel(mode){
  else if(submit)html=`<h2>${tx('投稿条目','Submit a title')}</h2><form>
  ${field('title',tx('作品名称','Title'))}
  <label>${tx('作品类型','Format')}<select name="type">${['短片','电影','剧集'].map(k=>'<option value="'+k+'">'+tr(k)+'</option>').join('')}</select></label>
+ ${field('genre',tx('题材','Genre'))}
  ${field('creator',tx('创作者或团队','Creator or studio'))}
  ${field('year',tx('年份','Year'),'number',4,'min="1900" max="2100"')}
  ${field('url',tx('官方播放地址','Official viewing link'),'url',700,'pattern="https://.+" placeholder="https://"')}
  ${field('ai',tx('AI 参与制作的环节','How was AI used?'),'text',350)}
  <label>${tx('简介','Synopsis')}<textarea name="description" required maxlength="1500"></textarea></label>
- <small>${tx('资料和账号邮箱将交给编辑人工审核，便于邮件回复。不会自动公开。','Your entry and email go to the editor for review and reply. Nothing is published automatically.')}</small>
+ <small>${tx('编辑可查看你的邮箱。审核结果会显示在「我的投稿」。','Editors can see your email. Check My submissions for updates.')}</small>
  <button class="primary">${tx('提交审核','Submit for review')}</button></form>`
  else html=`<h2>${signup?tx('邮箱注册','Create account'):tx('邮箱登录','Sign in')}</h2>
  ${afterLogin?'<p>'+tx('请先登录后投稿','Sign in to submit a title')+'</p>':''}
@@ -79,6 +80,7 @@ function panel(mode){
  }
  if(!submit)$('#switch').onclick=()=>panel(signup?'login':'signup')
  const form=dialog.querySelector('form'),msg=dialog.querySelector('[role=status]')
+ editTools(form)
  form.onsubmit=async e=>{
  e.preventDefault()
  const item=Object.fromEntries(new FormData(form))
@@ -90,11 +92,12 @@ function panel(mode){
  const {data,error}=await api.rpc('daims_submit',{item})
  if(error)throw error
  form.hidden=true
- msg.textContent=tx('已保存，待人工审核。','Saved for review. ')+(data.queued?tx('邮件已排队。','Email queued. '):tx('邮件未排队，编辑可在后台查阅。','Email unavailable. Entry saved in the review queue. '))+data.id
+ msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ↗</a>';mountSocial()
  }else{
  const {data,error}=signup?await api.auth.signUp({...item,options:{emailRedirectTo:location.protocol==='https:'?location.origin+location.pathname:undefined}}):await api.auth.signInWithPassword(item)
+ if(error?.code==='email_not_confirmed'){codePanel(item.email);return}
  if(error)throw error
- if(!data.session){form.reset();msg.textContent=tx('请检查邮箱并点击验证链接，再回来登录。','Check your email to confirm, then sign in.');return}
+ if(!data.session){nextCodeAt=Date.now()+60000;codePanel(item.email);return}
  user=data.user
  if(afterLogin){afterLogin=false;panel('submit')}else dialog.close()
  }

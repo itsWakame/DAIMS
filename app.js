@@ -18,7 +18,7 @@ function render(){
 let [p,id]=location.hash.slice(1).split('/');p=p||'home'
 $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'+(p==k?'on':'')+'">'+v+'</a>').join('')
 let a=order.map(find),f=find(id),html=''
-if(['board','thread','profile','members','admin'].includes(p))html='<section id="social"></section>'
+if(['board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
 else if(p==='film'&&!f)html='<section>404</section>'
 else if(p=='home')html=(heroes.length?hero(find(heroes[slide])):'')+section('精选作品','library',grid(a.slice(0,8)))+section('AI 全民制作人','library',grid(films.filter(x=>x.collection).slice(0,4)))+section('电影节获奖作品','rank',rows(films.filter(x=>x.award).slice(0,3)))+section('长片与剧集','library',grid(films.filter(x=>x.type!=='短片')))
 else if(p=='film'&&f)html=detail(f)

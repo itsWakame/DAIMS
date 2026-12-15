@@ -75,3 +75,40 @@ dialog select{width:100%}dialog textarea{height:160px}
 dialog .person{margin:9px}
 dialog [hidden]{display:none}
 @media(max-width:760px){#social .line{gap:7px}.profile{padding:15px}#social button{padding:8px 10px}.profile .avatar{width:60px;height:60px}.metrics strong{font-size:21px}nav{gap:6px}html[lang=en] nav{font-size:11px}}
+
+/* Forms and review desk */
+body{--paper:#171a1e;--ink:#f4f4f5;--mid:#a9adb6;--well:#101215;--rule:#858b972f;--accent:#ff7659}
+.light body{--paper:#fff;--ink:#191b22;--mid:#555d69;--well:#f6f7f9;--rule:#26304c22;--accent:#b43215}
+dialog,.light dialog{background:var(--paper);color:var(--ink);width:min(485px,94vw);padding:30px;border-radius:22px;border:1px solid var(--rule);box-shadow:0 28px 100px #0005;max-height:90dvh;scrollbar-width:thin}
+dialog:has(textarea){width:min(680px,95vw)}
+dialog::backdrop{background:#050911a6;backdrop-filter:blur(9px)}
+dialog h2{font-size:23px;letter-spacing:-.03em;margin:3px 0 22px}
+dialog h2:before{display:none}
+dialog #close{height:32px;width:32px;padding:0;border-radius:50%;margin:0;color:var(--ink);background:var(--well);border:1px solid var(--rule)}
+dialog form label,.light dialog form label{display:block;font:500 14px/1.6 "Segoe UI","Microsoft Yahei",sans-serif;background:none;color:var(--mid);margin:14px 0;padding:0;border:0}
+dialog form :is(input,select,textarea),.light dialog form :is(input,select,textarea){box-sizing:border-box;width:100%;background:var(--well);color:var(--ink);border:1px solid var(--rule);font:400 16px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;border-radius:11px;padding:11px 14px;margin:6px 0 0;transition:border-color .15s}
+dialog form textarea,.light dialog form textarea{resize:vertical;min-height:140px;height:clamp(175px,28vh,340px);padding:17px 19px;line-height:1.85;display:block;scrollbar-width:thin}
+dialog form textarea.tall,.light dialog form textarea.tall{height:52dvh}
+dialog form :is(input,textarea,select):focus,.light dialog form :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px #fc70471c}
+dialog form :is(input,textarea)::placeholder{color:var(--mid);opacity:.72}
+dialog form .otp{font:600 23px monospace;text-align:center;letter-spacing:.28em}
+dialog .writebar{display:flex;justify-content:space-between;align-items:center;color:var(--mid);font-size:12px;margin:6px 0 14px}
+dialog .writebar button,.light dialog .writebar button{border:0;background:none;color:var(--mid);font-size:13px;padding:5px;margin:0}
+dialog form>.primary{margin-top:12px;padding:12px 23px}
+dialog form button:disabled{opacity:.5;cursor:default}
+dialog [role=status]:empty{display:none}
+dialog [role=status]{color:var(--accent)}
+dialog form:has([name=year]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+dialog form:has([name=year])>*{grid-column:1/-1;margin:0!important}
+dialog form:has([name=year])>label:has([name=type],[name=year],[name=creator],[name=genre]){grid-column:auto}
+dialog form[hidden]{display:none!important}
+.states{display:flex;gap:8px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.states a{padding:12px;color:var(--mid);font-size:14px}
+.states .current{color:var(--accent);border-bottom:2px solid}
+.submission{padding:24px;margin:15px 0;background:var(--paper);border-radius:18px;border:1px solid var(--rule)}
+.submission h3{font-size:23px;margin:12px 0}.submission a{color:var(--accent)}
+.submission blockquote{border-left:3px solid var(--hot);margin:14px 0;padding:8px 16px;color:var(--mid)}
+#social .entry{padding:22px 0}#social .entry p{font-size:16px}
+#social .entry .line button{border-radius:18px}
+@media(max-width:650px){dialog,.light dialog{padding:20px}.community button{font-size:11px;padding:7px 4px}header{gap:4px}.states a{padding:10px 5px;font-size:12px}.submission{padding:16px}dialog form:has([name=year]){gap:9px}}
+@media(max-width:389px){header .mine{display:none}header .prefs{margin-left:auto}header .logo{font-size:22px}header label{order:4}}

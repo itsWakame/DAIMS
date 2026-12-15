@@ -11,3 +11,9 @@
 ## 规则
 
 个人资料、关注关系、评分历史、评论和讨论公开。旧的本地文字记录不会自动发布。每个账号对每部作品有一条可编辑的评论，发布前需要评分并选择剧透状态。已有评论时，需先删除评论再取消评分。每人对他人每条评论可投一票，再点取消，反向改票。最热按票数总和降序，同票按时间倒序。全站讨论和作品讨论独立，进入话题后可回复。
+
+## 投稿与验证码
+
+已安装 social.sql 的项目，在 Supabase SQL Editor 执行 moderation.sql。新项目按 setup.sql → social.sql → moderation.sql 的顺序执行。投稿入口在顶栏，自己的记录在个人主页 → 我的投稿，管理员在个人主页 → 管理投稿（#moderate）处理待审内容。
+
+在 Supabase Authentication → Email Templates → Confirm signup 中，用 confirm-signup.html 全部内容替换邮件正文，保存并保持 Confirm email 开启。邮箱密码注册后在网页内输入验证码，普通登录仍用密码。旧邮件不会变成验证码，可从未验证账号的登录页进入重发流程。公开注册需为项目配置可对外发信的 SMTP。

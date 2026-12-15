@@ -72,7 +72,7 @@ async function profilePage(id){
  return `<div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)}</h1><p>${esc(p.bio)}</p></div></div>
  <div class="line">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}${action}</div></div>
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
- <div class="line">${self&&admin?button('addTitle',tx('＋ 添加作品','＋ Add title'),'','primary')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ↗</a>':''}<a href="#members">${tx('找人','Find members')} ↗</a></div>
+ <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ↗</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ↗</a> '+button('addTitle',tx('＋ 添加作品','＋ Add title'),'','primary')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ↗</a>':''}<a href="#members">${tx('找人','Find members')} ↗</a></div>
  <h3>${tx('评价历史','Activity')}</h3>
  ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>★ '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}`
 }
@@ -107,7 +107,8 @@ function mountSocial(){
  const list=await many(()=>tbl('profiles').select('*').order('nickname').order('id'))
  html='<h2>'+tx('用户','Members')+'</h2><div class="people">'+list.map(person).join('')+'</div>'
  }
- if(p==='admin')html=admin?button('addTitle',tx('添加作品','Add title'),'','primary')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
+ if(p==='moderate'||p==='submissions')html=await submissions(p==='moderate',id)
+ if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ↗</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
  if(epoch===socialEpoch)root.innerHTML=html
  })().catch(err=>{if(epoch===socialEpoch){root.innerHTML='<p>'+tx('暂时无法加载','Unavailable')+'</p>'+(me()&&p==='profile'?button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):'');console.warn(err.message)}})
 }
@@ -129,6 +130,7 @@ function sheet(title,fields,save){
  }catch(err){dialog.querySelector('[role=status]').textContent=err.message}
  finally{b.disabled=false}
  }
+ editTools(form,form.querySelector('[name=body]')?tx('提交','Submit'):tx('保存','Save'))
  return form
 }
 async function resizeAvatar(file){
@@ -151,6 +153,8 @@ async function act(k,ref){
  return
  }
  if(!me()){afterLogin=false;panel('login');return}
+ if(k==='submit')return panel('submit')
+ if(admin&&['accept','return'].includes(k))return decide(k,id)
  if(k==='logout'){await result(api.auth.signOut({scope:'local'}));location.hash='home';return}
  if(k==='password'){
  sheet(tx('修改密码','Change password'),fieldSocial('pass',tx('新密码','New password'),'type="password" minlength="8" autocomplete="new-password"')+fieldSocial('again',tx('确认新密码','Confirm password'),'type="password" minlength="8" autocomplete="new-password"'),async x=>{
