@@ -30,6 +30,7 @@ Six AI shorts revisit ancient Chinese myths, from Nüwa repairing the sky to Kua
 On a distant planet, farming robots carry humanity’s hopes for survival. Tom Paton explores generative AI in feature animation.`.split('\n')
 films.forEach(f=>{if(summaries[f.id])dictionary[f.description]=summaries[f.id]})
 Object.assign(dictionary,{'武侠':'Martial arts','AI 全民制作人':'Bilibili AI Creators','电影节配图来自':'Festival artwork from','评分同步至云端，短评保存在本机':'Ratings sync online. Reviews stay on this device.','个人片单和短评保存在此浏览器，账号评分同步至云端。':'Lists and reviews stay in this browser. Account ratings sync online.'});for(const f of films)if(f.en)dictionary[f.description]=f.en
+dictionary['B 站条目使用原视频封面。《中国神话》使用公开预告图，Where the Robots Grow 配图来自']='Bilibili artwork comes from the original videos. Chinese Mythology uses a preview still. Where the Robots Grow artwork via ';
 const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g')
 const english=s=>s.replace(pattern,k=>dictionary[k]).replace('1 titles ·','1 title ·')

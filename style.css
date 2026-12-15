@@ -41,3 +41,11 @@ article:nth-child(3n+1) .cover{background:linear-gradient(120deg,#41223c,#92505e
 @media(max-width:1150px){header{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}nav{order:6;width:100%;justify-content:space-evenly}header input{width:24vw}}
 @media(max-width:650px){header{gap:6px}header label{order:4;width:100%;padding:6px 12px}header input{width:85%}.mine{margin-left:auto}.community button{padding:7px 6px;font-size:12px}.prefs button{width:28px}.row .cover{font-size:10px}.cover{font-size:14px}}
 
+
+img[src="art/21.png"]{object-position:center 75%}
+.cover.c29,.cover.c43{position:relative;font:700 clamp(14px,1.6vw,24px) Georgia,serif;padding:8%;letter-spacing:.04em}
+.cover.c29{background:radial-gradient(ellipse at 50% 140%,#081627 40%,#95d5ed 41%,#254469 43%,#071122 68%)!important}
+.cover.c43{background:radial-gradient(circle at 72% 100%,#ca5839 0 30%,transparent 30.5%),linear-gradient(135deg,#130d18,#62392e)!important}
+.grid .cover:is(.c29,.c43):after{content:'DAIMS  /  文字封面';position:absolute;bottom:6%;font:10px monospace;letter-spacing:1px}
+html[lang=en] .grid .cover:is(.c29,.c43):after{content:'DAIMS  /  TITLE CARD'}
+.row .cover:is(.c29,.c43){font-size:10px;padding:5px}

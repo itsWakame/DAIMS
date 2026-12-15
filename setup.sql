@@ -330,7 +330,9 @@ from jsonb_array_elements($films$
       "尝百草"
     ],
     "description": "六集 AI 微短剧从女娲补天、夸父逐日等古老传说出发，让神话意象与当代生活相遇。",
-    "source": "https://www.ithome.com/0/757/470.htm"
+    "source": "https://www.ithome.com/0/757/470.htm",
+    "img": "art/20.jpg",
+    "credit": "https://img.ithome.com/newsuploadfiles/2024/3/f03fc8b6-ff3e-4f46-9779-48bc7643924d.jpg"
   },
   {
     "id": 21,
@@ -340,7 +342,9 @@ from jsonb_array_elements($films$
     "type": "电影",
     "genre": "科幻",
     "description": "在遥远的星球上，耕作机器人肩负着人类延续的希望。Tom Paton 以生成式 AI 探索长篇动画制作。",
-    "source": "https://www.linkedin.com/posts/tompatonfilm_where-the-robots-grow-released-two-years-activity-7513220505353568256-h40x"
+    "source": "https://www.linkedin.com/posts/tompatonfilm_where-the-robots-grow-released-two-years-activity-7513220505353568256-h40x",
+    "img": "art/21.png",
+    "credit": "https://scifi.radio/wp-content/uploads/2024/10/21.10.2024_18.09.34_REC.png"
   },
   {
     "id": 22,
@@ -353,7 +357,9 @@ from jsonb_array_elements($films$
     "en": "A glimpse of 2026 through the eyes of people in 1949.",
     "source": "https://www.bilibili.com/video/BV1UnYF6eErv/",
     "watchUrl": "https://www.bilibili.com/video/BV1UnYF6eErv/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/22.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/d825c63f7ef2776a81fc6fb5a2ab9dc638f48792.jpg"
   },
   {
     "id": 23,
@@ -366,7 +372,9 @@ from jsonb_array_elements($films$
     "en": "A 68-minute science fiction feature created over five months.",
     "source": "https://www.bilibili.com/video/BV18GW76hEdg/",
     "watchUrl": "https://www.bilibili.com/video/BV18GW76hEdg/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/23.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/b752fa1c07f460e004c54947ace018153eb2f7b6.jpg"
   },
   {
     "id": 24,
@@ -379,7 +387,9 @@ from jsonb_array_elements($films$
     "en": "A victim of plagiarism must still save the world.",
     "source": "https://www.bilibili.com/video/BV1xv496AEBE/",
     "watchUrl": "https://www.bilibili.com/video/BV1xv496AEBE/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/24.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/dcefb36bc26ab79e5990013b8ed6f7480dffc27b.jpg"
   },
   {
     "id": 25,
@@ -392,7 +402,9 @@ from jsonb_array_elements($films$
     "en": "An original AI thriller series by Bilibili creator 幻熊.",
     "source": "https://www.bilibili.com/video/BV1VeaP6EE6D/",
     "watchUrl": "https://www.bilibili.com/video/BV1VeaP6EE6D/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/25.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/b75855577441df6cee2269573fb205df62babb16.jpg"
   },
   {
     "id": 26,
@@ -405,7 +417,9 @@ from jsonb_array_elements($films$
     "en": "A reflection on death and reunion.",
     "source": "https://www.bilibili.com/video/BV1Q4ht6jE9A/",
     "watchUrl": "https://www.bilibili.com/video/BV1Q4ht6jE9A/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/26.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/aa075083c73ef2311d0c629f65d83d3a93b364c5.jpg"
   },
   {
     "id": 27,
@@ -418,7 +432,9 @@ from jsonb_array_elements($films$
     "en": "A modern guide to rituals for departing souls.",
     "source": "https://www.bilibili.com/video/BV1Z4M26mEBq/",
     "watchUrl": "https://www.bilibili.com/video/BV1Z4M26mEBq/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/27.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/3698148f5d18b2f4665167fef175f2b1868471b1.jpg"
   },
   {
     "id": 28,
@@ -431,7 +447,9 @@ from jsonb_array_elements($films$
     "en": "An independent martial arts short by 柯克明.",
     "source": "https://www.bilibili.com/video/BV1pF4k6tEQb/",
     "watchUrl": "https://www.bilibili.com/video/BV1pF4k6tEQb/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/28.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/86159fc0fde81271265327c6dbc90371c407de76.jpg"
   },
   {
     "id": 29,
@@ -457,7 +475,9 @@ from jsonb_array_elements($films$
     "en": "A nonlinear look at the Cold War and the first human spaceflight.",
     "source": "https://www.bilibili.com/video/BV1praT6gEWp/",
     "watchUrl": "https://www.bilibili.com/video/BV1praT6gEWp/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/30.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/2090ec2e76dd85e4271c984fe16b7416f063b09b.jpg"
   },
   {
     "id": 31,
@@ -470,7 +490,9 @@ from jsonb_array_elements($films$
     "en": "A care robot offers a window into digital society.",
     "source": "https://www.bilibili.com/video/BV1QG816dEwc/",
     "watchUrl": "https://www.bilibili.com/video/BV1QG816dEwc/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/31.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/2d86783805cc1519cd29751d18c0d7494d978fef.jpg"
   },
   {
     "id": 32,
@@ -483,7 +505,9 @@ from jsonb_array_elements($films$
     "en": "A horror mystery opening with an act of worship.",
     "source": "https://www.bilibili.com/video/BV1TQtB6FErA/",
     "watchUrl": "https://www.bilibili.com/video/BV1TQtB6FErA/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/32.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/ab127f10e292d7ea6bea3a387a5949ab50ee974e.jpg"
   },
   {
     "id": 33,
@@ -496,7 +520,9 @@ from jsonb_array_elements($films$
     "en": "An original horror series linked from episode one.",
     "source": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
     "watchUrl": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/33.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/daee742e1091355af44aee2c3ac23977119d9d08.jpg"
   },
   {
     "id": 34,
@@ -509,7 +535,9 @@ from jsonb_array_elements($films$
     "en": "A rainy-night horror anthology. The link opens episode eight.",
     "source": "https://www.bilibili.com/video/BV1zQeG6REg7/",
     "watchUrl": "https://www.bilibili.com/video/BV1zQeG6REg7/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/34.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/65ebafa435fa9cab71a0e33ae4d20673ccaff0a1.jpg"
   },
   {
     "id": 35,
@@ -522,7 +550,9 @@ from jsonb_array_elements($films$
     "en": "A short-form horror series linked from chapter two.",
     "source": "https://www.bilibili.com/video/BV1XVM36rEmq/",
     "watchUrl": "https://www.bilibili.com/video/BV1XVM36rEmq/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/35.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/b07adf6dfc22da03ca0d0558af12bfbcd7214372.jpg"
   },
   {
     "id": 36,
@@ -535,7 +565,9 @@ from jsonb_array_elements($films$
     "en": "Who defines reality in the age of AI?",
     "source": "https://www.bilibili.com/video/BV1wnw3zxEnv/",
     "watchUrl": "https://www.bilibili.com/video/BV1wnw3zxEnv/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/36.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/45b8a5aed81e1483771fa92660dacc77d8631af9.jpg"
   },
   {
     "id": 37,
@@ -548,7 +580,9 @@ from jsonb_array_elements($films$
     "en": "An original AI martial arts series.",
     "source": "https://www.bilibili.com/video/BV16oaw69E43/",
     "watchUrl": "https://www.bilibili.com/video/BV16oaw69E43/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/37.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/94ac587f9b945fa378cf231f9450f024e4f9b70a.jpg"
   },
   {
     "id": 38,
@@ -561,7 +595,9 @@ from jsonb_array_elements($films$
     "en": "A dramatic short by 韩同学slowly.",
     "source": "https://www.bilibili.com/video/BV1woMy6HE85/",
     "watchUrl": "https://www.bilibili.com/video/BV1woMy6HE85/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/38.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/340802c9d7e7861e4f3e97454e287d21e2dbfc10.jpg"
   },
   {
     "id": 39,
@@ -574,7 +610,9 @@ from jsonb_array_elements($films$
     "en": "An exchange student from the East enters a school of magic.",
     "source": "https://www.bilibili.com/video/BV1xhtA6oEvs/",
     "watchUrl": "https://www.bilibili.com/video/BV1xhtA6oEvs/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/39.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/8ca126cd4f92ba5bdc5c6ad49f60e746e2f4b27d.jpg"
   },
   {
     "id": 40,
@@ -587,7 +625,9 @@ from jsonb_array_elements($films$
     "en": "Generative imagery meets the texture of 1970s martial arts cinema.",
     "source": "https://www.bilibili.com/video/BV11cKz6qEPF/",
     "watchUrl": "https://www.bilibili.com/video/BV11cKz6qEPF/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/40.jpg",
+    "credit": "https://i1.hdslb.com/bfs/archive/36aee9e7692814489b59bdd55c0ecade057a5f5b.jpg"
   },
   {
     "id": 41,
@@ -600,7 +640,9 @@ from jsonb_array_elements($films$
     "en": "Everyday life in a cultivation sect.",
     "source": "https://www.bilibili.com/video/BV1SQtb6MEwh/",
     "watchUrl": "https://www.bilibili.com/video/BV1SQtb6MEwh/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/41.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/16ded6e8db79d829409bd9e69c4afb73ee677689.jpg"
   },
   {
     "id": 42,
@@ -613,7 +655,9 @@ from jsonb_array_elements($films$
     "en": "A return to the Kingdom of Women in Journey to the West, part one.",
     "source": "https://www.bilibili.com/video/BV1877G6cERF/",
     "watchUrl": "https://www.bilibili.com/video/BV1877G6cERF/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/42.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/2d3eee6f9fc93de7c9a68b99d113afb1916d149a.jpg"
   },
   {
     "id": 43,
@@ -639,7 +683,9 @@ from jsonb_array_elements($films$
     "en": "A fresh start amid a zombie crisis.",
     "source": "https://www.bilibili.com/video/BV1AXHK6mEN9/",
     "watchUrl": "https://www.bilibili.com/video/BV1AXHK6mEN9/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/44.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/61e1c94045c612d1a0d0c7cd2bbd3a429d105347.jpg"
   },
   {
     "id": 45,
@@ -652,7 +698,9 @@ from jsonb_array_elements($films$
     "en": "An original end-of-the-world story, starting with episode one.",
     "source": "https://www.bilibili.com/video/BV1yG8j6PERJ/",
     "watchUrl": "https://www.bilibili.com/video/BV1yG8j6PERJ/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/45.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/12f500a21a023bd0ac349d8cbf1401b36d59c792.jpg"
   },
   {
     "id": 46,
@@ -665,7 +713,9 @@ from jsonb_array_elements($films$
     "en": "An original short exploring the idea of a third death.",
     "source": "https://www.bilibili.com/video/BV1SBet6SEGf/",
     "watchUrl": "https://www.bilibili.com/video/BV1SBet6SEGf/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/46.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/d645226956b3ba6e7828fb5cf773307e8b293ada.jpg"
   },
   {
     "id": 47,
@@ -678,7 +728,9 @@ from jsonb_array_elements($films$
     "en": "An apocalypse in extreme cold, linked from season three, episode three.",
     "source": "https://www.bilibili.com/video/BV1WVb96NEUd/",
     "watchUrl": "https://www.bilibili.com/video/BV1WVb96NEUd/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/47.jpg",
+    "credit": "https://i2.hdslb.com/bfs/archive/3afed7e54b305d42ad82df4a7df266c0fec22be3.jpg"
   },
   {
     "id": 48,
@@ -691,7 +743,9 @@ from jsonb_array_elements($films$
     "en": "Travel memories unfold like pages in a book.",
     "source": "https://www.bilibili.com/video/BV1Kp3E68Ed2/",
     "watchUrl": "https://www.bilibili.com/video/BV1Kp3E68Ed2/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/48.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/2f55481e9a9beabe56f6345f121792462039be7c.jpg"
   },
   {
     "id": 49,
@@ -704,11 +758,16 @@ from jsonb_array_elements($films$
     "en": "A school mystery series linked from episode two.",
     "source": "https://www.bilibili.com/video/BV1zyhW6EEZV/",
     "watchUrl": "https://www.bilibili.com/video/BV1zyhW6EEZV/",
-    "collection": "AI全民制作人"
+    "collection": "AI全民制作人",
+    "img": "art/49.jpg",
+    "credit": "https://i0.hdslb.com/bfs/archive/412f6a9cb31a417b4cea69606df081902cc30a7f.jpg"
   }
 ]
 $films$::jsonb) as entries(film)
-on conflict (id) do nothing;
+on conflict (id) do update
+set metadata = daims_titles.metadata || jsonb_build_object('img',excluded.metadata->>'img','credit',excluded.metadata->>'credit')
+where daims_titles.metadata->>'source'=excluded.metadata->>'source'
+and coalesce(daims_titles.metadata->>'img','')='' and excluded.metadata ? 'img';
 
 
 create table if not exists public.daims_ratings(

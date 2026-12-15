@@ -14,6 +14,8 @@ function readTitle({id,metadata:m}) {
   }
   if(!f.source) throw Error('Missing source')
   if(/^art\/[\w.-]+\.(jpg|png|webp|jpeg)$/i.test(m.img)) f.img=m.img
+  const local=films.find(x=>x.id===id && x.source===f.source)
+  if(!f.img && local?.img) f.img=local.img
   return f
 }
 async function loadCatalog(){

@@ -5,7 +5,7 @@ try{db=JSON.parse(localStorage.aims1||'{}')}catch{}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const get=f=>({...db[f.id],score:votes[f.id]}),find=id=>films.find(x=>x.id==id),meta=f=>[f.type,f.genre,f.runtime].filter(Boolean).join('　·　')
 function save(f,obj){db[f.id]={...db[f.id],...obj};try{localStorage.aims1=JSON.stringify(db)}catch{alert(tr('浏览器未允许存储，本次更改仅在当前页面有效。'))}}
-function art(f){return f.img?'<img src="'+f.img+'" alt="">':'<div class="cover c'+f.id+'">'+f.title+'</div>'}
+function art(f){return f.img?'<img loading="lazy" src="'+f.img+'" alt="">':'<div class="cover c'+f.id+'">'+f.title+'</div>'}
 function card(f){return `<article><a href="#film/${f.id}">${art(f)}<strong>${f.title}</strong><small>${f.year} · ${f.type} · ${f.genre} 　${summary(f)}</small></a><button class="plus" data-add="${f.id}" aria-label="切换片单">${get(f).status?'✓':'＋'}</button></article>`}
 const grid=a=>a.length?'<div class="grid">'+a.map(card).join('')+'</div>':'<p class="empty">这里暂时没有作品。　<a href="#library" onclick="resetFilters()">浏览全部作品 ↗</a></p>'
 function hero(f){return `<div class="hero h${f.id}" style="--pic:url('${f.img}')"><div class="copy"><b>✦　DAIMS 精选</b><h1>${f.title}</h1><div class="meta">${f.year}　 /　 ${meta(f)}　 /　 ${f.creator}</div><p>${f.description}</p><div class="actions"><a class="primary" href="#film/${f.id}">查看详情　↗</a><button data-add="${f.id}">${get(f).status?'✓ 已加入':'＋ 加入片单'}</button></div></div><aside><em>0${slide+1}</em> / 03　<button data-step="-1" aria-label="上一部">←</button><button data-step="1" aria-label="下一部">→</button></aside></div>`}
@@ -30,7 +30,7 @@ body+='<p>'+a.length+' 部作品　·　电影节短片按入选年份标记</p>
 else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
 else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+x.creator+' ↗<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
-else body='<p>DAIMS 收录全球使用生成式 AI 创作的电影、短片和剧集。首批资料以 Runway AI Festival 放映室为主，入选年份不一定是首映年份。题材和中文简介由本站整理，未确认的制作模型及地区暂不标注。</p><p>电影节配图来自 <a href="https://aiff.runwayml.com/screening-room">Runway AI Festival ↗</a>，版权归原权利人所有。其他作品使用文字封面。各作品详情可查资料来源。</p><p>个人片单和短评保存在此浏览器，账号评分同步至云端。</p>'
+else body='<p>DAIMS 收录全球使用生成式 AI 创作的电影、短片和剧集。首批资料以 Runway AI Festival 放映室为主，入选年份不一定是首映年份。题材和中文简介由本站整理，未确认的制作模型及地区暂不标注。</p><p>B 站条目使用原视频封面。《中国神话》使用公开预告图，Where the Robots Grow 配图来自 <a href="https://scifi.radio/2024/10/22/where-the-robots-grow/">SCIFI.radio ↗</a>。电影节配图来自 <a href="https://aiff.runwayml.com/screening-room">Runway AI Festival ↗</a>，版权归原权利人所有。其他作品使用文字封面。各作品详情可查资料来源。</p><p>个人片单和短评保存在此浏览器，账号评分同步至云端。</p>'
 html='<section><h2>'+title+'</h2>'+body+'</section>'
 }
 main.innerHTML=html
