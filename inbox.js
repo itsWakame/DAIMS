@@ -11,11 +11,11 @@ function editTools(form,action){
  area.addEventListener('input',update);update()
  const expand=document.createElement('button')
  expand.type='button'
- expand.textContent=tx('⤢ 展开','⤢ Expand')
+ expand.innerHTML=icon('expand')+tx(' 展开',' Expand')
  expand.onclick=e=>{
  e.preventDefault()
  const wide=area.classList.toggle('tall')
- expand.textContent=wide?tx('收起','Collapse'):tx('⤢ 展开','⤢ Expand')
+ expand.innerHTML=wide?tx('收起','Collapse'):icon('expand')+tx(' 展开',' Expand')
  area.focus()
  }
  bar.append(count,expand);area.after(bar)
@@ -27,7 +27,7 @@ function confirmationRedirect(){
 function linkPanel(email,requested){
  const key=email.toLowerCase()
  if(requested)linkTimers.set(key,Date.now()+60000)
- dialog.innerHTML='<button id="close" aria-label="Close">×</button><h2>'+tx('验证邮箱','Verify your email')+'</h2><strong></strong><p></p><button class="primary" id="resend"></button> <button id="back">'+tx('返回登录','Sign in')+'</button><small role="status"></small>'
+ dialog.innerHTML='<button id="close" aria-label="Close">' +icon('close')+ '</button><h2>'+tx('验证邮箱','Verify your email')+'</h2><strong></strong><p></p><button class="primary" id="resend"></button> <button id="back">'+tx('返回登录','Sign in')+'</button><small role="status"></small>'
  dialog.querySelector('strong').textContent=email
  dialog.querySelector('p').textContent=requested?tx('请打开注册邮件，点击「验证邮箱」返回 DAIMS。','Open the confirmation email and click Verify email to return to DAIMS.'):tx('邮箱尚未验证。请打开之前的确认邮件，或重新发送验证链接。','Open your previous confirmation email or request a new link.')
  const btn=$('#resend'), msg=dialog.querySelector('[role=status]')
@@ -65,13 +65,13 @@ async function submissions(manage,state){
  return manage?q:q.eq('user_id',me())
  })
  inbox=new Map(items.map(x=>[x.id,x]))
- return '<div class="line heading"><h2>'+ (manage?tx('管理投稿','Review submissions'):tx('我的投稿','My submissions'))+'</h2>'+ (manage?'<a href="#admin">'+tx('管理作品','Catalog')+' ↗</a>':button('submit',tx('＋ 投稿','＋ Submit'),'','primary'))+'</div><div class="states">'+Object.entries(labels).map(([k,v])=>'<a class="'+(k===state?'current':'')+'" href="#'+page+'/'+k+'">'+v+' '+items.filter(i=>i.status===k).length+'</a>').join('')+'</div>'+
+ return '<div class="line heading"><h2>'+ (manage?tx('管理投稿','Review submissions'):tx('我的投稿','My submissions'))+'</h2>'+ (manage?'<a href="#admin">'+tx('管理作品','Catalog')+' ' +icon('open')+ '</a>':button('submit',icon('add')+tx(' 投稿',' Submit'),'','primary'))+'</div><div class="states">'+Object.entries(labels).map(([k,v])=>'<a class="'+(k===state?'current':'')+'" href="#'+page+'/'+k+'">'+v+' '+items.filter(i=>i.status===k).length+'</a>').join('')+'</div>'+
  (items.filter(x=>x.status===state).map(x=>{
  const v=x.entry
  return `<article class="submission"><small>${dateOf(x.created_at)}　·　${esc(v.year)}　·　${esc(tr(v.type))}　·　${esc(v.genre)}</small>
  <h3>${esc(v.title)}</h3><div>${esc(v.creator)}</div>
  <p>${esc(v.description)}</p><p>AI　${esc(v.ai)}</p>
- ${/^https:\/\//.test(v.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(v.url)+'">'+tx('查看原片','Watch')+' ↗</a>':''}
+ ${/^https:\/\//.test(v.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(v.url)+'">'+tx('查看原片','Watch')+' ' +icon('open')+ '</a>':''}
  ${manage?'<small>'+esc(x.email)+'</small>':''}
  ${x.note?'<blockquote>'+esc(x.note)+'</blockquote>':''}
  ${x.published_id?titleLink(x.published_id):''}
@@ -84,7 +84,7 @@ function decide(k,id){
  await result(rpc('decide',{sid:id,decision:'declined',revised:null,reason:x.body.trim()}))
  })
  const field=(key,label,attrs='')=>fieldSocial(key,label,'value="'+esc(v[key])+'" '+attrs)
- sheet(tx('编辑并收录','Edit & publish'),field('title',tx('片名','Title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+field('genre',tx('题材','Genre'))+field('url',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label>',async x=>{
+ sheet(tx('编辑并收录','Edit & publish'),field('title',tx('原名','Original title'))+field('zh',tx('中文名','Chinese title'))+field('englishTitle',tx('英文名','English title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+field('genre',tx('题材','Genre'))+field('url',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'type="url" pattern="https://.+"')+'<label>'+tx('中文简介','Chinese synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label><label>'+tx('英文简介','English synopsis')+'<textarea required name="en"></textarea></label>',async x=>{
  const {url,...entry}=x
  await result(rpc('decide',{sid:id,decision:'accepted',reason:'',revised:{...entry,source:url,watchUrl:url,year:Number(x.year)}}))
  await loadCatalog()

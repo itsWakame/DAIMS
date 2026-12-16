@@ -42,8 +42,8 @@ let shownReviews=new Map()
 function review(c,profile){
  shownReviews.set(c.id,c)
  const own=c.author===me()
- return `<div class="entry"><div class="line">${profile?titleLink(c.title_id):person(c.profile)} <b>★ ${c.score}</b><small>${dateOf(c.created_at)}</small></div>${withBody(c)}
- <div class="line">${[1,-1].map(n=>button('vote',(n===1?'▲ ':'▼ ')+(n===1?c.ups:c.downs),c.id+':'+n,c.mine===n?'marked':'')).join('')}
+ return `<div class="entry"><div class="line">${profile?titleLink(c.title_id):person(c.profile)} <b>${icon('star')} ${c.score}</b><small>${dateOf(c.created_at)}</small></div>${withBody(c)}
+ <div class="line">${[1,-1].map(n=>button('vote',(icon(n===1?'up':'down')+' ')+(n===1?c.ups:c.downs),c.id+':'+n,c.mine===n?'marked':'')).join('')}
  ${own?button('edit',tx('编辑','Edit'),c.id):''}${own||admin?button('remove',tx('删除','Delete'),c.id):''}</div></div>`
 }
 async function filmSocial(f){
@@ -51,7 +51,7 @@ async function filmSocial(f){
  const authors=await people(data.map(c=>c.author))
  const own=data.find(c=>c.author===me())
  const write=own?button('edit',tx('编辑评论','Edit review'),own.id):votes[f.id]?button('write',tx('写评论','Review'),f.id,'primary'):me()?tx('评分后可评论','Rate to review'):button('login',tx('登录评分','Sign in to rate'))
- return `<div class="line heading"><h2>${tx('评论','Reviews')} · ${data.length}</h2><a href="#board/${f.id}">${tx('作品讨论区','Discussion')} ↗</a>${admin?button('retire',tx('下架作品','Remove title'),f.id):''}</div>
+ return `<div class="line heading"><h2>${tx('评论','Reviews')} · ${data.length}</h2>${admin?button('modify',tx('编辑作品','Edit title'),f.id):''}${admin?button('retire',tx('下架作品','Remove title'),f.id):''}</div>
  <div class="line">${button('hot',tx('最热','Top'),'',hot?'marked':'')}${button('new',tx('最新','Latest'),'',hot?'':'marked')}<div class="push">${write}</div></div>
  ${data.map(c=>review({...c,profile:authors.get(c.author)})).join('')||'<p>'+tx('还没有评论','No reviews yet')+'</p>'}`
 }
@@ -72,48 +72,48 @@ async function profilePage(id){
  return `<div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)}</h1><p>${esc(p.bio)}</p></div></div>
  <div class="line">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}${action}</div></div>
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
- <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ↗</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ↗</a> '+button('addTitle',tx('＋ 添加作品','＋ Add title'),'','primary')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ↗</a>':''}<a href="#members">${tx('找人','Find members')} ↗</a></div>
+ <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ' +icon('open')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ' +icon('open')+ '</a>':''}<a href="#members">${tx('找人','Find members')} ' +icon('open')+ '</a></div>
  <h3>${tx('评价历史','Activity')}</h3>
- ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>★ '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}`
+ ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}`
 }
 async function board(id){
  const f=id&&find(id)
  if(id&&!f)return '404'
- const items=await many(()=>{let req=tbl('posts').select('id,subject,parent,author,created_at').order('created_at',{ascending:false});return f?req.eq('title_id',f.id):req.is('title_id',null)})
+ const items=await many(()=>{let req=tbl('posts').select('id,subject,parent,author,created_at,title_id').order('created_at',{ascending:false});return f?req.eq('title_id',f.id):req})
  const roots=items.filter(t=>!t.parent),accounts=await people(roots.map(t=>t.author))
- return `<div class="line heading"><h2>${f?titleLink(f.id):tx('全站讨论','Discussions')}</h2>${button('topic',tx('＋ 发起讨论','＋ New topic'),id||'','primary')}</div>
- <select id="scope"><option value="">${tx('全站讨论','Global')}</option>${films.map(x=>'<option value="'+x.id+'" '+(x===f?'selected':'')+'>'+x.title+'</option>').join('')}</select>
- ${roots.map(t=>'<div class="entry"><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+' · '+items.filter(x=>x.parent===t.id).length+tx(' 回复',' replies')+'</small></div></div>').join('')||'<p>'+tx('还没有话题','No topics yet')+'</p>'}`
+ return `<div class="line heading"><h2>${f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions')}</h2>${button('topic',f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic'),id||'','primary')}</div>
+
+ ${roots.map(t=>'<div class="entry"><small>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</small><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+' · '+items.filter(x=>x.parent===t.id).length+tx(' 回复',' replies')+'</small></div></div>').join('')||'<p>'+tx('还没有话题','No topics yet')+'</p>'}`
 }
 async function thread(id){
  const root=await result(tbl('posts').select('*').eq('id',id).is('parent',null).single())
  const replies=await many(()=>tbl('posts').select('*').eq('parent',id).order('created_at'))
  const posts=[root,...replies],accounts=await people(posts.map(t=>t.author))
- return '<a href="#board/'+(root.title_id??'')+'">← '+((root.title_id==null?null:find(root.title_id)?.title)||tx('全站讨论','Global'))+'</a><h2>'+esc(root.subject)+'</h2>'+posts.map(t=>'<div class="entry"><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+'</small></div><p>'+esc(t.body)+'</p></div>').join('')+button('reply',tx('回复','Reply'),root.id+':'+(root.title_id??''),'primary')
+ return '<a href="#'+(root.title_id==null?'board':'film/'+root.title_id)+'">' +icon('back')+ ' '+((root.title_id==null?null:find(root.title_id)?.title)||tx('全站讨论','Global'))+'</a><h2>'+esc(root.subject)+'</h2>'+posts.map(t=>'<div class="entry"><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+'</small></div><p>'+esc(t.body)+'</p></div>').join('')+button('reply',tx('回复','Reply'),root.id+':'+(root.title_id??''),'primary')
 }
 function mountSocial(){
  const root=$('#social'),epoch=++socialEpoch
  if(!root)return
  const [p,id]=location.hash.slice(1).split('/')
  shownReviews=new Map()
- root.textContent='…'
+ root.textContent=tx('加载中','Loading')
  ;(async()=>{
  let html=''
- if(p==='film')html=await filmSocial(find(id))
+ if(p==='film'){const blocks=await Promise.allSettled([filmSocial(find(id)),board(id)]);html=blocks.map(x=>x.status==='fulfilled'?x.value:'<p>'+tx('暂时无法加载','Unavailable')+'</p>').join('<hr>')}
  if(p==='profile')html=await profilePage(id)
- if(p==='board')html=await board(id)
+ if(p==='board')html=await board()
  if(p==='thread')html=await thread(id)
  if(p==='members'){
  const list=await many(()=>tbl('profiles').select('*').order('nickname').order('id'))
  html='<h2>'+tx('用户','Members')+'</h2><div class="people">'+list.map(person).join('')+'</div>'
  }
  if(p==='moderate'||p==='submissions')html=await submissions(p==='moderate',id)
- if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ↗</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
+ if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
  if(epoch===socialEpoch)root.innerHTML=html
  })().catch(err=>{if(epoch===socialEpoch){root.innerHTML='<p>'+tx('暂时无法加载','Unavailable')+'</p>'+(me()&&p==='profile'?button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):'');console.warn(err.message)}})
 }
 function sheet(title,fields,save){
- dialog.innerHTML='<button id="close" type="button">×</button><h2>'+title+'</h2><form>'+fields+(save?'<button class="primary">'+tx('确认','Confirm')+'</button>':'')+'</form><p role="status"></p>'
+ dialog.innerHTML='<button id="close" aria-label="Close" type="button">' +icon('close')+ '</button><h2>'+title+'</h2><form>'+fields+(save?'<button class="primary">'+tx('确认','Confirm')+'</button>':'')+'</form><p role="status"></p>'
  dialog.querySelector('#close').onclick=()=>dialog.close()
  if(!dialog.open)dialog.showModal()
  const form=dialog.querySelector('form')
@@ -191,7 +191,7 @@ async function act(k,ref){
  }
  if(k==='remove'&&confirm(tx('删除这条评论？','Delete this review?')))await result(tbl('reviews').delete().eq('id',id))
  if(k==='topic'||k==='reply'){
- const reply=k==='reply',scope=reply?extra:id
+ const reply=k==='reply',scope=reply?extra:(location.hash.startsWith('#film/')?String(find(location.hash.split('/')[1]).id):'')
  sheet(reply?tx('回复','Reply'):tx('发起讨论','New topic'),(reply?'':fieldSocial('subject',tx('标题','Subject'),'maxlength="160"'))+textBox(),async x=>{
  const row=await result(tbl('posts').insert({...x,parent:reply?id:null,title_id:scope===''?null:Number(scope)}).select('id').single())
  if(!reply)location.hash='thread/'+row.id
@@ -200,11 +200,7 @@ async function act(k,ref){
  if(k==='retire'&&admin&&confirm(tx('从片库下架此作品？','Remove this title from the catalog?'))){
  await result(rpc('manage',{remove_id:Number(id)}));await loadCatalog();location.hash='admin'
  }
- if(k==='addTitle'&&admin){
- sheet(tx('添加作品','Add title'),fieldSocial('title',tx('片名','Title'))+'<select name="type">'+['短片','电影','剧集'].map(x=>'<option value="'+x+'">'+tr(x)+'</option>').join('')+'</select>'+fieldSocial('creator',tx('创作者','Creator'))+fieldSocial('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+fieldSocial('genre',tx('类型','Genre'))+fieldSocial('source',tx('播放地址（剧集请填第一集）','Watch URL (episode 1 for series)'),'type="url" pattern="https://.+"')+'<label>'+tx('简介','Synopsis')+'<textarea name="description" required></textarea></label>',async x=>{
- const n=await result(rpc('manage',{entry:{...x,watchUrl:x.source,year:Number(x.year)}}));await loadCatalog();location.hash='film/'+n
- });return
- }
+ if(admin&&(k==='modify'||k==='addTitle'))return editCatalog(k==='modify'?find(id):null)
  mountSocial()
 }
 main.addEventListener('click',async e=>{
@@ -215,6 +211,6 @@ main.addEventListener('click',async e=>{
  catch(err){alert(err.message)}
  finally{b.disabled=false}
 })
-main.addEventListener('change',e=>{if(e.target.id==='scope')location.hash='board/'+e.target.value})
+
 document.addEventListener('click',e=>{if(e.target.closest('dialog a'))dialog.close()})
 window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close()})

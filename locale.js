@@ -27,7 +27,7 @@ Six AI shorts revisit ancient Chinese myths, from Nüwa repairing the sky to Kua
 On a distant planet, farming robots carry humanity’s hopes for survival. Tom Paton explores generative AI in feature animation.`.split('\n')
 films.forEach(f=>{if(summaries[f.id])dictionary[f.description]=summaries[f.id]})
 Object.assign(dictionary,{'武侠':'Martial arts','AI 全民制作人':'Bilibili AI Creators'});for(const f of films)if(f.en)dictionary[f.description]=f.en
-dictionary['从第一集看']='Start at episode 1';dictionary['番外']='Special';dictionary['本期选片']='In focus';dictionary['动作']='Action';dictionary['讨论区']='Discuss';dictionary['DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。']='DAIMS is a catalog of AI films, shorts and series from around the world. Find something to watch, keep a viewing diary, rate and review titles, and join discussions with other viewers.'
+dictionary['从第一集看']='Start at episode 1';dictionary['番外']='Special';dictionary['本期选片']='In focus';dictionary['动作']='Action';Object.assign(dictionary,{'一等奖':'First Prize','Grand Prix':'Grand Prix','评论':'Reviews','评分':'Rating'});dictionary['讨论区']='Discuss';dictionary['DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。']='DAIMS is a catalog of AI films, shorts and series from around the world. Find something to watch, keep a viewing diary, rate and review titles, and join discussions with other viewers.'
 const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g')
 const english=s=>s.replace(pattern,k=>dictionary[k]).replace('1 titles ·','1 title ·')
@@ -40,13 +40,13 @@ function localize(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.documentElement.classList.toggle('light',light)
  document.querySelector('.mine').lastChild.nodeValue=tr('我的片单')
- footer.innerHTML=tr(footerCN)
+ footer.innerHTML=tr(footerCN);footer.querySelector('a').insertAdjacentHTML('beforeend',icon('open'))
  input.placeholder=tr('搜索作品、创作者')
  input.setAttribute('aria-label',en?'Search':'搜索')
  const lang=document.querySelector('#lang'),theme=document.querySelector('#theme')
  lang.textContent=en?'中文':'EN'
  lang.title=en?'切换至中文':'Switch to English'
- theme.textContent=light?'☾':'☀'
+ theme.innerHTML=icon(light?'moon':'sun')
  theme.title=en?(light?'Dark mode':'Light mode'):(light?'深色模式':'浅色模式')
  theme.setAttribute('aria-label',theme.title)
  document.querySelectorAll('[data-key],[data-status]').forEach(b=>b.dataset.value=b.textContent)
@@ -60,7 +60,7 @@ function localize(){
  if(document.querySelector('main textarea'))document.querySelector('main textarea').placeholder=english(document.querySelector('main textarea').placeholder)
 }
 header.addEventListener('click',e=>{
- const id=e.target.id
+ const id=e.target.closest('button')?.id
  if(!['lang','theme'].includes(id))return
  const draft=document.querySelector('main textarea')?.value
  if(id==='lang')en=!en;else light=!light

@@ -8,7 +8,7 @@ function repaint(){
 }
 function summary(f){
  const x=stats[f.id]
- return x?'★ '+Number(x.average).toFixed(1)+' · '+x.votes+tx(' 人评分',' ratings'):online?tx('暂无评分','Unrated'):tx('评分暂不可用','Ratings unavailable')
+ return x?icon('star')+' '+Number(x.average).toFixed(1)+' · '+x.votes+tx(' 人评分',' ratings'):online?tx('暂无评分','Unrated'):tx('评分暂不可用','Ratings unavailable')
 }
 function topChart(a){
  const type=filter.kind||'短片'
@@ -44,7 +44,7 @@ const dialog=document.createElement('dialog')
 document.body.append(dialog)
 function controls(){
  $('#join').textContent=user?tx('个人主页','Profile'):tx('登录','Sign in')
- $('#contribute').textContent=tx('＋ 投稿','＋ Submit')
+ $('#contribute').innerHTML=icon('add')+tx(' 投稿',' Submit')
 }
 let afterLogin=false
 function panel(mode){
@@ -70,7 +70,7 @@ function panel(mode){
  ${field('password',tx('密码','Password'),'password',128,signup?'minlength="8" autocomplete="new-password"':'autocomplete="current-password"')}
  <button class="primary">${signup?tx('注册','Sign up'):tx('登录','Sign in')}</button>
  <button type="button" id="switch">${signup?tx('已有账号','Sign in instead'):tx('注册账号','Create account')}</button></form>`
- dialog.innerHTML='<button id="close" aria-label="Close">×</button>'+html+'<small role="status"></small>'
+ dialog.innerHTML='<button id="close" aria-label="Close">' +icon('close')+ '</button>'+html+'<small role="status"></small>'
  if(!dialog.open)dialog.showModal()
  dialog.querySelector('#close').onclick=()=>dialog.close()
  if(mode==='account'){
@@ -92,7 +92,7 @@ function panel(mode){
  const {data,error}=await api.rpc('daims_submit',{item})
  if(error)throw error
  form.hidden=true
- msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ↗</a>';mountSocial()
+ msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ' +icon('open')+ '</a>';mountSocial()
  }else{
  const {data,error}=signup?await api.auth.signUp({...item,options:{emailRedirectTo:confirmationRedirect()}}):await api.auth.signInWithPassword(item)
  if(error?.code==='email_not_confirmed'){linkPanel(item.email,false);return}

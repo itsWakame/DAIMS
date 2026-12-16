@@ -233,3 +233,26 @@ dialog form[hidden]{display:none!important}
  .grid small{font-size:11px}
 }
 @media(max-width:355px){header{flex-wrap:wrap}.prefs{margin-left:auto}.mine{margin-left:auto}.community{margin-left:auto}}
+
+.glyph{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.17em;flex:none;pointer-events:none}
+#theme .glyph,#close .glyph{width:18px;height:18px}
+.guide{margin:32px 0;min-width:0}
+.guide h2{gap:14px;flex-wrap:wrap}
+.guide h2 small{color:var(--mid);font-size:14px;font-weight:500;letter-spacing:0}
+.guide .tabs{border:0;margin:12px 0;padding:0}
+.episodeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 24px;max-height:330px;overflow:auto;scrollbar-width:thin}
+.episodeList div{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;overflow-wrap:anywhere}
+.episodeList b{color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+#social hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
+dialog:has(.catalogEdit){width:min(820px,94vw)}
+dialog form.catalogEdit:has([name=year])>label:not(.full){grid-column:auto}
+.catalogEdit>*{min-width:0}
+.catalogEdit fieldset{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px;border:1px solid var(--rule);border-radius:8px;margin:12px 0;padding:14px}
+dialog form.catalogEdit fieldset label{margin:0;min-width:0}
+.catalogEdit .preview img{display:block;width:min(100%,290px);aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+dialog form.catalogEdit textarea{min-height:104px;height:120px}
+@media(max-width:580px){
+ dialog form.catalogEdit:has([name=year]),.catalogEdit fieldset{grid-template-columns:minmax(0,1fr)}
+ .episodeList{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .episodeList div{gap:8px;font-size:14px}
+}
