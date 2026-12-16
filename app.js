@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',board:'讨论区'},heroes=[12,65,7],order=[67,65,51,57,50,55,70,71,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
+const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',board:'讨论区'},heroes=[12,65,7],order=[81,74,77,82,67,65,51,57,50,55,70,71,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
 for(const f of films)if(!order.includes(f.id))order.push(f.id)
 let slide=0,filter={},q='',db={}
 try{db=JSON.parse(localStorage.aims1||'{}')}catch{}
@@ -39,7 +39,7 @@ body=tabs('type',['全部','短片','电影','剧集'])+tabs('genre',['全部题
 a=a.filter(x=>[...labels(x),x.original,x.creator,x.genre,x.collection,x.aliases,JSON.stringify(parts(x)),x.description,english([x.title,x.genre,x.creator,x.description].join(" "))].join(' ').toLowerCase().includes(q.toLowerCase())&&['type','genre','year'].every(k=>!filter[k]||filter[k].startsWith('全部')||filter[k]==x[k]))
 body+='<p>'+a.length+' 部作品　·　电影节短片按入选年份标记</p>'+grid(a)
 }else if(p=='mine'){let k=filter.mine;body=tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
-else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
+else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','2024 电影节','2023 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
 else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+x.creator+' ' +icon('open')+ '<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
 else body='<p>DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。</p>'

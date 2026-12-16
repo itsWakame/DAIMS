@@ -256,3 +256,5 @@ dialog form.catalogEdit textarea{min-height:104px;height:120px}
  .episodeList{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
  .episodeList div{gap:8px;font-size:14px}
 }
+
+.participation{max-height:24rem;overflow:auto;scrollbar-width:thin}.participation .line{font-size:13px;color:var(--mid)}.participation .topic{overflow-wrap:anywhere}
