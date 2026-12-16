@@ -17,3 +17,11 @@
 已安装 social.sql 的项目，在 Supabase SQL Editor 执行 moderation.sql。新项目按 setup.sql → social.sql → moderation.sql 的顺序执行。投稿入口在顶栏，自己的记录在个人主页 → 我的投稿，管理员在个人主页 → 管理投稿（#moderate）处理待审内容。
 
 在 Supabase Authentication → Email Templates → Confirm signup 中，将正文替换为 confirm-signup.html 的全部内容，保留 Confirm email。URL Configuration 的 Site URL 和 Redirect URLs 均使用 https://itswakame.github.io/DAIMS/ 。用户点击邮件中的链接完成验证。未验证的用户可在登录后请求重发链接。公开注册需配置可对外发信的 SMTP。
+
+## 作品来源复核
+
+部署新版前端后，在已安装 social.sql 的 Supabase 项目运行 source-review.sql。该脚本限制公开查询，保留现有上下架状态和评分。仅管理员在“管理作品”中可复核存疑条目。公开目录依赖实时数据库，连接失败时不回退到初始化数据。
+
+核对正片的片头片尾署名、原作者发布记录、制作说明及授权关系。抖音和红果的原作页可填写在来源栏。只有原作者或获授权方在 B 站、YouTube 发布的正片才填写播放地址，剧集填写第一集。其他平台的作品留空。封面应单独确认使用许可，不能根据视频上架或原创标签推断封面可自由使用。作品或发布账号存在争议时保留在待核实区。
+
+本轮片单中，电影节作品按 Runway 官方放映室的署名和播放记录核对，独立投稿按作者制作说明和跨平台记录筛选。署名核对不等于获得转载许可。本站不得重新上传正片。

@@ -83,7 +83,7 @@ const seasons={
 65:[['第一季 · 异世界','Season 1 · Another World',12],['第二季 · 里世界','Season 2 · Inner World',8],['特别篇','Specials',1,'圣殿','The Temple','extra']],
 66:[['第一季','Season 1',null]],67:[['第一季','Season 1',15,'失踪|暗潮|猎场|扩散|失序|馈赠|样本|代价|食物链|越界|破界|归巢|入世||神药','Missing|Undercurrent|Hunting Ground|Outbreak|Disorder|Gift|Sample|Price|Food Chain|Crossing Over|Breakthrough|Homecoming|Arrival||Miracle Drug']],
 69:[['第一季','Season 1',null],['第二季','Season 2',1]],70:[['第一季','Season 1',6]],
-71:[['第一季','Season 1',11],['第二季 · 东南亚篇','Season 2 · Southeast Asia',15],['第三季 · 韩国篇','Season 3 · Korea',9],['番外','Specials',3,'宝怡的梦|出发之前|东欧篇 · Chuck_Z','Baoyi’s Dream|Before Departure|Eastern Europe · Chuck_Z','extra']]
+71:[['第一季','Season 1',11],['第二季 · 东南亚篇','Season 2 · Southeast Asia',15],['第三季 · 韩国篇','Season 3 · Korea',9],['番外','Specials',2,'宝怡的梦|出发之前','Baoyi’s Dream|Before Departure','extra']]
 }
 function labels(f){
  const title=f.original??f.title,alt=translations[f.id]||''
@@ -120,6 +120,7 @@ async function editCatalog(f){
  const raw={...record.metadata}
  const unescapeText=v=>{const t=document.createElement('textarea');t.innerHTML=v||'';return t.value}
  if(f&&!raw.edited){
+ if(f.id===40)raw.creator=unescapeText(f.creator)
  for(const k of ['img','source','watchUrl','description','aliases'])raw[k]=unescapeText(k==='description'?f.baseDescription:f[k])
  }
  const names=f?labels(f).map(unescapeText):['','']
@@ -131,13 +132,13 @@ async function editCatalog(f){
  field('year',tx('年份','Year'),'type="number" min="1800" max="2199" required')+
  field('creator',tx('创作者','Creator'),'required')+field('genre',tx('题材','Genre'),'required')+
  field('runtime',tx('片长','Runtime'))+field('collection',tx('所属合集','Collection'))+field('award',tx('奖项','Award'))+field('credit',tx('封面来源','Cover credit'))+
- field('source',tx('资料链接','Source URL'),'type="url" required pattern="https://.+"')+field('watchUrl',tx('播放链接（第一集）','Watch URL (episode 1)'),'type="url" pattern="https://.+"')+
+ field('source',tx('原作者或官方署名页（仅供核对）','Creator or official credits URL (reference only)'),'type="url" required pattern="https://.+"')+field('watchUrl',tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)'),'type="url" pattern="https://.+"')+
  field('img',tx('封面网址或站内路径','Cover URL or local path'),'',raw.img?.startsWith('data:')?'':raw.img)+
  '<label>'+tx('上传横版封面','Upload landscape cover')+'<input type="file" name="upload" accept="image/jpeg,image/webp,image/png"></label>'+
  '<div class="full preview">'+(f?art(f):'')+'</div><button type="button" id="clearCover">'+tx('清除封面','Clear cover')+'</button>'+
  desc('description',tx('中文简介','Chinese synopsis'),raw.description)+desc('en',tx('英文简介','English synopsis'),raw.en||summaries[f?.id]||'')+
  '<div class="full"><h3>'+tx('分季、系列与番外','Seasons, films & specials')+'</h3><div id="seriesRows"></div><button type="button" id="moreGroup">'+icon('add')+tx('添加分组','Add group')+'</button></div>'
- const form=sheet(empty?tx('添加作品','Add title'):tx('编辑作品','Edit title'),fields,async x=>{
+ const form=sheet(empty?tx('添加作品','Add title'):tx('编辑作品','Edit title'),fields+sourceCheck(),async x=>{
  const groups=Array.from(form.querySelectorAll('fieldset'),el=>{
  const values=Array.from(el.querySelectorAll('input,select'),i=>i.value.trim())
  const [cn,eng,total,cnList,enList,kind]=values
@@ -147,6 +148,7 @@ async function editCatalog(f){
  })
  const {upload,...m}=x
  m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
+ originReview(m)
  if(upload.size)m.img=await coverData(upload)
  else if(!m.img&&raw.img?.startsWith('data:'))m.img=raw.img
  if(m.img&&!validCover(m.img))throw Error(tx('请使用 HTTPS 图片地址','Use an HTTPS image URL'))

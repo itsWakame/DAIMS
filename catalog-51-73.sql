@@ -1,8 +1,7 @@
 begin;
 insert into public.daims_titles(id,metadata,published)
 select (f->>'id')::integer,f-'id',true
-from jsonb_array_elements($films$
-[
+from jsonb_array_elements($films$[
   {
     "title": "Get Me Out / 囚われて",
     "creator": "Daniel Antebi",
@@ -164,21 +163,6 @@ from jsonb_array_elements($films$
     "collection": "Runway AI Film Festival"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV12AYJ6mEpG/",
-    "watchUrl": "https://www.bilibili.com/video/BV12AYJ6mEpG/",
-    "credit": "https://i2.hdslb.com/bfs/archive/4fbdcf82ad78e9bf5112b6c5bcd6fe5307ed3d2c.jpg",
-    "year": 2026,
-    "title": "地底世界",
-    "id": 60,
-    "type": "剧集",
-    "genre": "科幻",
-    "description": "地表大面积塌陷，景辰和幸存者小队不得不深入地下，寻找病毒的源头。",
-    "en": "A wave of sinkholes sends Jing Chen and a group of survivors underground as a virus spreads.",
-    "img": "art/60.jpg",
-    "collection": "B站"
-  },
-  {
     "creator": "Steve超人王",
     "source": "https://www.bilibili.com/video/BV13JPezGEDH/",
     "watchUrl": "https://www.bilibili.com/video/BV13JPezGEDH/",
@@ -191,36 +175,6 @@ from jsonb_array_elements($films$
     "description": "一名女孩劫走深潜器，曾采访过她的作家刘博文随即遭到警方拘留。",
     "en": "A girl hijacks a submersible. Police detain the writer who once interviewed her.",
     "img": "art/61.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1C9Yg6QEwX/",
-    "watchUrl": "https://www.bilibili.com/video/BV1C9Yg6QEwX/",
-    "credit": "https://i2.hdslb.com/bfs/archive/2269c56c5345020f354eb8d908396f5babc97a1e.jpg",
-    "year": 2026,
-    "title": "太初",
-    "id": 62,
-    "type": "电影",
-    "genre": "奇幻",
-    "description": "当两条巨龙在战场上交锋，一名书院少年第一次提剑迎向兽潮。",
-    "en": "A young scholar takes up a sword as two dragons clash above the battlefield.",
-    "img": "art/62.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1D2tP6vErv/",
-    "watchUrl": "https://www.bilibili.com/video/BV1D2tP6vErv/",
-    "credit": "https://i1.hdslb.com/bfs/archive/48f3dec554c544d478998dfe5aaa92f99672f244.jpg",
-    "year": 2026,
-    "title": "神性游戏",
-    "id": 63,
-    "type": "剧集",
-    "genre": "奇幻",
-    "description": "神明在人间设下游戏，参与者的每个选择都要付出代价。",
-    "en": "Gods descend to Earth and draw people into games of moral choice.",
-    "img": "art/63.jpg",
     "collection": "B站"
   },
   {
@@ -255,21 +209,6 @@ from jsonb_array_elements($films$
     "aliases": "这是我的世界 异世界 林杉导演"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1i2tH6bEjK/",
-    "watchUrl": "https://www.bilibili.com/video/BV1i2tH6bEjK/",
-    "credit": "https://i2.hdslb.com/bfs/archive/b27d7519332b2f4d7738282feb752e817e2a844d.jpg",
-    "year": 2026,
-    "title": "黑核",
-    "id": 66,
-    "type": "剧集",
-    "genre": "惊悚",
-    "description": "丧尸爆发后，外卖员白大弟与邻居小美结伴逃生，却遭到神秘组织追踪。",
-    "en": "A delivery rider and his neighbor face a mysterious organization during a zombie outbreak.",
-    "img": "art/66.jpg",
-    "collection": "B站"
-  },
-  {
     "creator": "泫九AI",
     "source": "https://www.bilibili.com/video/BV1mf9EBPEe9/",
     "watchUrl": "https://www.bilibili.com/video/BV1mf9EBPEe9/",
@@ -300,36 +239,6 @@ from jsonb_array_elements($films$
     "collection": "B站"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1w7Yy6LEYi/",
-    "watchUrl": "https://www.bilibili.com/video/BV1w7Yy6LEYi/",
-    "credit": "https://i1.hdslb.com/bfs/archive/b9d7c6c9483a9744768f42b8c5aef6b5f0f61103.jpg",
-    "year": 2026,
-    "title": "星墟启示",
-    "id": 69,
-    "type": "剧集",
-    "genre": "科幻",
-    "description": "秦始皇的远征从大地延伸到了星空。",
-    "en": "The first emperor of China takes his campaign to the stars.",
-    "img": "art/69.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1wz4Q6QEz8/",
-    "watchUrl": "https://www.bilibili.com/video/BV1wz4Q6QEz8/",
-    "credit": "https://i2.hdslb.com/bfs/archive/fa4d24628a984e1f3bcf5d969552dee63b5f9dfb.jpg",
-    "year": 2026,
-    "title": "反向之地",
-    "id": 70,
-    "type": "剧集",
-    "genre": "悬疑",
-    "description": "台风夜，明德大学的三名学生在宿舍打牌时误入异境。道路不断变化，回家的路藏在怪异的规则里。",
-    "en": "Three students playing cards during a typhoon slip into a realm where the roads keep changing.",
-    "img": "art/70.jpg",
-    "collection": "B站"
-  },
-  {
     "source": "https://www.bilibili.com/video/BV1dELb62ELS/",
     "watchUrl": "https://www.bilibili.com/video/BV1dELb62ELS/",
     "credit": "https://i0.hdslb.com/bfs/archive/2ba9a5ecb4e9287f5944e55ff8cfdf0258054918.jpg",
@@ -343,34 +252,11 @@ from jsonb_array_elements($films$
     "en": "A Wei returns from treatment to find his sister gone and sets out to avenge her.",
     "img": "art/71.jpg",
     "collection": "B站",
-    "aliases": "我的地狱 我是地狱外传：东欧篇 番外 Chuck_Z",
-    "specials": [
-      {
-        "title": "我是地狱外传：东欧篇",
-        "creator": "Chuck_Z"
-      }
-    ]
+    "aliases": "我的地狱"
   }
-]
-$films$::jsonb) as entries(f)
+]$films$::jsonb) as entries(f)
 where not exists (select 1 from public.daims_titles where metadata->>'watchUrl'=f->>'watchUrl')
 on conflict(id) do nothing;
 
-update public.daims_titles t set metadata=t.metadata || (x-'id')
-from jsonb_array_elements($first$
-[{"id":20,"source":"https://m.yangshipin.cn/video?type=0&vid=r000009k7qs&cid=evkycs12pdaqtk8","watchUrl":"https://m.yangshipin.cn/video?type=0&vid=r000009k7qs&cid=evkycs12pdaqtk8","episodes":["补天","逐日","填海","奔月","尝百草","治水"],"credit":"https://img.ithome.com/newsuploadfiles/2024/3/f03fc8b6-ff3e-4f46-9779-48bc7643924d.jpg"},{"id":34,"source":"https://www.bilibili.com/video/BV1XYgw69Epc/","watchUrl":"https://www.bilibili.com/video/BV1XYgw69Epc/","credit":"https://i2.hdslb.com/bfs/archive/b791e90f2f91676204e21ab2e4affd8a333d5964.jpg"},{"id":35,"source":"https://www.bilibili.com/video/BV1x8Tj6GE38/","watchUrl":"https://www.bilibili.com/video/BV1x8Tj6GE38/","credit":"https://i2.hdslb.com/bfs/archive/9ab2b16a1dc65933bd5624ff9f5da0c18447f887.jpg"},{"id":47,"source":"https://www.bilibili.com/video/BV1MpVY6CEPE/","watchUrl":"https://www.bilibili.com/video/BV1MpVY6CEPE/","credit":"https://i2.hdslb.com/bfs/archive/ec52704342c1abd365c72c4196fa8ab677b1a154.jpg"},{"id":49,"source":"https://www.bilibili.com/video/BV1yFev6fEhb/","watchUrl":"https://www.bilibili.com/video/BV1yFev6fEhb/","credit":"https://i2.hdslb.com/bfs/archive/3748260b48eb2dc4a7705831c1ad03489758e928.jpg"},{"id":71,"source":"https://www.bilibili.com/video/BV1dELb62ELS/","watchUrl":"https://www.bilibili.com/video/BV1dELb62ELS/","specials":[{"title":"我是地狱外传：东欧篇","creator":"Chuck_Z"}],"aliases":"我的地狱 我是地狱外传：东欧篇 番外 Chuck_Z","credit":"https://i0.hdslb.com/bfs/archive/2ba9a5ecb4e9287f5944e55ff8cfdf0258054918.jpg"}]
-$first$::jsonb) x where t.id=(x->>'id')::integer and t.metadata->>'title'=case t.id when 20 then '中国神话' when 34 then '雨夜之下' when 35 then '红衿锢' when 47 then '极寒末日' when 49 then '千丈高校' when 71 then '我是地狱' end;
-update public.daims_titles set metadata=(metadata-'watchUrl')||'{"unavailable":true}'::jsonb where id=43 and metadata->>'source' like '%BV1Pq866NES8%';
-do $merge$
-begin
-if exists(select from public.daims_titles where id=72 and published and metadata->>'title'='我是地狱外传：东欧篇') and exists(select from public.daims_titles where id=71 and metadata->>'title'='我是地狱') then
- insert into public.daims_ratings(user_id,title_id,score) select user_id,71,score from public.daims_ratings where title_id=72 on conflict do nothing;
- if to_regclass('public.daims_reviews') is not null then
- update public.daims_reviews a set title_id=71 where title_id=72 and not exists(select from public.daims_reviews b where b.author=a.author and b.title_id=71);
- update public.daims_posts set title_id=71 where title_id=72;
- end if;
- update public.daims_titles set published=false where id=72;
-end if;
-end $merge$;
 commit;
 select count(*) as published_titles from public.daims_titles where published;

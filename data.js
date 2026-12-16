@@ -300,56 +300,6 @@ const films = [
     "description": "在地下度过十七年后，人们终于重返地表。等待他们的会是怎样的世界？"
   },
   {
-    "id": 20,
-    "title": "中国神话",
-    "creator": "中央广播电视总台",
-    "year": 2024,
-    "type": "剧集",
-    "genre": "奇幻",
-    "runtime": "6 集",
-    "episodes": [
-      "补天",
-      "逐日",
-      "填海",
-      "奔月",
-      "尝百草",
-      "治水"
-    ],
-    "description": "六集 AI 微短剧从女娲补天、夸父逐日等古老传说出发，让神话意象与当代生活相遇。",
-    "source": "https://m.yangshipin.cn/video?type=0&vid=r000009k7qs&cid=evkycs12pdaqtk8",
-    "img": "art/20.jpg",
-    "credit": "https://img.ithome.com/newsuploadfiles/2024/3/f03fc8b6-ff3e-4f46-9779-48bc7643924d.jpg",
-    "priorSource": "https://www.ithome.com/0/757/470.htm",
-    "watchUrl": "https://m.yangshipin.cn/video?type=0&vid=r000009k7qs&cid=evkycs12pdaqtk8"
-  },
-  {
-    "id": 21,
-    "title": "Where the Robots Grow",
-    "creator": "Tom Paton",
-    "year": 2024,
-    "type": "电影",
-    "genre": "科幻",
-    "description": "在遥远的星球上，耕作机器人肩负着人类延续的希望。Tom Paton 以生成式 AI 探索长篇动画制作。",
-    "source": "https://www.linkedin.com/posts/tompatonfilm_where-the-robots-grow-released-two-years-activity-7513220505353568256-h40x",
-    "img": "art/21.png",
-    "credit": "https://scifi.radio/wp-content/uploads/2024/10/21.10.2024_18.09.34_REC.png"
-  },
-  {
-    "id": 22,
-    "title": "1949年，他们看到了2026",
-    "type": "短片",
-    "genre": "剧情",
-    "creator": "想拍科幻的徐某",
-    "year": 2026,
-    "description": "让1949年的人们望见2026年的中国。",
-    "en": "A glimpse of 2026 through the eyes of people in 1949.",
-    "source": "https://www.bilibili.com/video/BV1UnYF6eErv/",
-    "watchUrl": "https://www.bilibili.com/video/BV1UnYF6eErv/",
-    "collection": "AI全民制作人",
-    "img": "art/22.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/d825c63f7ef2776a81fc6fb5a2ab9dc638f48792.jpg"
-  },
-  {
     "id": 23,
     "title": "灰蚀危机",
     "type": "电影",
@@ -380,51 +330,6 @@ const films = [
     "credit": "https://i1.hdslb.com/bfs/archive/dcefb36bc26ab79e5990013b8ed6f7480dffc27b.jpg"
   },
   {
-    "id": 25,
-    "title": "兽临",
-    "type": "剧集",
-    "genre": "惊悚",
-    "creator": "b站幻熊",
-    "year": 2026,
-    "description": "以兽临为题的原创AI惊悚短剧。",
-    "en": "An original AI thriller series by Bilibili creator 幻熊.",
-    "source": "https://www.bilibili.com/video/BV1VeaP6EE6D/",
-    "watchUrl": "https://www.bilibili.com/video/BV1VeaP6EE6D/",
-    "collection": "AI全民制作人",
-    "img": "art/25.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/b75855577441df6cee2269573fb205df62babb16.jpg"
-  },
-  {
-    "id": 26,
-    "title": "直到死亡让我们重逢",
-    "type": "短片",
-    "genre": "剧情",
-    "creator": "泽央zeyang",
-    "year": 2026,
-    "description": "围绕死亡与重逢展开的影像故事。",
-    "en": "A reflection on death and reunion.",
-    "source": "https://www.bilibili.com/video/BV1Q4ht6jE9A/",
-    "watchUrl": "https://www.bilibili.com/video/BV1Q4ht6jE9A/",
-    "collection": "AI全民制作人",
-    "img": "art/26.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/aa075083c73ef2311d0c629f65d83d3a93b364c5.jpg"
-  },
-  {
-    "id": 27,
-    "title": "新时代超度指南",
-    "type": "短片",
-    "genre": "奇幻",
-    "creator": "白噪音-AIGC",
-    "year": 2026,
-    "description": "以指南的形式重新想象新时代的超度仪式。",
-    "en": "A modern guide to rituals for departing souls.",
-    "source": "https://www.bilibili.com/video/BV1Z4M26mEBq/",
-    "watchUrl": "https://www.bilibili.com/video/BV1Z4M26mEBq/",
-    "collection": "AI全民制作人",
-    "img": "art/27.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/3698148f5d18b2f4665167fef175f2b1868471b1.jpg"
-  },
-  {
     "id": 28,
     "title": "大师兄",
     "type": "短片",
@@ -438,19 +343,6 @@ const films = [
     "collection": "AI全民制作人",
     "img": "art/28.jpg",
     "credit": "https://i0.hdslb.com/bfs/archive/86159fc0fde81271265327c6dbc90371c407de76.jpg"
-  },
-  {
-    "id": 29,
-    "title": "Before Impact｜撞击之前",
-    "type": "短片",
-    "genre": "科幻",
-    "creator": "AMZHARBOUR",
-    "year": 2026,
-    "description": "以撞击发生前的时刻为切入点的AI短片。",
-    "en": "A short exploring the moments before impact.",
-    "source": "https://www.bilibili.com/video/BV1SAMc6BEJJ/",
-    "watchUrl": "https://www.bilibili.com/video/BV1SAMc6BEJJ/",
-    "collection": "AI全民制作人"
   },
   {
     "id": 30,
@@ -499,22 +391,6 @@ const films = [
     "priorDescription": "从第一幕「拜佛」进入这个原创悬疑恐怖故事。"
   },
   {
-    "id": 33,
-    "title": "借相",
-    "type": "剧集",
-    "genre": "惊悚",
-    "creator": "九二说YiFan",
-    "year": 2026,
-    "description": "《借相》是一部恐怖短剧。",
-    "en": "A horror series by 九二说YiFan.",
-    "source": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
-    "watchUrl": "https://www.bilibili.com/video/BV1RAxE6VEdM/",
-    "collection": "AI全民制作人",
-    "img": "art/33.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/daee742e1091355af44aee2c3ac23977119d9d08.jpg",
-    "priorDescription": "九二说YiFan的原创恐怖短剧，收录入口为第一集。"
-  },
-  {
     "id": 34,
     "title": "雨夜之下",
     "type": "剧集",
@@ -530,68 +406,6 @@ const films = [
     "credit": "https://i2.hdslb.com/bfs/archive/b791e90f2f91676204e21ab2e4affd8a333d5964.jpg",
     "priorDescription": "雨夜怪谈系列，来源链接指向第八集。",
     "priorSource": "https://www.bilibili.com/video/BV1zQeG6REg7/"
-  },
-  {
-    "id": 35,
-    "title": "红衿锢",
-    "type": "剧集",
-    "genre": "惊悚",
-    "creator": "4Bの叁贰号",
-    "year": 2026,
-    "description": "踏过村口的桥，怪事接踵而至。",
-    "en": "Trouble begins on the bridge into the village.",
-    "source": "https://www.bilibili.com/video/BV1x8Tj6GE38/",
-    "watchUrl": "https://www.bilibili.com/video/BV1x8Tj6GE38/",
-    "collection": "AI全民制作人",
-    "img": "art/35.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/9ab2b16a1dc65933bd5624ff9f5da0c18447f887.jpg",
-    "priorDescription": "微恐系列作品，来源为第二话。",
-    "priorSource": "https://www.bilibili.com/video/BV1XVM36rEmq/"
-  },
-  {
-    "id": 36,
-    "title": "提示词",
-    "type": "短片",
-    "genre": "科幻",
-    "creator": "假想核儿",
-    "year": 2026,
-    "description": "AI时代，谁来界定真实？",
-    "en": "Who defines reality in the age of AI?",
-    "source": "https://www.bilibili.com/video/BV1wnw3zxEnv/",
-    "watchUrl": "https://www.bilibili.com/video/BV1wnw3zxEnv/",
-    "collection": "AI全民制作人",
-    "img": "art/36.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/45b8a5aed81e1483771fa92660dacc77d8631af9.jpg"
-  },
-  {
-    "id": 37,
-    "title": "隐姝",
-    "type": "剧集",
-    "genre": "武侠",
-    "creator": "叁拾壹拾叁",
-    "year": 2026,
-    "description": "叁拾壹拾叁创作的原创AI武侠短剧。",
-    "en": "An original AI martial arts series.",
-    "source": "https://www.bilibili.com/video/BV16oaw69E43/",
-    "watchUrl": "https://www.bilibili.com/video/BV16oaw69E43/",
-    "collection": "AI全民制作人",
-    "img": "art/37.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/94ac587f9b945fa378cf231f9450f024e4f9b70a.jpg"
-  },
-  {
-    "id": 38,
-    "title": "51分",
-    "type": "短片",
-    "genre": "剧情",
-    "creator": "韩同学slowly",
-    "year": 2026,
-    "description": "韩同学slowly以「51分」为题的剧情短片。",
-    "en": "A dramatic short by 韩同学slowly.",
-    "source": "https://www.bilibili.com/video/BV1woMy6HE85/",
-    "watchUrl": "https://www.bilibili.com/video/BV1woMy6HE85/",
-    "collection": "AI全民制作人",
-    "img": "art/38.jpg",
-    "credit": "https://i1.hdslb.com/bfs/archive/340802c9d7e7861e4f3e97454e287d21e2dbfc10.jpg"
   },
   {
     "id": 39,
@@ -624,66 +438,6 @@ const films = [
     "credit": "https://i1.hdslb.com/bfs/archive/36aee9e7692814489b59bdd55c0ecade057a5f5b.jpg"
   },
   {
-    "id": 41,
-    "title": "宗门日常",
-    "type": "短片",
-    "genre": "奇幻",
-    "creator": "御赐AI画师",
-    "year": 2026,
-    "description": "从日常生活的角度看修仙宗门。",
-    "en": "Everyday life in a cultivation sect.",
-    "source": "https://www.bilibili.com/video/BV1SQtb6MEwh/",
-    "watchUrl": "https://www.bilibili.com/video/BV1SQtb6MEwh/",
-    "collection": "AI全民制作人",
-    "img": "art/41.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/16ded6e8db79d829409bd9e69c4afb73ee677689.jpg"
-  },
-  {
-    "id": 42,
-    "title": "西游记·女儿国",
-    "type": "剧集",
-    "genre": "奇幻",
-    "creator": "增文居士",
-    "year": 2026,
-    "description": "唐僧师徒西行途中来到女儿国。",
-    "en": "On their journey west, the pilgrims reach the Kingdom of Women.",
-    "source": "https://www.bilibili.com/video/BV1877G6cERF/",
-    "watchUrl": "https://www.bilibili.com/video/BV1877G6cERF/",
-    "collection": "AI全民制作人",
-    "img": "art/42.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/2d3eee6f9fc93de7c9a68b99d113afb1916d149a.jpg",
-    "priorDescription": "以女儿国一章重访西游故事，链接为上篇。"
-  },
-  {
-    "id": 43,
-    "title": "假面骑士·西游",
-    "type": "剧集",
-    "genre": "奇幻",
-    "creator": "林中梦AI",
-    "year": 2026,
-    "description": "用特摄风格重讲西游故事。",
-    "en": "A tokusatsu retelling of Journey to the West.",
-    "source": "https://www.bilibili.com/video/BV1Pq866NES8/",
-    "collection": "AI全民制作人",
-    "priorDescription": "将特摄与西游题材结合，链接为第二集「同行」。",
-    "unavailable": true
-  },
-  {
-    "id": 44,
-    "title": "丧尸危机：新的开始",
-    "type": "短片",
-    "genre": "惊悚",
-    "creator": "你好AI小荣",
-    "year": 2026,
-    "description": "从丧尸危机中寻找重新开始的机会。",
-    "en": "A fresh start amid a zombie crisis.",
-    "source": "https://www.bilibili.com/video/BV1AXHK6mEN9/",
-    "watchUrl": "https://www.bilibili.com/video/BV1AXHK6mEN9/",
-    "collection": "AI全民制作人",
-    "img": "art/44.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/61e1c94045c612d1a0d0c7cd2bbd3a429d105347.jpg"
-  },
-  {
     "id": 45,
     "title": "困兽之战",
     "type": "剧集",
@@ -713,38 +467,6 @@ const films = [
     "collection": "AI全民制作人",
     "img": "art/46.jpg",
     "credit": "https://i2.hdslb.com/bfs/archive/d645226956b3ba6e7828fb5cf773307e8b293ada.jpg"
-  },
-  {
-    "id": 47,
-    "title": "极寒末日",
-    "type": "剧集",
-    "genre": "科幻",
-    "creator": "华萧AIGC",
-    "year": 2026,
-    "description": "全球陷入极寒，幸存者在冰雪中寻找生路。",
-    "en": "Survivors struggle to stay alive as the world freezes over.",
-    "source": "https://www.bilibili.com/video/BV1MpVY6CEPE/",
-    "watchUrl": "https://www.bilibili.com/video/BV1MpVY6CEPE/",
-    "collection": "AI全民制作人",
-    "img": "art/47.jpg",
-    "credit": "https://i2.hdslb.com/bfs/archive/ec52704342c1abd365c72c4196fa8ab677b1a154.jpg",
-    "priorDescription": "极寒环境下的末日故事，入口为第三季第三集。",
-    "priorSource": "https://www.bilibili.com/video/BV1WVb96NEUd/"
-  },
-  {
-    "id": 48,
-    "title": "旅行书页",
-    "type": "短片",
-    "genre": "剧情",
-    "creator": "奶豆有梦想",
-    "year": 2026,
-    "description": "将旅行片段组织成书页的情绪短片。",
-    "en": "Travel memories unfold like pages in a book.",
-    "source": "https://www.bilibili.com/video/BV1Kp3E68Ed2/",
-    "watchUrl": "https://www.bilibili.com/video/BV1Kp3E68Ed2/",
-    "collection": "AI全民制作人",
-    "img": "art/48.jpg",
-    "credit": "https://i0.hdslb.com/bfs/archive/2f55481e9a9beabe56f6345f121792462039be7c.jpg"
   },
   {
     "id": 49,
@@ -924,21 +646,6 @@ const films = [
     "collection": "Runway AI Film Festival"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV12AYJ6mEpG/",
-    "watchUrl": "https://www.bilibili.com/video/BV12AYJ6mEpG/",
-    "credit": "https://i2.hdslb.com/bfs/archive/4fbdcf82ad78e9bf5112b6c5bcd6fe5307ed3d2c.jpg",
-    "year": 2026,
-    "title": "地底世界",
-    "id": 60,
-    "type": "剧集",
-    "genre": "科幻",
-    "description": "地表大面积塌陷，景辰和幸存者小队不得不深入地下，寻找病毒的源头。",
-    "en": "A wave of sinkholes sends Jing Chen and a group of survivors underground as a virus spreads.",
-    "img": "art/60.jpg",
-    "collection": "B站"
-  },
-  {
     "creator": "Steve超人王",
     "source": "https://www.bilibili.com/video/BV13JPezGEDH/",
     "watchUrl": "https://www.bilibili.com/video/BV13JPezGEDH/",
@@ -951,36 +658,6 @@ const films = [
     "description": "一名女孩劫走深潜器，曾采访过她的作家刘博文随即遭到警方拘留。",
     "en": "A girl hijacks a submersible. Police detain the writer who once interviewed her.",
     "img": "art/61.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1C9Yg6QEwX/",
-    "watchUrl": "https://www.bilibili.com/video/BV1C9Yg6QEwX/",
-    "credit": "https://i2.hdslb.com/bfs/archive/2269c56c5345020f354eb8d908396f5babc97a1e.jpg",
-    "year": 2026,
-    "title": "太初",
-    "id": 62,
-    "type": "电影",
-    "genre": "奇幻",
-    "description": "当两条巨龙在战场上交锋，一名书院少年第一次提剑迎向兽潮。",
-    "en": "A young scholar takes up a sword as two dragons clash above the battlefield.",
-    "img": "art/62.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1D2tP6vErv/",
-    "watchUrl": "https://www.bilibili.com/video/BV1D2tP6vErv/",
-    "credit": "https://i1.hdslb.com/bfs/archive/48f3dec554c544d478998dfe5aaa92f99672f244.jpg",
-    "year": 2026,
-    "title": "神性游戏",
-    "id": 63,
-    "type": "剧集",
-    "genre": "奇幻",
-    "description": "神明在人间设下游戏，参与者的每个选择都要付出代价。",
-    "en": "Gods descend to Earth and draw people into games of moral choice.",
-    "img": "art/63.jpg",
     "collection": "B站"
   },
   {
@@ -1015,21 +692,6 @@ const films = [
     "aliases": "这是我的世界 异世界 林杉导演"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1i2tH6bEjK/",
-    "watchUrl": "https://www.bilibili.com/video/BV1i2tH6bEjK/",
-    "credit": "https://i2.hdslb.com/bfs/archive/b27d7519332b2f4d7738282feb752e817e2a844d.jpg",
-    "year": 2026,
-    "title": "黑核",
-    "id": 66,
-    "type": "剧集",
-    "genre": "惊悚",
-    "description": "丧尸爆发后，外卖员白大弟与邻居小美结伴逃生，却遭到神秘组织追踪。",
-    "en": "A delivery rider and his neighbor face a mysterious organization during a zombie outbreak.",
-    "img": "art/66.jpg",
-    "collection": "B站"
-  },
-  {
     "creator": "泫九AI",
     "source": "https://www.bilibili.com/video/BV1mf9EBPEe9/",
     "watchUrl": "https://www.bilibili.com/video/BV1mf9EBPEe9/",
@@ -1060,36 +722,6 @@ const films = [
     "collection": "B站"
   },
   {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1w7Yy6LEYi/",
-    "watchUrl": "https://www.bilibili.com/video/BV1w7Yy6LEYi/",
-    "credit": "https://i1.hdslb.com/bfs/archive/b9d7c6c9483a9744768f42b8c5aef6b5f0f61103.jpg",
-    "year": 2026,
-    "title": "星墟启示",
-    "id": 69,
-    "type": "剧集",
-    "genre": "科幻",
-    "description": "秦始皇的远征从大地延伸到了星空。",
-    "en": "The first emperor of China takes his campaign to the stars.",
-    "img": "art/69.jpg",
-    "collection": "B站"
-  },
-  {
-    "creator": "天真漫剧",
-    "source": "https://www.bilibili.com/video/BV1wz4Q6QEz8/",
-    "watchUrl": "https://www.bilibili.com/video/BV1wz4Q6QEz8/",
-    "credit": "https://i2.hdslb.com/bfs/archive/fa4d24628a984e1f3bcf5d969552dee63b5f9dfb.jpg",
-    "year": 2026,
-    "title": "反向之地",
-    "id": 70,
-    "type": "剧集",
-    "genre": "悬疑",
-    "description": "台风夜，明德大学的三名学生在宿舍打牌时误入异境。道路不断变化，回家的路藏在怪异的规则里。",
-    "en": "Three students playing cards during a typhoon slip into a realm where the roads keep changing.",
-    "img": "art/70.jpg",
-    "collection": "B站"
-  },
-  {
     "source": "https://www.bilibili.com/video/BV1dELb62ELS/",
     "watchUrl": "https://www.bilibili.com/video/BV1dELb62ELS/",
     "credit": "https://i0.hdslb.com/bfs/archive/2ba9a5ecb4e9287f5944e55ff8cfdf0258054918.jpg",
@@ -1103,13 +735,7 @@ const films = [
     "en": "A Wei returns from treatment to find his sister gone and sets out to avenge her.",
     "img": "art/71.jpg",
     "collection": "B站",
-    "aliases": "我的地狱 我是地狱外传：东欧篇 番外 Chuck_Z",
-    "specials": [
-      {
-        "title": "我是地狱外传：东欧篇",
-        "creator": "Chuck_Z"
-      }
-    ]
+    "aliases": "我的地狱"
   },
   {
     "id": 73,
@@ -1162,8 +788,7 @@ const films = [
     "en": "After the sudden loss of his father, Jake revisits his memories through three-dimensional images.",
     "img": "art/75.webp",
     "credit": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/aif-archive-2023-film-03-given-again.webp",
-    "source": "https://aif.runwayml.com/screening-room#aiff2023",
-    "watchUrl": "https://vimeo.com/810517054"
+    "source": "https://aif.runwayml.com/screening-room#aiff2023"
   },
   {
     "id": 76,
@@ -1180,8 +805,7 @@ const films = [
     "en": "Asked to make a short film, an AI searches its own consciousness for a voice it can call its own.",
     "img": "art/76.webp",
     "credit": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/aif-archive-2023-film-04-original-voice.webp",
-    "source": "https://aif.runwayml.com/screening-room#aiff2023",
-    "watchUrl": "https://vimeo.com/804413800"
+    "source": "https://aif.runwayml.com/screening-room#aiff2023"
   },
   {
     "id": 77,
@@ -1198,8 +822,7 @@ const films = [
     "en": "Fins and plastic bags intertwine as sea creatures take on the shapes of human waste.",
     "img": "art/77.webp",
     "credit": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/aif-archive-2023-film-05-plstc.webp",
-    "source": "https://aif.runwayml.com/screening-room#aiff2023",
-    "watchUrl": "https://vimeo.com/723429393"
+    "source": "https://aif.runwayml.com/screening-room#aiff2023"
   },
   {
     "id": 78,

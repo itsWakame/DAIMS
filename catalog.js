@@ -2,6 +2,51 @@ const project = 'https://jblggacjgnpjqihdtgbl.supabase.co'
 const publishableKey = 'sb_publishable_vXjAX-L1a5s9ctpPOOn39w_wf2w_bml'
 
 const bundledTitles = new Map(films.map(f => [f.id, {...f}]))
+films.length=0
+let catalogState='loading'
+// A supporting source is never used as a playback URL.
+function videoPage(input){
+ if(typeof input!=='string'||!/^https:\/\//i.test(input)||/[\\\s]/.test(input))return ''
+ let u
+ try{u=new URL(input)}catch{return ''}
+ if(u.username||u.password||u.port)return ''
+ const host=u.hostname,path=u.pathname
+ if(['www.bilibili.com','bilibili.com','m.bilibili.com'].includes(host)){
+ const id=path.match(/^\/video\/(BV[0-9a-zA-Z]{10})\/?$/)?.[1]
+ if(!id||blockedUploads.has(id))return ''
+ return 'https://www.bilibili.com/video/'+id+'/'
+ }
+ let id
+ if(host==='youtu.be')id=path.slice(1)
+ if(['youtube.com','www.youtube.com','m.youtube.com'].includes(host)){
+ id=path==='/watch'?u.searchParams.get('v'):path.match(/^\/shorts\/([\w-]{11})\/?$/)?.[1]
+ }
+ return /^[A-Za-z0-9_-]{11}$/.test(id||'')?'https://www.youtube.com/watch?v='+id:''
+}
+const blockedUploads=new Set(['BV1VeaP6EE6D','BV1877G6cERF','BV1D2tP6vErv','BV1i2tH6bEjK','BV1wz4Q6QEz8'])
+const withdrawn=new Set([20,25,42,63,66,70,72])
+const pendingOrigins=new Map()
+const sourceCheck=()=>'<label class="full originCheck"><input required type="checkbox" name="origin" value="checked">'+tx('已核对原作者署名、发布账号和封面来源。播放页为原作者或获授权方发布，剧集从第一集开始。','I checked the credits, publisher and cover source. Any playback link is from the creator or an authorized publisher and starts at episode 1 for series.')+'</label>'
+function originReview(m){
+ if(m.origin!=='checked')throw Error(tx('请先核对作品来源','Verify the source first'))
+ m.source=m.source.trim()
+ if(!/^https:\/\/[^\s]+$/.test(m.source))throw Error(tx('请填写原作者发布页','Enter the original source'))
+ if(m.watchUrl&&!videoPage(m.watchUrl))throw Error(tx('播放地址仅限 B 站或 YouTube 正片页，其他平台请留空','Use a Bilibili or YouTube video URL, or leave playback blank'))
+ if([...blockedUploads].some(v=>m.source.includes(v)))throw Error(tx('该投稿已下架','This upload was withdrawn'))
+ m.watchUrl=videoPage(m.watchUrl)
+ m.originTitle=m.title
+ m.originCreator=m.creator
+ m.originSource=m.source
+ m.originVideo=m.watchUrl
+}
+function approvedOrigin(id,m){
+ if(withdrawn.has(id))return false
+ if(m.origin==='checked'&&m.originCreator===m.creator&&m.originTitle===m.title&&m.originSource===m.source&&m.originVideo===m.watchUrl&&(!m.watchUrl||videoPage(m.watchUrl)))return true
+ const ref=bundledTitles.get(id)
+ if(!ref||ref.creator!==m.creator||ref.title!==m.title||ref.source!==m.source)return false
+ return ref.watchUrl===m.watchUrl||(!ref.watchUrl&&!videoPage(m.watchUrl))
+}
+
 // Only public catalog fields enter the existing HTML templates.
 function readTitle({id,metadata:m}) {
   if (!Number.isSafeInteger(id) || id<0 || !m || !m.title || !m.creator || !m.type || !m.genre || !m.description || !Number.isInteger(m.year)) throw Error('Invalid title')
@@ -12,32 +57,39 @@ function readTitle({id,metadata:m}) {
   for(const k of ['zh','englishTitle','en'])if(m[k])f[k]=esc(m[k])
   if(Array.isArray(m.groups))f.groups=m.groups.filter(g=>Array.isArray(g)&&g.length>=3&&(g[2]==null||Number.isInteger(g[2])&&g[2]>0&&g[2]<=5000))
   if(m.episodes) f.episodes=m.episodes.map(esc)
-  for(const k of ['source','watchUrl']){
-    if(m[k] && new URL(m[k]).protocol==='https:') f[k]=esc(new URL(m[k]).href)
-  }
-  if(!f.source) throw Error('Missing source')
+  f.source=esc(m.source)
+  const watch=videoPage(m.watchUrl)
+  if(watch)f.watchUrl=watch
   if(validCover(m.img))f.img=esc(m.img)
-  if(m.edited)return f
-  const local=bundledTitles.get(id)
-  if(local?.title===f.title && local.type==='剧集'){
-    if(local.specials){f.specials=local.specials;f.aliases=local.aliases}
-    if(local.unavailable&&local.source===f.source){delete f.watchUrl;f.unavailable=true}
-    if(local.episodes)f.episodes=local.episodes
+  if(!m.edited&&m.origin!=='checked'){
+    if(id===31){f.zh='祝您长寿';f.englishTitle='Long Live the User'}
+    if(id===40)f.creator='铃雨云AIGC × 云层 YunCeng'
+    if(id===71)f.aliases='我的地狱'
   }
-  if(local?.priorSource===f.source){f.source=local.source;f.watchUrl=local.watchUrl}
-  if(local?.source!==f.source)return f
-  if(local.priorDescription===m.description)f.description=local.description
-  if(!f.img && local?.img) f.img=local.img
   return f
 }
+let catalogRequest=0
 async function loadCatalog(){
-  document.documentElement.dataset.catalog='local'
+  const run=++catalogRequest
+  document.documentElement.dataset.catalog='loading'
   try {
     const response=await fetch(project+'/rest/v1/daims_titles?select=id,metadata&order=id.asc',{
-      headers:{apikey:publishableKey},signal:AbortSignal.timeout(6000)
+      cache:'no-store',headers:{apikey:publishableKey},signal:AbortSignal.timeout(6000)
     })
     if(!response.ok) throw Error('Catalog HTTP '+response.status)
-    const next=(await response.json()).filter(t=>t.id!==72||t.metadata.title!=='我是地狱外传：东欧篇').map(readTitle)
+    const rows=await response.json()
+    if(run!==catalogRequest)return
+    const next=[]
+    pendingOrigins.clear()
+    for(const {id,metadata} of rows){
+      if(withdrawn.has(id))continue
+      try{
+        const f=readTitle({id,metadata})
+        if(approvedOrigin(id,metadata))next.push(f)
+        else {present(f);pendingOrigins.set(id,f)}
+      }catch{console.warn('Invalid catalog entry',id)}
+    }
+    catalogState='ready'
     heroes.splice(0,heroes.length,...[...new Set([12,65,7,...next.map(x=>x.id)])].filter(id=>next.some(x=>x.id===id&&x.img)).slice(0,3))
     if(slide>=heroes.length)slide=0
     const ids=new Set(next.map(f=>f.id))
@@ -47,9 +99,17 @@ async function loadCatalog(){
     order.splice(0,order.length,...sorted)
 
     document.documentElement.dataset.catalog='supabase'
-    if(document.activeElement?.tagName!=='TEXTAREA'){
+    {
       render()
       if(draft!=null && $('main textarea'))$('main textarea').value=draft
     }
-  }catch(error){console.warn('DAIMS: using bundled catalog',error.message)}
+  }catch(error){
+    if(run!==catalogRequest)return
+    catalogState='error'
+    document.documentElement.dataset.catalog='error'
+    films.length=heroes.length=0
+    pendingOrigins.clear()
+    console.warn('DAIMS: catalog unavailable',error.message)
+    render()
+  }
 }

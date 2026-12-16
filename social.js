@@ -67,7 +67,7 @@ async function participation(id){
  const rows=await result(tbl('posts').select('id,subject,title_id,author').in('id',ids.slice(i,i+50)))
  rows.forEach(t=>threads.set(t.id,t))
  }
- const rows=ids.map(k=>threads.get(k)).filter(Boolean)
+ const rows=ids.map(k=>threads.get(k)).filter(t=>t&&(t.title_id==null||find(t.title_id)))
  return '<h3>'+tx('参与的讨论','Discussions')+' · '+rows.length+'</h3><div class="participation">'+(rows.map(t=>'<div class="entry"><div class="line"><small>'+(t.author===id?tx('发起','Started'):tx('回复','Replied'))+' · '+dateOf(latest.get(t.id))+'</small>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</div><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a></div>').join('')||'<p>'+tx('还没有参与讨论','No discussions yet')+'</p>')+'</div>'
 }
 async function profilePage(id){
@@ -96,13 +96,14 @@ async function board(id){
  const f=id&&find(id)
  if(id&&!f)return '404'
  const items=await many(()=>{let req=tbl('posts').select('id,subject,parent,author,created_at,title_id').order('created_at',{ascending:false});return f?req.eq('title_id',f.id):req})
- const roots=items.filter(t=>!t.parent),accounts=await people(roots.map(t=>t.author))
+ const roots=items.filter(t=>!t.parent&&(t.title_id==null||find(t.title_id))),accounts=await people(roots.map(t=>t.author))
  return `<div class="line heading"><h2>${f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions')}</h2>${button('topic',f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic'),id||'','primary')}</div>
 
  ${roots.map(t=>'<div class="entry"><small>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</small><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+' · '+items.filter(x=>x.parent===t.id).length+tx(' 回复',' replies')+'</small></div></div>').join('')||'<p>'+tx('还没有话题','No topics yet')+'</p>'}`
 }
 async function thread(id){
  const root=await result(tbl('posts').select('*').eq('id',id).is('parent',null).single())
+ if(root.title_id!=null&&!find(root.title_id))return '404'
  const replies=await many(()=>tbl('posts').select('*').eq('parent',id).order('created_at'))
  const posts=[root,...replies],accounts=await people(posts.map(t=>t.author))
  return '<a href="#'+(root.title_id==null?'board':'film/'+root.title_id)+'">' +icon('back')+ ' '+((root.title_id==null?null:find(root.title_id)?.title)||tx('全站讨论','Global'))+'</a><h2>'+esc(root.subject)+'</h2>'+posts.map(t=>'<div class="entry"><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+'</small>'+(t.author===me()?button(t.parent?'deleteReply':'deleteTopic',tx('删除','Delete'),t.id+':'+(t.title_id??''),'push'):'')+'</div><p>'+esc(t.body)+'</p></div>').join('')+button('reply',tx('回复','Reply'),root.id+':'+(root.title_id??''),'primary')
@@ -124,7 +125,18 @@ function mountSocial(){
  html='<h2>'+tx('用户','Members')+'</h2><div class="people">'+list.map(person).join('')+'</div>'
  }
  if(p==='moderate'||p==='submissions')html=await submissions(p==='moderate',id)
- if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
+ if(p==='admin'&&admin){
+   const rows=await many(()=>tbl('titles').select('id,metadata').order('id'))
+   if(epoch!==socialEpoch)return
+   pendingOrigins.clear()
+   for(const record of rows){
+     if(withdrawn.has(record.id)||approvedOrigin(record.id,record.metadata))continue
+     const f=readTitle(record)
+     present(f)
+     pendingOrigins.set(f.id,f)
+   }
+ }
+ if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+(pendingOrigins.size?'<h3>'+tx('待核实来源','Source review')+' · '+pendingOrigins.size+'</h3>'+[...pendingOrigins.values()].map(f=>'<div class="entry line">'+f.title+' · '+f.creator+button('modify',tx('核对来源','Review'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join('')+'<h3>'+tx('已收录','Published')+'</h3>':'')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
  if(epoch===socialEpoch)root.innerHTML=html
  })().catch(err=>{if(epoch===socialEpoch){root.innerHTML='<p>'+tx('暂时无法加载','Unavailable')+'</p>'+(me()&&p==='profile'?button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):'');console.warn(err.message)}})
 }
@@ -222,7 +234,7 @@ async function act(k,ref){
  if(k==='retire'&&admin&&confirm(tx('从片库下架此作品？','Remove this title from the catalog?'))){
  await result(rpc('manage',{remove_id:Number(id)}));await loadCatalog();location.hash='admin'
  }
- if(admin&&(k==='modify'||k==='addTitle'))return editCatalog(k==='modify'?find(id):null)
+ if(admin&&(k==='modify'||k==='addTitle'))return editCatalog(k==='modify'?(find(id)||pendingOrigins.get(Number(id))):null)
  mountSocial()
 }
 main.addEventListener('click',async e=>{

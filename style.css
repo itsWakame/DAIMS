@@ -258,3 +258,5 @@ dialog form.catalogEdit textarea{min-height:104px;height:120px}
 }
 
 .participation{max-height:24rem;overflow:auto;scrollbar-width:thin}.participation .line{font-size:13px;color:var(--mid)}.participation .topic{overflow-wrap:anywhere}
+
+.sourceText{overflow-wrap:anywhere}dialog form .originCheck input[type=checkbox],.light dialog form .originCheck input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 8px 3px 0;accent-color:var(--accent)}
