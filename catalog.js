@@ -35,7 +35,7 @@ async function loadCatalog(){
     })
     if(!response.ok) throw Error('Catalog HTTP '+response.status)
     const next=(await response.json()).filter(t=>t.id!==72||t.metadata.title!=='我是地狱外传：东欧篇').map(readTitle)
-    heroes.splice(0,heroes.length,...[...new Set([7,12,0,...next.map(x=>x.id)])].filter(id=>next.some(x=>x.id===id&&x.img)).slice(0,3))
+    heroes.splice(0,heroes.length,...[...new Set([12,65,7,...next.map(x=>x.id)])].filter(id=>next.some(x=>x.id===id&&x.img)).slice(0,3))
     const ids=new Set(next.map(f=>f.id))
     const sorted=[...new Set([...order.filter(id=>ids.has(id)),...ids])]
     const draft=$('main textarea')?.value

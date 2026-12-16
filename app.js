@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',board:'讨论区'},heroes=[7,12,0],order=[67,70,65,71,50,51,57,55,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
+const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',board:'讨论区'},heroes=[12,65,7],order=[67,65,51,57,50,55,70,71,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
 for(const f of films)if(!order.includes(f.id))order.push(f.id)
 let slide=0,filter={},q='',db={}
 try{db=JSON.parse(localStorage.aims1||'{}')}catch{}
@@ -6,9 +6,16 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const get=f=>({...db[f.id],score:votes[f.id]}),find=id=>films.find(x=>x.id==id),meta=f=>[f.type,f.genre,f.runtime].filter(Boolean).join('　·　')
 function save(f,obj){db[f.id]={...db[f.id],...obj};try{localStorage.aims1=JSON.stringify(db)}catch{alert(tr('浏览器未允许存储，本次更改仅在当前页面有效。'))}}
 function art(f){return f.img?'<img loading="lazy" src="'+f.img+'" alt="">':'<div class="cover c'+f.id+'">'+f.title+'</div>'}
-function card(f){return `<article><a href="#film/${f.id}">${art(f)}<strong>${f.title}</strong><small>${f.year} · ${f.type} · ${f.title==='归墟'?f.creator:f.genre} 　${summary(f)}</small></a><button class="plus" data-add="${f.id}" aria-label="切换片单">${get(f).status?'✓':'＋'}</button></article>`}
+const mark=filled=>'<svg width="15" height="18" viewBox="0 0 18 22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7"><path d="M2 2H16V20L9 15L2 20Z"/></svg>'
+function card(f){
+ const saved=!!get(f).status,score=stats[f.id]
+ return `<article><a href="#film/${f.id}">${art(f)}<div class="caption"><strong>${f.title}</strong>${score?'<b>★ '+Number(score.average).toFixed(1)+'</b>':''}</div><small>${f.year} · ${f.type} · ${f.title==='归墟'?f.creator:f.genre}</small></a><button class="plus ${saved?'saved':''}" data-add="${f.id}" aria-pressed="${saved}" aria-label="切换片单">${mark(saved)}</button></article>`
+}
 const grid=a=>a.length?'<div class="grid">'+a.map(card).join('')+'</div>':'<p class="empty">这里暂时没有作品。　<a href="#library" onclick="resetFilters()">浏览全部作品 ↗</a></p>'
-function hero(f){return `<div class="hero h${f.id}" style="--pic:url('${f.img}')"><div class="copy"><b>✦　DAIMS 精选</b><h1>${f.title}</h1><div class="meta">${f.year}　 /　 ${meta(f)}　 /　 ${f.creator}</div><p>${f.description}</p><div class="actions"><a class="primary" href="#film/${f.id}">查看详情　↗</a><button data-add="${f.id}">${get(f).status?'✓ 已加入':'＋ 加入片单'}</button></div></div><aside><em>0${slide+1}</em> / 0${heroes.length}　<button data-step="-1" aria-label="上一部">←</button><button data-step="1" aria-label="下一部">→</button></aside></div>`}
+function hero(f){
+ const arrow='<svg width="22" height="18" viewBox="0 0 22 18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 9h19m-7-7 7 7-7 7"/></svg>'
+ return `<div class="hero h${f.id}"><a class="still" href="#film/${f.id}"><img src="${f.img}" alt="${f.title}" fetchpriority="high"></a><div class="copy"><div class="kicker">本期选片</div><h1>${f.title}</h1><div class="meta">${[f.year,f.type,f.genre,f.runtime,f.creator].filter(Boolean).join('  ·  ')}</div><p>${f.description}</p><div class="actions"><a class="primary" href="#film/${f.id}">查看详情　→</a><button data-add="${f.id}">${mark(!!get(f).status)}${get(f).status?'已加入':'加入片单'}</button></div><aside><button data-step="-1" aria-label="上一部" style="transform:rotate(180deg)">${arrow}</button>0${slide+1}<i style="--offset:${slide*33.333}%"></i>0${heroes.length}<button data-step="1" aria-label="下一部">${arrow}</button></aside></div></div>`
+}
 function section(name,href,content){return '<section><h2>'+name+'<a href="#'+href+'">查看全部　↗</a></h2>'+content+'</section>'}
 function rows(a,personal=false){return a.map((f,i)=>`<a class="row" href="#film/${f.id}"><b>${String(i+1).padStart(2,'0')}</b>${art(f)}<div>${f.title}<small>${f.creator}</small></div><span>${personal?'★ '+get(f).score:f.year+' · '+f.award}</span></a>`).join('')||'<p>给作品打分后，这里会生成你的个人榜单。</p>'}
 function tabs(key,arr){return '<div class="tabs">'+arr.map((v,i)=>'<button data-key="'+key+'" class="'+((filter[key]||arr[0])===v?'active':'')+'">'+v+'</button>').join('')+'</div>'}
@@ -21,7 +28,7 @@ $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'
 let a=order.map(find),f=find(id),html=''
 if(['board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
 else if(p==='film'&&!f)html='<section>404</section>'
-else if(p=='home')html=(heroes.length?hero(find(heroes[slide])):'')+section('精选作品','library',grid(a.slice(0,8)))+section('AI 全民制作人','library',grid(films.filter(x=>x.collection==='AI全民制作人').slice(0,4)))+section('电影节获奖作品','rank',rows(films.filter(x=>x.award).slice(0,3)))+section('长片与剧集','library',grid(films.filter(x=>x.type!=='短片')))
+else if(p=='home')html=(heroes.length?hero(find(heroes[slide])):'')+section('精选作品','library',grid(a.slice(0,4)))+section('AI 全民制作人','library',grid(films.filter(x=>x.collection==='AI全民制作人').slice(0,4)))+section('电影节获奖作品','rank',rows(films.filter(x=>x.award).slice(0,3)))+section('长片与剧集','library',grid(films.filter(x=>x.type!=='短片'&&!a.slice(0,4).includes(x)).slice(0,8)))
 else if(p=='film'&&f)html=detail(f)
 else{
 let title=pages[p]||({mine:'我的片单',about:'关于 DAIMS',creator:f?.creator})[p]||'DAIMS',body=''
