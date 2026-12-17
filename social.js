@@ -107,7 +107,9 @@ function mountSocial(){
  if(p==='board')html=await board()
  if(p==='thread')html=await thread(id)
  if(p==='members'){
- const list=await many(()=>tbl('profiles').select('*').order('nickname').order('id'))
+ const list=await many(()=>tbl('profiles').select('*').order('registered_at',{ascending:true,nullsFirst:false}).order('id'))
+ const rank=person=>roles.get(person.id)==='owner'?0:roles.get(person.id)==='admin'?1:2
+ list.sort((a,b)=>rank(a)-rank(b))
  html='<h2>'+tx('用户','Members')+'</h2><div class="people">'+list.map(person).join('')+'</div>'
  }
  if(p==='moderate'||p==='submissions')html=await submissions(p==='moderate',id)
