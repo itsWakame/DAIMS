@@ -146,7 +146,7 @@ async function editCatalog(f){
  field('source',tx('原作者或官方署名页（仅供核对）','Creator or official credits URL (reference only)'),'type="url" required pattern="https://.+"')+field('watchUrl',tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)'),'type="url" pattern="https://.+"')+
  field('img',tx('封面网址或站内路径','Cover URL or local path'),'',raw.img?.startsWith('data:')?'':raw.img)+
  '<label>'+tx('上传横版封面','Upload landscape cover')+'<input type="file" name="upload" accept="image/jpeg,image/webp,image/png"></label>'+
- '<div class="full preview">'+(f?art(f):'')+'</div><button type="button" id="clearCover">'+tx('清除封面','Clear cover')+'</button>'+
+ '<div class="full preview">'+(f?art(f,'card'):'')+'</div><button type="button" id="clearCover">'+tx('清除封面','Clear cover')+'</button>'+
  desc('description',tx('中文简介','Chinese synopsis'),raw.description)+desc('en',tx('英文简介','English synopsis'),raw.en||summaries[f?.id]||'')+
  '<div class="full"><h3>'+tx('分季、系列与番外','Seasons, films & specials')+'</h3><div id="seriesRows"></div><button type="button" id="moreGroup">'+icon('add')+tx('添加分组','Add group')+'</button></div>'
  const form=sheet(empty?tx('添加作品','Add title'):tx('编辑作品','Edit title'),fields+sourceCheck(),async x=>{

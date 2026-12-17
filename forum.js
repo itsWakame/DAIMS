@@ -160,6 +160,7 @@ async function setStatus(f,status){
 document.addEventListener('error',e=>{
  const img=e.target
  if(img.tagName!=='IMG'||!img.closest('main')||img.classList.contains('avatar'))return
+ if(img.hasAttribute('srcset')){img.removeAttribute('srcset');return}
  const f=films.find(f=>img.getAttribute('src')===f.img)
  const local=bundledTitles.get(f?.id)
  const alt=local?.source===f?.source?local?.img:null
