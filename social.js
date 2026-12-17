@@ -69,7 +69,7 @@ async function participation(id){
  rows.forEach(t=>threads.set(t.id,t))
  }
  const rows=ids.map(k=>threads.get(k)).filter(t=>t&&(t.title_id==null||find(t.title_id)))
- return '<h3>'+tx('参与的讨论','Discussions')+' · '+rows.length+'</h3><div class="participation">'+(rows.map(t=>'<div class="entry"><div class="line"><small>'+(t.author===id?tx('发起','Started'):tx('回复','Replied'))+' · '+dateOf(latest.get(t.id))+'</small>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</div><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a></div>').join('')||'<p>'+tx('还没有参与讨论','No discussions yet')+'</p>')+'</div>'
+ return '<h2>'+icon('bubble')+tx('参与的讨论','Discussions')+'<span>'+rows.length+'</span></h2><div class="participation">'+(rows.map(t=>'<div class="profileTopic"><a href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div><span>'+(t.author===id?tx('发起','Started'):tx('回复','Replied'))+' · '+dateOf(latest.get(t.id))+'</span><span>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</span></div></div>').join('')||'<p class="feedEmpty">'+tx('还没有参与讨论','No discussions yet.')+'</p>')+'</div>'
 }
 async function profilePage(id){
  if(!id&&!me())return button('login',tx('登录','Sign in'))
@@ -90,8 +90,8 @@ async function profilePage(id){
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
  <div class="profileTools">${self?'<a href="#submissions">'+icon('paper')+' '+tx('我的投稿','My submissions')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+icon('checklist')+' '+tx('管理投稿','Review submissions')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+icon('shelf')+' '+tx('管理作品','Manage catalog')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
  <div class="profileFeed"><section>${discussionList}</section><section>
- <h3>${tx('评价历史','Activity')}</h3>
- ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}</section></div>`
+ <h2>${icon('star')}${tx('评价历史','Activity')}<span>${history.length}</span></h2>
+ ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p class="feedEmpty">'+tx('还没有评分或评论','No ratings or reviews yet.')+'</p>'}</section></div>`
 }
 function mountSocial(){
  const root=$('#social'),epoch=++socialEpoch
