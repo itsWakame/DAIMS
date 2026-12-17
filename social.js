@@ -9,19 +9,20 @@ async function result(request){
 }
 function syncIdentity(){
  const id=user?.id
- admin=false
+ admin=owner=false;unread=0;watch={};postScores.clear();bell()
+ syncRoles().catch(()=>{})
  if(!id){profileReady=Promise.resolve();return}
- profileReady=result(tbl('profiles').upsert({id,nickname:'DAIMS '+id.slice(0,6)},{onConflict:'id',ignoreDuplicates:true}))
+ profileReady=result(tbl('profiles').upsert({id,nickname:String(user.user_metadata?.nickname||'').trim().slice(0,40)||'DAIMS '+id.slice(0,6)},{onConflict:'id',ignoreDuplicates:true}))
  profileReady.catch(()=>{})
- result(rpc('admin')).then(ok=>{if(user?.id===id){admin=ok;mountSocial()}}).catch(()=>{})
+ checkInbox()
 }
 const dateOf=t=>new Date(t).toLocaleDateString(en?'en-US':'zh-CN')
 const button=(key,label,val='',style='')=>`<button type="button" data-act="${key}" data-ref="${esc(val)}" class="${style}">${label}</button>`
 const titleLink=id=>find(id)?'<a href="#film/'+Number(id)+'">'+find(id).title+'</a>':''
 const me=()=>user?.id
 const avatar=p=>p?.avatar?.startsWith('data:image/jpeg;base64,')?'<img class="avatar" src="'+esc(p.avatar)+'" alt="">':'<i class="avatar">'+esc(Array.from(p?.nickname||'D')[0])+'</i>'
-const person=p=>p?`<a class="person" href="#profile/${p.id}">${avatar(p)}${esc(p.nickname)}</a>`:'DAIMS'
-const withBody=c=>c.spoiler?'<details><summary>'+tx('含剧透 · 展开评论','Spoiler · Show review')+'</summary><p>'+esc(c.body)+'</p></details>':'<p>'+esc(c.body)+'</p>'
+const person=p=>p?`<a class="person" href="#profile/${p.id}">${avatar(p)}${esc(p.nickname)}${badge(p.id)}</a>`:'DAIMS'
+const withBody=c=>c.spoiler?'<details><summary>'+tx('含剧透 · 展开评论','Spoiler · Show review')+'</summary>'+markdown(c.body)+'</details>':markdown(c.body)
 async function people(ids){
  const map=new Map(),all=[...new Set(ids)].filter(Boolean)
  for(let i=0;i<all.length;i+=50){
@@ -44,14 +45,14 @@ function review(c,profile){
  const own=c.author===me()
  return `<div class="entry"><div class="line">${profile?titleLink(c.title_id):person(c.profile)} <b>${icon('star')} ${c.score}</b><small>${dateOf(c.created_at)}</small></div>${withBody(c)}
  <div class="line">${[1,-1].map(n=>button('vote',(icon(n===1?'up':'down')+' ')+(n===1?c.ups:c.downs),c.id+':'+n,c.mine===n?'marked':'')).join('')}
- ${own?button('edit',tx('编辑','Edit'),c.id):''}${own||admin?button('remove',tx('删除','Delete'),c.id):''}</div></div>`
+ ${own?button('edit',tx('编辑','Edit'),c.id):''}${own?button('remove',tx('删除','Delete'),c.id):''}</div></div>`
 }
 async function filmSocial(f){
  const data=await many(()=>rpc('comments',{film:f.id,newest:!hot}))
  const authors=await people(data.map(c=>c.author))
  const own=data.find(c=>c.author===me())
  const write=own?button('edit',tx('编辑评论','Edit review'),own.id):votes[f.id]?button('write',tx('写评论','Review'),f.id,'primary'):me()?tx('评分后可评论','Rate to review'):button('login',tx('登录评分','Sign in to rate'))
- return `<div class="line heading"><h2>${tx('评论','Reviews')} · ${data.length}</h2>${admin?button('modify',tx('编辑作品','Edit title'),f.id):''}${admin?button('retire',tx('下架作品','Remove title'),f.id):''}</div>
+ return `<div class="line heading"><h2>${tx('评论','Reviews')} · ${data.length}</h2>${admin?button('modify',tx('编辑作品','Edit title'),f.id):''}${owner?button('retire',tx('下架作品','Remove title'),f.id):''}</div>
  <div class="line">${button('hot',tx('最热','Top'),'',hot?'marked':'')}${button('new',tx('最新','Latest'),'',hot?'':'marked')}<div class="push">${write}</div></div>
  ${data.map(c=>review({...c,profile:authors.get(c.author)})).join('')||'<p>'+tx('还没有评论','No reviews yet')+'</p>'}`
 }
@@ -82,31 +83,15 @@ async function profilePage(id){
  many(()=>tbl('follows').select('follower').eq('following',id).order('follower')),participation(id)])
  const followed=followers.some(x=>x.follower===me())
  const mean=history.length?(history.reduce((s,x)=>s+x.score,0)/history.length).toFixed(1):'—'
- const action=self?button('settings',tx('编辑资料','Edit profile'))+button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):button(followed?'unfollow':'follow',followed?tx('取消关注','Unfollow'):tx('关注','Follow'),id,'primary')
+ const action=self?button('settings',tx('编辑资料','Edit profile'))+button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out'))+importControl():button(followed?'unfollow':'follow',followed?tx('取消关注','Unfollow'):tx('关注','Follow'),id,'primary')
  const metrics=[[history.length,tx('评分','Ratings')],[mean,tx('平均分','Mean')],[comments.length,tx('评论','Reviews')],[comments.reduce((n,c)=>n+Number(c.ups),0),tx('获赞','Upvotes')]]
- return `<div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)}</h1><small>${p.registered_at?tx('注册于 ','Joined ')+dateOf(p.registered_at):''}</small><p>${esc(p.bio)}</p></div></div>
- <div class="line">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}${action}</div></div>
+ return `<div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)} ${badge(id)}</h1><small>${p.registered_at?tx('注册于 ','Joined ')+dateOf(p.registered_at):''}</small><p>${esc(p.bio)}</p></div></div>
+ <div class="line">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}${action}${roleControl(id)}</div></div>
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
- <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ' +icon('open')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ' +icon('open')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
+ <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ' +icon('open')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ' +icon('open')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
  ${discussionList}
  <h3>${tx('评价历史','Activity')}</h3>
  ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}`
-}
-async function board(id){
- const f=id&&find(id)
- if(id&&!f)return '404'
- const items=await many(()=>{let req=tbl('posts').select('id,subject,parent,author,created_at,title_id').order('created_at',{ascending:false});return f?req.eq('title_id',f.id):req})
- const roots=items.filter(t=>!t.parent&&(t.title_id==null||find(t.title_id))),accounts=await people(roots.map(t=>t.author))
- return `<div class="line heading"><h2>${f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions')}</h2>${button('topic',f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic'),id||'','primary')}</div>
-
- ${roots.map(t=>'<div class="entry"><small>'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</small><a class="topic" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+' · '+items.filter(x=>x.parent===t.id).length+tx(' 回复',' replies')+'</small></div></div>').join('')||'<p>'+tx('还没有话题','No topics yet')+'</p>'}`
-}
-async function thread(id){
- const root=await result(tbl('posts').select('*').eq('id',id).is('parent',null).single())
- if(root.title_id!=null&&!find(root.title_id))return '404'
- const replies=await many(()=>tbl('posts').select('*').eq('parent',id).order('created_at'))
- const posts=[root,...replies],accounts=await people(posts.map(t=>t.author))
- return '<a href="#'+(root.title_id==null?'board':'film/'+root.title_id)+'">' +icon('back')+ ' '+((root.title_id==null?null:find(root.title_id)?.title)||tx('全站讨论','Global'))+'</a><h2>'+esc(root.subject)+'</h2>'+posts.map(t=>'<div class="entry"><div class="line">'+person(accounts.get(t.author))+'<small>'+dateOf(t.created_at)+'</small>'+(t.author===me()?button(t.parent?'deleteReply':'deleteTopic',tx('删除','Delete'),t.id+':'+(t.title_id??''),'push'):'')+'</div><p>'+esc(t.body)+'</p></div>').join('')+button('reply',tx('回复','Reply'),root.id+':'+(root.title_id??''),'primary')
 }
 function mountSocial(){
  const root=$('#social'),epoch=++socialEpoch
@@ -117,6 +102,7 @@ function mountSocial(){
  ;(async()=>{
  let html=''
  if(p==='film'){const blocks=await Promise.allSettled([filmSocial(find(id)),board(id)]);html=blocks.map(x=>x.status==='fulfilled'?x.value:'<p>'+tx('暂时无法加载','Unavailable')+'</p>').join('<hr>')}
+ if(p==='messages')html=await notices()
  if(p==='profile')html=await profilePage(id)
  if(p==='board')html=await board()
  if(p==='thread')html=await thread(id)
@@ -136,7 +122,7 @@ function mountSocial(){
      pendingOrigins.set(f.id,f)
    }
  }
- if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+button('addTitle',tx('添加作品','Add title'),'','primary')+(pendingOrigins.size?'<h3>'+tx('待核实来源','Source review')+' · '+pendingOrigins.size+'</h3>'+[...pendingOrigins.values()].map(f=>'<div class="entry line">'+f.title+' · '+f.creator+button('modify',tx('核对来源','Review'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join('')+'<h3>'+tx('已收录','Published')+'</h3>':'')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+button('retire',tx('下架','Remove'),f.id)+'</div>').join(''):'403'
+ if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+(owner?button('addTitle',tx('添加作品','Add title'),'','primary'):'')+(pendingOrigins.size?'<h3>'+tx('待核实来源','Source review')+' · '+pendingOrigins.size+'</h3>'+[...pendingOrigins.values()].map(f=>'<div class="entry line">'+f.title+' · '+f.creator+button('modify',tx('核对来源','Review'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join('')+'<h3>'+tx('已收录','Published')+'</h3>':'')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join(''):'403'
  if(epoch===socialEpoch)root.innerHTML=html
  })().catch(err=>{if(epoch===socialEpoch){root.innerHTML='<p>'+tx('暂时无法加载','Unavailable')+'</p>'+(me()&&p==='profile'?button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):'');console.warn(err.message)}})
 }
@@ -174,6 +160,7 @@ const fieldSocial=(name,label,attrs='')=>'<label>'+label+'<input required name="
 const textBox=(val='')=>'<textarea name="body" required rows="8" placeholder="'+tx('写下你的想法…','Write your thoughts…')+'">'+esc(val)+'</textarea>'
 async function act(k,ref){
  const [id,extra]=ref.split(':'),c=shownReviews.get(id)
+ if(k==='jump'){const el=document.getElementById('post-'+id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.animate([{background:'var(--tint)'},{background:'transparent'}],{duration:1400})}return}
  if(k==='hot'||k==='new'){hot=k==='hot';mountSocial();return}
  if(k==='following'||k==='followers'){
  const out=k==='following',rows=await many(()=>tbl('follows').select('*').eq(out?'follower':'following',id).order(out?'following':'follower'))
@@ -181,6 +168,29 @@ async function act(k,ref){
  return
  }
  if(!me()){afterLogin=false;panel('login');return}
+ if(k==='importList'){
+ const rows=localEntries()
+ if(!rows.length)return
+ if(!confirm(tx('将这台设备未登录时的片单合并到你的账号？已有状态会保留。','Merge this device’s list into your account? Existing entries will be kept.')))return
+ await result(tbl('watch').upsert(rows,{onConflict:'user_id,title_id',ignoreDuplicates:true}))
+ await refresh();return
+ }
+ if(k==='markAll'){await result(tbl('messages').update({seen:true}).eq('recipient',me()).eq('seen',false));checkInbox();mountSocial();return}
+ if(owner&&['promote','demote'].includes(k)){
+ const enabled=k==='promote'
+ if(confirm(enabled?tx('将这位用户设为管理员？','Grant this member admin access?'):tx('撤销这位用户的管理员权限？','Remove admin access?'))){
+ await result(rpc('set_admin',{target:id,enabled}));await syncRoles()
+ }
+ return
+ }
+ if(k==='postvote'){
+ const value=Number(extra)
+ await result(postScores.get(id)?.mine===value?tbl('post_votes').delete().eq('voter',me()).eq('post_id',id):tbl('post_votes').upsert({voter:me(),post_id:id,value},{onConflict:'voter,post_id'}))
+ await loadScores([{id}])
+ const b=main.querySelector('[data-ref="'+id+':1"][data-act=postvote]')
+ if(b)b.parentElement.outerHTML=postControls({id})
+ return
+ }
  if(k==='submit')return panel('submit')
  if(admin&&['accept','return'].includes(k))return decide(k,id)
  if(k==='logout'){await result(api.auth.signOut({scope:'local'}));location.hash='home';return}
@@ -221,20 +231,20 @@ async function act(k,ref){
  if(k==='deleteTopic'||k==='deleteReply'){
  const topic=k==='deleteTopic'
  if(!confirm(topic?tx('删除这条讨论及其全部回复？此操作无法撤销。','Delete this topic and all its replies? This cannot be undone.'):tx('删除这条回复？','Delete this reply?')))return
- await result(tbl('posts').delete().eq('id',id).eq('author',me()).select('id').single())
+ await result(tbl('posts').delete().eq('id',id).select('id').single())
  if(topic){location.hash=extra===''?'board':'film/'+extra;return}
  }
  if(k==='topic'||k==='reply'){
- const reply=k==='reply',scope=reply?extra:(location.hash.startsWith('#film/')?String(find(location.hash.split('/')[1]).id):'')
- sheet(reply?tx('回复','Reply'):tx('发起讨论','New topic'),(reply?'':fieldSocial('subject',tx('标题','Subject'),'maxlength="160"'))+textBox(),async x=>{
- const row=await result(tbl('posts').insert({...x,parent:reply?id:null,title_id:scope===''?null:Number(scope)}).select('id').single())
+ const reply=k==='reply',post=reply?threadPosts.get(id):null,scope=reply?String(post.title_id??''):(location.hash.startsWith('#film/')?String(find(location.hash.split('/')[1]).id):'')
+ sheet(reply?tx('回复','Reply'):tx('发起讨论','New topic'),(reply?'<blockquote>'+quoteText(post.subject||post.body)+'</blockquote>':fieldSocial('subject',tx('标题','Subject'),'maxlength="160"'))+textBox(),async x=>{
+ const row=await result(tbl('posts').insert({...x,parent:reply?(post.parent||post.id):null,reply_to:post?.parent?post.id:null,title_id:scope===''?null:Number(scope)}).select('id').single())
  if(!reply)location.hash='thread/'+row.id
  });return
  }
- if(k==='retire'&&admin&&confirm(tx('从片库下架此作品？','Remove this title from the catalog?'))){
- await result(rpc('manage',{remove_id:Number(id)}));await loadCatalog();location.hash='admin'
+ if(k==='retire'&&owner&&confirm(tx('从片库下架此作品？','Remove this title from the catalog?'))){
+ await result(rpc('retire',{target:Number(id)}));await loadCatalog();location.hash='admin'
  }
- if(admin&&(k==='modify'||k==='addTitle'))return editCatalog(k==='modify'?(find(id)||pendingOrigins.get(Number(id))):null)
+ if((admin&&k==='modify')||(owner&&k==='addTitle'))return editCatalog(k==='modify'?(find(id)||pendingOrigins.get(Number(id))):null)
  mountSocial()
 }
 main.addEventListener('click',async e=>{

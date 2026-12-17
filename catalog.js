@@ -60,7 +60,9 @@ function readTitle({id,metadata:m}) {
   f.source=esc(m.source)
   const watch=videoPage(m.watchUrl)
   if(watch)f.watchUrl=watch
+  const local=bundledTitles.get(id)
   if(validCover(m.img))f.img=esc(m.img)
+  else if(local?.source===m.source&&!m.edited&&local?.img)f.img=esc(local.img)
   if(!m.edited&&m.origin!=='checked'){
     if(id===31){f.zh='祝您长寿';f.englishTitle='Long Live the User'}
     if(id===40)f.creator='铃雨云AIGC × 云层 YunCeng'

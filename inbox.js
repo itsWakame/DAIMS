@@ -18,7 +18,11 @@ function editTools(form,action){
  expand.innerHTML=wide?tx('收起','Collapse'):icon('expand')+tx(' 展开',' Expand')
  area.focus()
  }
- bar.append(count,expand);area.after(bar)
+ if(area.name==='body'){
+ const frame=editor(area)
+ const syntax=document.createElement('span');syntax.textContent='Markdown'
+ bar.append(syntax,count,expand);frame.after(bar)
+ }else{bar.append(count,expand);area.after(bar)}
  }
 }
 function confirmationRedirect(){

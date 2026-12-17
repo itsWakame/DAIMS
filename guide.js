@@ -112,7 +112,14 @@ function episodeGuide(f){
  const multi=f.type==='电影'
  return '<section class="guide"><h2>'+tx(multi?'系列作品':'分集目录',multi?'Film series':'Episode guide')+'<small>'+countText(f)+'</small></h2><div class="tabs">'+groups.map((r,i)=>'<button data-group="'+i+'" class="'+(idx===i?'active':'')+'">'+esc(r[en?1:0]||r[0])+'</button>').join('')+'</div><div class="episodeList">'+(g[2]?Array.from({length:g[2]},(_,i)=>'<div>'+(names[i]?'<b>'+String(i+1).padStart(2,'0')+'</b>':'')+esc(names[i]||tx('第 '+(i+1)+(multi?' 部':' 集'),(multi?'Film ':'Episode ')+(i+1)))+'</div>').join(''):'<small>'+tx('集数待定','Episodes TBA')+'</small>')+'</div></section>'
 }
-const paths={members:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a6 6 0 0 1 6-6h2m10 3a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 3 3',next:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',open:'M5 19 19 5M6 5h13v13',star:'M12 2l3 6.4 7 .9-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-.9z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',add:'M4 12h16M12 4v16',close:'M5 5l14 14M19 5 5 19',play:'M6 3l14 9-14 9z',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',expand:'M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6'}
+const paths={
+ bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 21h4',
+ bubble:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+ list:'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',
+ quote:'M10 5C5 6 3 10 3 14v4h7v-7H6M21 5c-5 1-7 5-7 9v4h7v-7h-4',
+ code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+ link:'M10 14l4-4m-5 0 5-5a4 4 0 1 1 6 6l-3 3M7 10l-3 3a4 4 0 0 0 6 6l5-5',
+ members:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a6 6 0 0 1 6-6h2m10 3a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 3 3',next:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',open:'M5 19 19 5M6 5h13v13',star:'M12 2l3 6.4 7 .9-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-.9z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',add:'M4 12h16M12 4v16',close:'M5 5l14 14M19 5 5 19',play:'M6 3l14 9-14 9z',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',expand:'M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6'}
 function icon(key){return '<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="'+(['star','play'].includes(key)?'currentColor':'none')+'"><path d="'+paths[key]+'"/></svg>'}
 async function editCatalog(f){
  const empty=!f

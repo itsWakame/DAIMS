@@ -20,8 +20,9 @@ function topChart(a){
 async function refresh(){
  if(!api)return
  const seq=++version
- const [all,mine]=await Promise.all([api.rpc('daims_stats'),user?api.from('daims_ratings').select('title_id,score').eq('user_id',user.id):{}])
+ const [all,mine,list]=await Promise.all([api.rpc('daims_stats'),user?api.from('daims_ratings').select('title_id,score').eq('user_id',user.id):{},user?tbl('watch').select('title_id,status').eq('user_id',user.id):{}])
  if(seq!==version)return
+ if(!list.error&&!busy)watch=Object.fromEntries((list.data||[]).map(x=>[x.title_id,x.status]))
  online=!all.error
  stats=Object.fromEntries((all.data||[]).map(x=>[x.title_id,x]))
  if(!mine.error) votes=Object.fromEntries((mine.data||[]).map(x=>[x.title_id,x.score]))
@@ -29,7 +30,7 @@ async function refresh(){
 }
 async function rate(f,n){
  if(!user){afterLogin=false;return panel('login')}
- if(busy)return
+ if(busy||(!eligible(f)&&votes[f.id]!==n))return
  busy=true
  try{
  const query=api.from('daims_ratings')
@@ -43,6 +44,7 @@ async function rate(f,n){
 const dialog=document.createElement('dialog')
 document.body.append(dialog)
 function controls(){
+ bell()
  $('#join').textContent=user?tx('个人主页','Profile'):tx('登录','Sign in')
  $('#contribute').innerHTML=icon('add')+tx(' 投稿',' Submit')
 }
@@ -66,7 +68,7 @@ function panel(mode){
  <button class="primary">${tx('提交审核','Submit for review')}</button></form>`
  else html=`<h2>${signup?tx('邮箱注册','Create account'):tx('邮箱登录','Sign in')}</h2>
  ${afterLogin?'<p>'+tx('请先登录后投稿','Sign in to submit a title')+'</p>':''}
- <form>${field('email',tx('邮箱','Email'),'email',254,'autocomplete="email"')}
+ <form>${signup?field('nickname',tx('用户名','Username'),'text',40,'autocomplete="nickname"'):''}${field('email',tx('邮箱','Email'),'email',254,'autocomplete="email"')}
  ${field('password',tx('密码','Password'),'password',128,signup?'minlength="8" autocomplete="new-password"':'autocomplete="current-password"')}
  <button class="primary">${signup?tx('注册','Sign up'):tx('登录','Sign in')}</button>
  <button type="button" id="switch">${signup?tx('已有账号','Sign in instead'):tx('注册账号','Create account')}</button></form>`
@@ -94,7 +96,8 @@ function panel(mode){
  form.hidden=true
  msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ' +icon('open')+ '</a>';mountSocial()
  }else{
- const {data,error}=signup?await api.auth.signUp({...item,options:{emailRedirectTo:confirmationRedirect()}}):await api.auth.signInWithPassword(item)
+ if(signup&&!item.nickname.trim())throw Error(tx('请输入用户名','Enter a username'))
+ const {data,error}=signup?await api.auth.signUp({email:item.email,password:item.password,options:{data:{nickname:item.nickname.trim()},emailRedirectTo:confirmationRedirect()}}):await api.auth.signInWithPassword(item)
  if(error?.code==='email_not_confirmed'){linkPanel(item.email,false);return}
  if(error)throw error
  if(!data.session){linkPanel(item.email,true);return}
@@ -117,6 +120,20 @@ if(api)api.auth.onAuthStateChange((event,session)=>{
  setTimeout(refresh,0)
 })
 
-render()
-loadCatalog()
+async function start(){
+ const token=location.hash.match(/^#verify\/([a-zA-Z0-9_-]+)$/)?.[1]
+ if(token){
+ history.replaceState(null,'',location.pathname)
+ const {error}=await api.auth.verifyOtp({token_hash:token,type:'email'}).catch(()=>({error:true}))
+ if(error){panel('login');dialog.querySelector('[role=status]').textContent=tx('验证链接已失效，请登录后重新发送。','Confirmation expired. Sign in to resend.')}
+ else history.replaceState(null,'','#profile')
+ }else if(location.hash.includes('access_token=')||location.hash.includes('error_description=')){
+ const {data}=await api.auth.getSession()
+ history.replaceState(null,'',location.pathname+(data.session?'#profile':'#home'))
+ if(!data.session)panel('login')
+ }
+ render()
+ loadCatalog()
+}
+start()
 

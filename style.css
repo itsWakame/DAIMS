@@ -260,3 +260,82 @@ dialog form.catalogEdit textarea{min-height:104px;height:120px}
 .participation{max-height:24rem;overflow:auto;scrollbar-width:thin}.participation .line{font-size:13px;color:var(--mid)}.participation .topic{overflow-wrap:anywhere}
 
 .sourceText{overflow-wrap:anywhere}dialog form .originCheck input[type=checkbox],.light dialog form .originCheck input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 8px 3px 0;accent-color:var(--accent)}
+
+/* Discussions, messages and writing */
+#notices:not([hidden]){position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:18px}
+#notices:hover{background:var(--well)}
+#notices b{position:absolute;top:-2px;right:-3px;padding:1px 5px;border-radius:12px;background:var(--solid);color:var(--invert);font-size:10px}
+.roleTag,.scope{font-size:12px;background:var(--tint);color:var(--accent);padding:4px 9px;border-radius:5px;line-height:1.45;font-weight:600;letter-spacing:0;vertical-align:middle}
+.roleTag{white-space:nowrap}
+.scores button:disabled{opacity:.42;cursor:default;background:transparent}
+.cover.missing{display:grid;place-items:center;background:var(--tint);color:var(--accent);padding:14px;aspect-ratio:16/9}
+#social .forum,#social .thread{max-width:910px;margin:12px auto 40px}
+#social .forum .heading{margin-bottom:18px}
+#social .forum h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.035em}
+#social .forum h2:before,#social .prose h2:before{display:none}
+.topicRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:24px 4px;border-top:1px solid var(--rule)}
+.topicRow:last-child{border-bottom:1px solid var(--rule)}
+.subject{font-weight:650;font-size:clamp(18px,2vw,21px);line-height:1.5;letter-spacing:-.02em;grid-column:1;justify-self:start}
+.subject:hover,.thread>a:hover{color:var(--accent)}
+.byline,.activity,.postVotes,.postFoot,.count{display:flex;align-items:center;gap:12px}
+.byline{flex-wrap:wrap;gap:6px 12px}
+.byline .person{font-size:14px;gap:8px}
+.byline .avatar{width:28px;height:28px}
+time,.count,.thread>a{color:var(--mid);font-size:13px;font-variant-numeric:tabular-nums}
+.scope{grid-row:1;grid-column:2;justify-self:end;max-width:220px}
+.activity{grid-row:2;grid-column:2;justify-self:end}
+.count{gap:6px;min-width:42px;justify-content:center}
+.postVotes{gap:2px;background:var(--well);border-radius:20px;padding:2px}
+#social .postVotes button,#social .postFoot>button{border:0;padding:6px 10px;border-radius:18px;color:var(--mid);gap:5px;font-size:13px;font-weight:550}
+#social .postVotes button[aria-pressed=true],#social .postVotes button:hover{color:var(--accent);background:var(--tint)}
+.emptyBoard{text-align:center;padding:64px 12px;color:var(--mid);border-block:1px solid var(--rule)}
+.emptyBoard .glyph{font-size:34px}
+#social .thread{max-width:790px}
+.thread h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.04em;line-height:1.35;margin:25px 0 4px}
+.postItem{padding:24px 0;border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+.thread h3{margin:32px 0 0}
+.postItem .avatar{width:35px;height:35px}
+.postFoot{margin-top:18px}
+#social .quoted,.prose blockquote,dialog blockquote{margin:16px 0 8px;display:block;max-width:100%;border:0;border-left:3px solid var(--accent);background:var(--well);color:var(--mid);text-align:left;padding:12px 16px;border-radius:0 7px 7px 0;overflow-wrap:anywhere}
+.prose{line-height:1.82;overflow-wrap:anywhere;font-size:16px;color:var(--ink);text-align:left}
+#social .prose p,.prose p{white-space:normal;margin:14px 0;color:inherit;line-height:inherit}
+.prose :is(h1,h2,h3,h4,h5,h6),#social .prose :is(h1,h2,h3){display:block;font-size:1.22em;margin:1em 0 .45em;letter-spacing:0}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.prose code{background:var(--well);padding:2px 5px;border-radius:4px;font-size:.9em}
+.prose pre,.prose table{display:block;overflow:auto;max-width:100%;background:var(--well);padding:14px;border-radius:6px}
+.prose td,.prose th{border:1px solid var(--rule);padding:5px 10px}
+.notice{display:grid;grid-template-columns:1fr auto;gap:7px 14px;align-items:center;position:relative;padding:22px 16px 22px 24px;border-top:1px solid var(--rule)}
+.notice span{grid-column:1/-1;font-size:14px;color:var(--mid)}
+.notice:hover{background:var(--paper)}
+.notice.fresh:before{content:"";position:absolute;left:4px;top:29px;width:8px;height:8px;border-radius:100%;background:var(--accent)}
+dialog:has(.editor){width:min(745px,95vw)}
+.editor{background:var(--bg);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:12px}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.formatting{display:flex;align-items:center;gap:3px;padding:7px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.formatting button{min-width:32px;height:32px;margin:0;border:0;padding:5px;font-size:15px;color:var(--ink)}
+.formatting button:last-child{margin-left:auto;font-size:13px;color:var(--accent);font-weight:600}
+dialog form .editor textarea,.light dialog form .editor textarea,dialog form .editor textarea:focus,.light dialog form .editor textarea:focus,.previewBody{border:0;margin:0;background:transparent;box-shadow:none;outline:0;padding:20px 22px;min-height:230px;height:35dvh;overflow:auto;color:var(--ink);font-size:16px;line-height:1.8;resize:vertical}
+dialog form .editor textarea.tall,.light dialog form .editor textarea.tall{height:56dvh}
+dialog form .editor [hidden]{display:none!important}
+dialog .writebar{gap:12px;padding:2px 3px}
+.writebar output{margin-left:auto}
+@media(max-width:690px){
+ #notices:not([hidden]){width:25px;font-size:16px;margin-right:3px}
+ .topicRow{grid-template-columns:minmax(0,1fr) auto;padding:19px 0;gap:10px}
+ .topicRow .byline,.subject{grid-column:1/-1}
+ .topicRow .byline{grid-row:1}
+ .activity,.scope{grid-row:3}
+ .scope{grid-column:1;justify-self:start}
+ .activity{gap:6px}
+ .byline time,.notice time{font-size:11px}
+ .notice{grid-template-columns:1fr}
+ .formatting{gap:0;padding:5px}
+ .formatting button{min-width:26px;padding:3px;font-size:14px}
+ .formatting button:last-child{font-size:12px}
+ dialog form .editor textarea,.light dialog form .editor textarea,.previewBody{padding:14px}
+ #social .forum .heading .primary{font-size:13px;padding:9px}
+}
+
+.thread h1{font-family:inherit;font-weight:680}.editor .formatting button:hover{background:var(--well)}.thread .quoted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thread .quoted strong{margin-right:8px}#notices[hidden]{display:none}
+
+@media(max-width:430px){html[lang=en] .community{margin-left:auto}html[lang=en] header:has(#notices:not([hidden])) .mine{margin-left:0}html[lang=en] header:has(#notices:not([hidden])) .logo{margin-right:auto}}
