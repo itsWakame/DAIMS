@@ -18,8 +18,8 @@ p{max-width:740px;line-height:1.9;color:var(--mid)}
 small{display:block;color:var(--mid);font-size:13px;line-height:1.65;margin:5px 0}
 header,nav,header label,.mine,.prefs,.community,.actions,aside,.row,.tabs,.scores,h2,.logo,.kicker{display:flex;align-items:center}
 header{padding:0 var(--pad);gap:clamp(15px,1.6vw,30px);height:80px;border-bottom:1px solid var(--rule);white-space:nowrap}
-.logo{font:900 29px/1 Arial,sans-serif;letter-spacing:-1.8px;gap:9px;margin-right:1.4vw}
-.logo svg{color:var(--accent)}
+.logo{flex:none;width:114px;margin-right:1.4vw}
+.logo svg{display:block;width:100%;height:auto}
 nav{gap:clamp(17px,2vw,35px);height:100%;color:var(--mid);font-weight:500}
 nav a{display:grid;align-items:center;height:100%;position:relative}
 nav .on{color:var(--ink);font-weight:650}
@@ -153,7 +153,7 @@ dialog form[hidden]{display:none!important}
 #social .entry{padding:22px 0}#social .entry p{font-size:16px}
 
 @media(max-width:650px){dialog,.light dialog{padding:20px}.community button{font-size:11px;padding:7px 4px}header{gap:4px}.states a{padding:10px 5px;font-size:12px}.submission{padding:16px}dialog form:has([name=year]){gap:9px}}
-@media(max-width:389px){header .logo{font-size:22px}header label{order:4}}
+@media(max-width:389px){header .logo{width:82px}header label{order:4}}
 
 @media(max-width:1250px){
  body{--pad:4vw}
@@ -210,8 +210,8 @@ dialog form[hidden]{display:none!important}
 }
 @media(max-width:690px){
  header{gap:9px}
- .logo{font-size:22px;gap:5px}
- .logo svg{width:19px}
+ .logo{width:92px}
+
  .mine{margin-left:auto}
  .prefs{border:0;padding:0}
  .prefs button,#contribute,#join{padding:6px;font-size:12px}
@@ -229,7 +229,7 @@ dialog form[hidden]{display:none!important}
  header{gap:5px}#join{padding:7px 9px}
  #contribute,#join,#lang{padding-inline:4px}
  html[lang=en] .community{order:3}
- .logo svg{width:17px}
+
  .prefs{margin:0}
  .grid small{font-size:11px}
 }
