@@ -52,9 +52,9 @@ async function filmSocial(f){
  const authors=await people(data.map(c=>c.author))
  const own=data.find(c=>c.author===me())
  const write=own?button('edit',tx('编辑评论','Edit review'),own.id):votes[f.id]?button('write',tx('写评论','Review'),f.id,'primary'):me()?tx('评分后可评论','Rate to review'):button('login',tx('登录评分','Sign in to rate'))
- return `<div class="line heading"><h2>${tx('评论','Reviews')} · ${data.length}</h2>${admin?button('modify',tx('编辑作品','Edit title'),f.id):''}${owner?button('retire',tx('下架作品','Remove title'),f.id):''}</div>
- <div class="line">${button('hot',tx('最热','Top'),'',hot?'marked':'')}${button('new',tx('最新','Latest'),'',hot?'':'marked')}<div class="push">${write}</div></div>
- ${data.map(c=>review({...c,profile:authors.get(c.author)})).join('')||'<p>'+tx('还没有评论','No reviews yet')+'</p>'}`
+ return `<div class="reviewBlock"><div class="line heading"><h2>${tx('评论','Reviews')}<small>${data.length}</small></h2><div class="manageActions">${admin?button('modify',tx('编辑作品','Edit title'),f.id):''}${owner?button('retire',tx('下架作品','Remove title'),f.id):''}</div></div>
+ <div class="line sortLine">${button('hot',tx('最热','Top'),'',hot?'marked':'')}${button('new',tx('最新','Latest'),'',hot?'':'marked')}<div class="push">${write}</div></div>
+ ${data.map(c=>review({...c,profile:authors.get(c.author)})).join('')||'<div class="emptyBoard">'+icon('star')+'<p>'+tx('还没有评论','No reviews yet')+'</p></div>'}</div>`
 }
 async function participation(id){
  const mine=await many(()=>tbl('posts').select('id,parent,created_at').eq('author',id).order('created_at',{ascending:false}).order('id'))
@@ -101,7 +101,7 @@ function mountSocial(){
  root.textContent=tx('加载中','Loading')
  ;(async()=>{
  let html=''
- if(p==='film'){const blocks=await Promise.allSettled([filmSocial(find(id)),board(id)]);html=blocks.map(x=>x.status==='fulfilled'?x.value:'<p>'+tx('暂时无法加载','Unavailable')+'</p>').join('<hr>')}
+ if(p==='film'){const blocks=await Promise.allSettled([filmSocial(find(id)),board(id)]);html='<div class="filmSocial">'+blocks.map(x=>x.status==='fulfilled'?x.value:'<p>'+tx('暂时无法加载','Unavailable')+'</p>').join('')+'</div>'}
  if(p==='messages')html=await notices()
  if(p==='profile')html=await profilePage(id)
  if(p==='board')html=await board()

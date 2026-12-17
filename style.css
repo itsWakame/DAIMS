@@ -397,3 +397,31 @@ dialog .scores button{margin:0;min-width:0}
 #social .profileTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
 #social .profileTools :is(a,button){justify-content:flex-start}
 @media(max-width:560px){#social .profileTools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Film activity shares one type scale and one grid. */
+#social:has(.filmSocial){max-width:none;padding-top:28px;border:0}
+.filmSocial{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+#social .filmSocial .forum{max-width:none;width:100%;margin:0}
+#social .filmSocial .heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 0 13px;min-height:52px;border-bottom:2px solid var(--ink)}
+#social .filmSocial .heading h2{margin:0;gap:10px;font:700 clamp(21px,2vw,25px)/1.25 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:-.03em}
+#social .filmSocial .heading h2:before{display:none}
+.filmSocial h2 small{color:var(--mid);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.manageActions{display:flex;gap:6px;flex-wrap:wrap}
+#social .filmSocial button,#social .filmSocial .postVotes,.filmSocial .scope{border-radius:2px}
+#social .filmSocial .heading button,#social .filmSocial .push button{height:36px;padding:0 14px;font-size:14px;font-weight:600;margin:0}
+#social .filmSocial .sortLine{margin:0;gap:22px;border-bottom:1px solid var(--rule);min-height:48px}
+#social .sortLine>button{border:none;border-bottom:2px solid transparent;align-self:stretch;background:none;padding:0 2px;margin-bottom:-1px;color:var(--mid);border-radius:0}
+#social .sortLine>button.marked{border-color:var(--accent);color:var(--accent);font-weight:700}
+.sortLine .push{color:var(--mid);font-size:14px}
+#social .filmSocial .emptyBoard{display:flex;align-items:center;justify-content:center;gap:10px;padding:36px 0;border:none;border-bottom:1px solid var(--rule);color:var(--mid)}
+#social .filmSocial .emptyBoard p{margin:0;font-size:15px;line-height:1.5}
+.filmSocial .emptyBoard .glyph{font-size:17px}
+.filmSocial .topicRow{padding-inline:0}
+.filmSocial .topicRow:first-of-type{border-top:0}
+#social .filmSocial .entry .line button{border-radius:2px}
+@media(max-width:560px){
+ #social .filmSocial .heading button,#social .filmSocial .push button{padding:0 9px;font-size:12px;height:34px}
+ #social .filmSocial .heading h2{font-size:20px;gap:6px}
+ #social .filmSocial .sortLine{gap:14px}
+ .filmSocial{gap:26px}
+}
