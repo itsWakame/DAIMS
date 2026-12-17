@@ -11,15 +11,15 @@ function card(f){
  const saved=!!get(f).status,score=stats[f.id]
  return `<article><a href="#film/${f.id}">${art(f)}<div class="caption"><strong>${f.title}</strong>${score?'<b>'+icon('star')+' '+Number(score.average).toFixed(1)+'</b>':''}</div><small>${f.year} · ${f.type} · ${f.original==='归墟'?f.creator:f.genre}${countText(f)?' · '+countText(f):''}</small></a><button class="plus ${saved?'saved':''}" data-add="${f.id}" aria-pressed="${saved}" aria-label="切换片单">${mark(saved)}</button></article>`
 }
-const grid=a=>a.length?'<div class="grid">'+a.map(card).join('')+'</div>':'<p class="empty">这里暂时没有作品。　<a href="#library" onclick="resetFilters()">浏览全部作品 ' +icon('open')+ '</a></p>'
+const grid=a=>a.length?'<div class="grid">'+a.map(card).join('')+'</div>':'<p class="empty">这里暂时没有作品。　<a href="#library" onclick="resetFilters()">' +icon('open')+' 浏览全部作品'+ '</a></p>'
 function hero(f){
  const arrow='<svg width="22" height="18" viewBox="0 0 22 18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 9h19m-7-7 7 7-7 7"/></svg>'
- return `<div class="hero h${f.id}"><a class="still" href="#film/${f.id}"><img src="${f.img}" alt="${f.title}" fetchpriority="high"></a><div class="copy"><div class="kicker">本期选片</div><h1>${f.title}</h1><div class="meta">${[f.year,f.type,f.genre,f.type==='剧集'?countText(f):f.runtime,f.creator].filter(Boolean).join('  ·  ')}</div><p>${f.description}</p><div class="actions"><a class="primary" href="#film/${f.id}">查看详情 ${icon('next')}</a><button data-add="${f.id}">${mark(!!get(f).status)}${get(f).status?'已加入':'加入片单'}</button></div><aside><button data-step="-1" aria-label="上一部" style="transform:rotate(180deg)">${arrow}</button>0${slide+1}<i style="--offset:${slide*33.333}%"></i>0${heroes.length}<button data-step="1" aria-label="下一部">${arrow}</button></aside></div></div>`
+ return `<div class="hero h${f.id}"><a class="still" href="#film/${f.id}"><img src="${f.img}" alt="${f.title}" fetchpriority="high"></a><div class="copy"><div class="kicker">本期选片</div><h1>${f.title}</h1><div class="meta">${[f.year,f.type,f.genre,f.type==='剧集'?countText(f):f.runtime,f.creator].filter(Boolean).join('  ·  ')}</div><p>${f.description}</p><div class="actions"><a class="primary" href="#film/${f.id}">${icon('next')} 查看详情</a><button data-add="${f.id}">${mark(!!get(f).status)}${get(f).status?'已加入':'加入片单'}</button></div><aside><button data-step="-1" aria-label="上一部" style="transform:rotate(180deg)">${arrow}</button>0${slide+1}<i style="--offset:${slide*33.333}%"></i>0${heroes.length}<button data-step="1" aria-label="下一部">${arrow}</button></aside></div></div>`
 }
-function section(name,href,content){return '<section><h2>'+name+'<a href="#'+href+'">查看全部　' +icon('open')+ '</a></h2>'+content+'</section>'}
+function section(name,href,content){return '<section><h2>'+name+'<a href="#'+href+'">' +icon('open')+' 查看全部'+ '</a></h2>'+content+'</section>'}
 function rows(a,personal=false){return a.map((f,i)=>`<a class="row" href="#film/${f.id}"><b>${String(i+1).padStart(2,'0')}</b>${art(f)}<div>${f.title}<small>${f.creator}</small></div><span>${personal?icon('star')+' '+get(f).score:f.year+' · '+awardLabel(f)}</span></a>`).join('')||'<p>给作品打分后，这里会生成你的个人榜单。</p>'}
 function tabs(key,arr){return '<div class="tabs">'+arr.map((v,i)=>'<button data-key="'+key+'" class="'+((filter[key]||arr[0])===v?'active':'')+'">'+v+'</button>').join('')+'</div>'}
-function detail(f){let d=get(f);return `<section><a href="#library">${icon('back')} 作品库</a><div class="detail"><div>${art(f)}<p>${f.collection==='Runway AI Film Festival'?tx('Runway AI 电影节 · ','Runway AI Film Festival · ')+f.year:f.award?tx('Runway AI 电影节 · ','Runway AI Festival · ')+f.year+' · '+awardLabel(f):'发行年份 · '+f.year}</p>${f.watchUrl?'<a class="primary" target="_blank" rel="noopener" href="'+f.watchUrl+'">'+icon('play')+' '+(f.type==='剧集'?'从第一集看':'观看作品')+' ' +icon('open')+ '</a>':''}</div><div><b>${meta(f)}</b><h1>${f.title}</h1><a href="#creator/${f.id}">${f.creator} ${icon("open")}</a><p>${f.description}</p><div class="tabs">${['想看','在看','看过'].map(x=>'<button data-status class="'+(d.status==x?'active':'')+'">'+x+'</button>').join('')}</div><h3>DAIMS　${summary(f)}</h3><h3>我的评分　<span>${d.score?d.score+' / 10':'未评分'}</span></h3><div class="scores">${Array.from({length:10},(_,i)=>'<button '+(!eligible(f)&&d.score!==i+1?'disabled ':'')+'data-score="'+(i+1)+'" class="'+(i<d.score?'lit':'')+'">'+(i+1)+'</button>').join('')}</div><small>${eligible(f)?'再次点击当前分数可取消评分':tx('先选「在看」或「看过」再评分','Choose Watching or Watched to rate')}</small></div></div></section>${episodeGuide(f)}<section id="social"></section>`}
+function detail(f){let d=get(f);return `<section><a href="#library">${icon('back')} 作品库</a><div class="detail"><div>${art(f)}<p>${f.collection==='Runway AI Film Festival'?tx('Runway AI 电影节 · ','Runway AI Film Festival · ')+f.year:f.award?tx('Runway AI 电影节 · ','Runway AI Festival · ')+f.year+' · '+awardLabel(f):'发行年份 · '+f.year}</p>${f.watchUrl?'<a class="primary" target="_blank" rel="noopener" href="'+f.watchUrl+'">'+icon('play')+' '+(f.type==='剧集'?'从第一集看':'观看作品')+'</a>':''}</div><div><b>${meta(f)}</b><h1>${f.title}</h1><a href="#creator/${f.id}">${icon("open")} ${f.creator}</a><p>${f.description}</p><div class="tabs">${['想看','在看','看过'].map(x=>'<button data-status class="'+(d.status==x?'active':'')+'">'+x+'</button>').join('')}</div><h3>DAIMS　${summary(f)}</h3><h3>我的评分　<span>${d.score?d.score+' / 10':'未评分'}</span></h3><div class="scores">${Array.from({length:10},(_,i)=>'<button '+(!eligible(f)&&d.score!==i+1?'disabled ':'')+'data-score="'+(i+1)+'" class="'+(i<d.score?'lit':'')+'">'+(i+1)+'</button>').join('')}</div><small>${eligible(f)?'再次点击当前分数可取消评分':tx('先选「在看」或「看过」再评分','Choose Watching or Watched to rate')}</small></div></div></section>${episodeGuide(f)}<section id="social"></section>`}
 function resetFilters(){filter={};q=input.value='';render()}
 function render(){
 films.forEach(present)
@@ -40,20 +40,21 @@ a=a.filter(x=>[...labels(x),x.original,x.creator,x.genre,x.collection,x.aliases,
 body+='<p>'+a.length+' 部作品　·　电影节短片按入选年份标记</p>'+grid(a)
 }else if(p=='mine'){let k=filter.mine;body=tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
 else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','2024 电影节','2023 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
-else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+x.creator+' ' +icon('open')+ '<small>'+x.title+'</small></a>').join('')+'</div>'
+else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+icon('open')+' '+x.creator+ '<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
 else body='<p>DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。</p>'
 html='<section><h2>'+title+'</h2>'+body+'</section>'
 }
 main.innerHTML=html
 document.title=(p=='film'&&f?f.title:pages[p]||'全球 AI 影像志')+' · DAIMS'
-localize();controls();mountSocial()
+localize();controls();mountSocial();loadEpisodes(f)
 }
 main.onclick=e=>{
 let b=e.target.closest('button');if(!b||b.closest('#social'))return
 let t=b.dataset,f=find(location.hash.split('/')[1]),draft=$('main textarea')?.value
 if(t.retry){loadCatalog();return}
-if(t.group!==undefined){filter.group=Number(t.group);$('.guide').outerHTML=episodeGuide(f);return}
+if(t.ep)return rateEpisode(f,t.ep)
+if(t.group!==undefined){filter.group=Number(t.group);if($('#epBody'))$('#epBody').innerHTML=epContent(f);else $('.guide').outerHTML=episodeGuide(f);return}
 if(t.step)slide=(slide+Number(t.step)+heroes.length)%heroes.length
 else if(t.add){let x=find(t.add);if(get(x).status&&!confirm(tr('从片单移除？评分和短评会保留。')))return;return setStatus(x,get(x).status?'':'想看')}
 else if(t.key)filter[t.key]=b.dataset.value

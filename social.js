@@ -86,12 +86,12 @@ async function profilePage(id){
  const action=self?button('settings',tx('编辑资料','Edit profile'))+button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out'))+importControl():button(followed?'unfollow':'follow',followed?tx('取消关注','Unfollow'):tx('关注','Follow'),id,'primary')
  const metrics=[[history.length,tx('评分','Ratings')],[mean,tx('平均分','Mean')],[comments.length,tx('评论','Reviews')],[comments.reduce((n,c)=>n+Number(c.ups),0),tx('获赞','Upvotes')]]
  return `<div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)} ${badge(id)}</h1><small>${p.registered_at?tx('注册于 ','Joined ')+dateOf(p.registered_at):''}</small><p>${esc(p.bio)}</p></div></div>
- <div class="line">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}${action}${roleControl(id)}</div></div>
+ <div class="line profileCounts">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}</div><div class="line profileActions">${action}${roleControl(id)}</div></div>
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
- <div class="line">${self?'<a href="#submissions">'+tx('我的投稿','My submissions')+' ' +icon('open')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+tx('管理作品','Manage catalog')+' ' +icon('open')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
- ${discussionList}
+ <div class="profileTools">${self?'<a href="#submissions">'+icon('paper')+' '+tx('我的投稿','My submissions')+ '</a>':''}${self&&admin?'<a class="primary" href="#moderate">'+icon('checklist')+' '+tx('管理投稿','Review submissions')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+icon('shelf')+' '+tx('管理作品','Manage catalog')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
+ <div class="profileFeed"><section>${discussionList}</section><section>
  <h3>${tx('评价历史','Activity')}</h3>
- ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}`
+ ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p>—</p>'}</section></div>`
 }
 function mountSocial(){
  const root=$('#social'),epoch=++socialEpoch
@@ -122,7 +122,7 @@ function mountSocial(){
      pendingOrigins.set(f.id,f)
    }
  }
- if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+tx('管理投稿','Review submissions')+' ' +icon('open')+ '</a> '+(owner?button('addTitle',tx('添加作品','Add title'),'','primary'):'')+(pendingOrigins.size?'<h3>'+tx('待核实来源','Source review')+' · '+pendingOrigins.size+'</h3>'+[...pendingOrigins.values()].map(f=>'<div class="entry line">'+f.title+' · '+f.creator+button('modify',tx('核对来源','Review'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join('')+'<h3>'+tx('已收录','Published')+'</h3>':'')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join(''):'403'
+ if(p==='admin')html=admin?'<a class="primary" href="#moderate">'+icon('open')+' '+tx('管理投稿','Review submissions')+ '</a> '+(owner?button('addTitle',tx('添加作品','Add title'),'','primary'):'')+(pendingOrigins.size?'<h3>'+tx('待核实来源','Source review')+' · '+pendingOrigins.size+'</h3>'+[...pendingOrigins.values()].map(f=>'<div class="entry line">'+f.title+' · '+f.creator+button('modify',tx('核对来源','Review'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join('')+'<h3>'+tx('已收录','Published')+'</h3>':'')+films.map(f=>'<div class="entry line">'+titleLink(f.id)+button('modify',tx('编辑','Edit'),f.id)+(owner?button('retire',tx('下架','Remove'),f.id):'')+'</div>').join(''):'403'
  if(epoch===socialEpoch)root.innerHTML=html
  })().catch(err=>{if(epoch===socialEpoch){root.innerHTML='<p>'+tx('暂时无法加载','Unavailable')+'</p>'+(me()&&p==='profile'?button('password',tx('修改密码','Password'))+button('logout',tx('退出','Sign out')):'');console.warn(err.message)}})
 }

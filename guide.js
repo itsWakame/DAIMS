@@ -108,11 +108,15 @@ function countText(f){
 function episodeGuide(f){
  const groups=parts(f)
  if(!groups.length)return ''
+ if(f.type==='剧集')return seriesGuide(f)
  const idx=Math.min(filter.group||0,groups.length-1),g=groups[idx],names=String(g[en?4:3]||'').split('|')
  const multi=f.type==='电影'
  return '<section class="guide"><h2>'+tx(multi?'系列作品':'分集目录',multi?'Film series':'Episode guide')+'<small>'+countText(f)+'</small></h2><div class="tabs">'+groups.map((r,i)=>'<button data-group="'+i+'" class="'+(idx===i?'active':'')+'">'+esc(r[en?1:0]||r[0])+'</button>').join('')+'</div><div class="episodeList">'+(g[2]?Array.from({length:g[2]},(_,i)=>'<div>'+(names[i]?'<b>'+String(i+1).padStart(2,'0')+'</b>':'')+esc(names[i]||tx('第 '+(i+1)+(multi?' 部':' 集'),(multi?'Film ':'Episode ')+(i+1)))+'</div>').join(''):'<small>'+tx('集数待定','Episodes TBA')+'</small>')+'</div></section>'
 }
 const paths={
+ paper:'M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6m-6 4h4',
+ checklist:'M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9',
+ shelf:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
  bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 21h4',
  bubble:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
  list:'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',
@@ -149,9 +153,10 @@ async function editCatalog(f){
  const groups=Array.from(form.querySelectorAll('fieldset'),el=>{
  const values=Array.from(el.querySelectorAll('input,select'),i=>i.value.trim())
  const [cn,eng,total,cnList,enList,kind]=values
+ const rowKey=el.dataset.key
  const a=cnList?cnList.split('|').length:0,b=enList?enList.split('|').length:0
  if(total&&Math.max(a,b)>Number(total))throw Error(tx('标题数超过集数','Too many episode titles'))
- return [cn,eng,Number(total)||Math.max(a,b)||null,cnList,enList,kind]
+ return [cn,eng,Number(total)||Math.max(a,b)||null,cnList,enList,kind,rowKey]
  })
  const {upload,...m}=x
  m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
@@ -165,8 +170,9 @@ async function editCatalog(f){
  location.hash='film/'+id
  })
  form.classList.add('catalogEdit')
- const append=([cn='',eng='',total='',cnList='',enList='',kind='main']=[])=>{
+ const append=([cn='',eng='',total='',cnList='',enList='',kind='main',savedKey]=[],idx)=>{
  const row=document.createElement('fieldset')
+ row.dataset.key=savedKey||(idx==null?crypto.randomUUID():'s'+idx)
  row.innerHTML=field('',tx('分组名','Chinese label'),'required',cn)+field('',tx('英文分组名','English label'),'required',eng)+
  field('',tx('集数或部数','Count'),'type="number" min="1" max="5000"',total??'')+
  field('',tx('中文分集名，用 | 分隔','Chinese titles, separated by |'),'',cnList)+field('',tx('英文分集名，用 | 分隔','English titles, separated by |'),'',enList)+
@@ -197,3 +203,58 @@ async function coverData(file){
 
 
 function awardLabel(f){return en?f.award:({'Grand Prix':'大奖',Gold:'金奖',Silver:'银奖',Merit:'优异奖',Honoree:'荣誉奖'}[f.award]||f.award)}
+
+let epRows=[],epEpoch=0
+const epKey=(g,i)=>g[6]||'s'+i
+function epLabel(g,n){
+ const name=String(g[en?4:3]||'').split('|')[n-1]
+ return tx('第 '+n+' 集','Episode '+n)+(name?' · '+name:'')
+}
+function epScore(row){
+ return row?icon('star')+' '+Number(row.average).toFixed(1)+' <small>'+row.votes+tx(' 人',' votes')+'</small>':''
+}
+function epContent(f){
+ const groups=parts(f),idx=Math.min(filter.group||0,groups.length-1),g=groups[idx]
+ const ranked=epRows.map(r=>({...r,idx:groups.findIndex((v,i)=>epKey(v,i)===r.season_key&&r.episode<=v[2])})).filter(r=>r.idx>=0)
+ ranked.sort((a,b)=>b.average-a.average||b.votes-a.votes||a.idx-b.idx||a.episode-b.episode)
+ const top=ranked[0],byNumber=new Map(ranked.filter(r=>r.idx===idx).map(r=>[r.episode,r]))
+ const best=top?'<button class="epBest" data-ep="'+top.idx+':'+top.episode+'"><span><small>'+tx('全系列最高分','Highest rated')+'</small>'+esc(groups[top.idx][en?1:0])+' · '+esc(epLabel(groups[top.idx],top.episode))+'</span><b>'+epScore(top)+'</b></button>':''
+ const tabs='<div class="tabs">'+groups.map((r,i)=>'<button data-group="'+i+'" class="'+(idx===i?'active':'')+'">'+esc(r[en?1:0])+'</button>').join('')+'</div>'
+ const list=Array.from({length:g[2]},(_,i)=>{
+ const n=i+1,r=byNumber.get(n)
+ return '<button class="epRow" data-ep="'+idx+':'+n+'"><span>'+esc(epLabel(g,n))+(r?.mine?'<small>'+tx('我评 ','Mine ')+r.mine+'</small>':'')+'</span><b>'+(epScore(r)||icon('star')+tx(' 评分',' Rate'))+'</b></button>'
+ }).join('')
+ return best+tabs+'<div class="epGrid">'+(list||tx('集数待定','Episodes TBA'))+'</div>'
+}
+function seriesGuide(f){
+ return '<section class="guide"><h2>'+tx('分集评分','Episode ratings')+'<small>'+countText(f)+'</small></h2><div id="epBody">'+epContent(f)+'</div></section>'
+}
+async function loadEpisodes(f){
+ const box=$('#epBody'),epoch=++epEpoch
+ epRows=[]
+ if(!box||!f)return
+ box.innerHTML=epContent(f)
+ try{
+ const rows=await many(()=>rpc('episode_stats',{film:f.id}))
+ if(epoch!==epEpoch||!box.isConnected)return
+ epRows=rows;box.innerHTML=epContent(f)
+ }catch{if(epoch===epEpoch)box.insertAdjacentHTML('afterbegin','<small>'+tx('单集评分暂不可用','Episode ratings unavailable')+'</small>')}
+}
+function rateEpisode(f,ref){
+ if(!me()){afterLogin=false;return panel('login')}
+ const [i,n]=ref.split(':').map(Number),g=parts(f)[i],key=epKey(g,i)
+ const mine=epRows.find(r=>r.season_key===key&&r.episode===n)?.mine
+ if(!eligible(f)&&!mine)return alert(tx('请先将作品标为「在看」或「看过」','Choose Watching or Watched first'))
+ const title=esc(g[en?1:0])+' · '+esc(epLabel(g,n))
+ const form=sheet(title,'<div class="scores">'+Array.from({length:10},(_,i)=>'<button type="button" data-n="'+(i+1)+'" class="'+(i<mine?'lit':'')+'" '+(!eligible(f)?'disabled':'')+'>'+(i+1)+'</button>').join('')+'</div>'+(mine?'<button type="button" data-n="0">'+tx('取消评分','Remove rating')+'</button>':''))
+ form.onclick=async e=>{
+ if(!e.target.dataset.n)return
+ const score=Number(e.target.dataset.n)
+ const row={user_id:me(),title_id:f.id,season_key:key,episode:n}
+ form.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{
+ await result(score?tbl('episode_ratings').upsert({...row,score},{onConflict:'user_id,title_id,season_key,episode'}):tbl('episode_ratings').delete().match(row))
+ if(form.isConnected){dialog.close();await loadEpisodes(f)}
+ }catch{dialog.querySelector('[role=status]').textContent=tx('评分未保存，请检查观看状态或稍后重试。','Rating failed. Check your watch status or try later.');form.querySelectorAll('button').forEach(b=>b.disabled=!eligible(f)&&b.dataset.n!=='0')}
+ }
+}

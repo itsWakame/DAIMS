@@ -94,7 +94,7 @@ function panel(mode){
  const {data,error}=await api.rpc('daims_submit',{item})
  if(error)throw error
  form.hidden=true
- msg.innerHTML='<a href="#submissions">'+tx('已提交，查看我的投稿','Submitted. View my submissions')+' ' +icon('open')+ '</a>';mountSocial()
+ msg.innerHTML='<a href="#submissions">'+icon('open')+' '+tx('已提交，查看我的投稿','Submitted. View my submissions')+ '</a>';mountSocial()
  }else{
  if(signup&&!item.nickname.trim())throw Error(tx('请输入用户名','Enter a username'))
  const {data,error}=signup?await api.auth.signUp({email:item.email,password:item.password,options:{data:{nickname:item.nickname.trim()},emailRedirectTo:confirmationRedirect()}}):await api.auth.signInWithPassword(item)

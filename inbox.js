@@ -69,7 +69,7 @@ async function submissions(manage,state){
  return manage?q:q.eq('user_id',me())
  })
  inbox=new Map(items.map(x=>[x.id,x]))
- return '<div class="line heading"><h2>'+ (manage?tx('管理投稿','Review submissions'):tx('我的投稿','My submissions'))+'</h2>'+ (manage?'<a href="#admin">'+tx('管理作品','Catalog')+' ' +icon('open')+ '</a>':button('submit',icon('add')+tx(' 投稿',' Submit'),'','primary'))+'</div><div class="states">'+Object.entries(labels).map(([k,v])=>'<a class="'+(k===state?'current':'')+'" href="#'+page+'/'+k+'">'+v+' '+items.filter(i=>i.status===k).length+'</a>').join('')+'</div>'+
+ return '<div class="line heading"><h2>'+ (manage?tx('管理投稿','Review submissions'):tx('我的投稿','My submissions'))+'</h2>'+ (manage?'<a href="#admin">'+icon('open')+' '+tx('管理作品','Catalog')+ '</a>':button('submit',icon('add')+tx(' 投稿',' Submit'),'','primary'))+'</div><div class="states">'+Object.entries(labels).map(([k,v])=>'<a class="'+(k===state?'current':'')+'" href="#'+page+'/'+k+'">'+v+' '+items.filter(i=>i.status===k).length+'</a>').join('')+'</div>'+
  (items.filter(x=>x.status===state).map(x=>{
  const v=x.entry
  return `<article class="submission"><small>${dateOf(x.created_at)}　·　${esc(v.year)}　·　${esc(tr(v.type))}　·　${esc(v.genre)}</small>

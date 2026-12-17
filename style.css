@@ -339,3 +339,55 @@ dialog .writebar{gap:12px;padding:2px 3px}
 .thread h1{font-family:inherit;font-weight:680}.editor .formatting button:hover{background:var(--well)}.thread .quoted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thread .quoted strong{margin-right:8px}#notices[hidden]{display:none}
 
 @media(max-width:430px){html[lang=en] .community{margin-left:auto}html[lang=en] header:has(#notices:not([hidden])) .mine{margin-left:0}html[lang=en] header:has(#notices:not([hidden])) .logo{margin-right:auto}}
+
+.epBest,.epRow{width:100%;justify-content:space-between;text-align:left;padding:16px;border-radius:9px}
+.epBest{background:var(--tint);border:0;color:var(--accent);font-weight:650;font-size:16px;margin-top:10px}
+.epBest span small,.epRow span small{display:block;font-size:12px;font-weight:500;margin:0 0 5px}
+.epGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:0 26px;max-height:420px;overflow:auto;scrollbar-width:thin}
+.epRow{border:0;border-top:1px solid var(--rule);border-radius:0;min-height:64px;padding:12px 6px;font-size:15px}
+.epRow span small{margin:4px 0 0;color:var(--accent)}
+.epRow b,.epBest b{white-space:nowrap;color:var(--accent);font-size:14px}
+.epRow b small,.epBest b small{color:var(--mid);font-size:12px;font-weight:400}
+dialog .scores{margin:22px 0}
+dialog .scores button{margin:0;min-width:0}
+#social .profile{padding:20px 0 22px}
+#social .profile .line{margin:0;gap:14px}
+#social .profile .line+.line{margin-top:20px;gap:8px}
+#social .profile p{margin:6px 0 0}
+#social .profile p:empty{display:none}
+#social .metrics{padding:24px 0}
+.metrics>div+div{border-left:1px solid var(--rule)}
+.metrics small{display:block;margin-top:4px}
+.profileTools{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:12px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+#social .profileTools :is(a,button){display:inline-flex;gap:7px;align-items:center;padding:9px 11px;font-size:14px;font-weight:550;color:var(--ink);background:none;border:0;border-radius:6px}
+.profileTools .glyph{color:var(--accent)}
+#social .profileTools :is(a,button):hover{background:var(--well)}
+#social .profileFeed{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;margin-top:36px;align-items:start}
+#social .profileFeed section{margin:0;padding:0;min-width:0;width:100%}
+#social .profileFeed h3{margin:0;padding-bottom:15px;border-bottom:2px solid var(--rule);font-size:19px}
+#social .profileFeed .entry{padding:16px 0;margin:0;border-color:var(--rule)}
+#social .profileFeed .line{gap:6px 12px;margin:0}
+#social .profileFeed .participation .line{margin:0 0 6px;font-size:13px;line-height:1.5}
+#social .profileFeed .participation .line small{font-size:12px}
+#social .profileFeed .topic{display:block;font-size:16px;line-height:1.55;font-weight:600}
+#social .profileFeed .topic:hover{color:var(--accent)}
+#social .profileFeed .participation{max-height:32rem}
+@media(max-width:760px){
+ #social .profileFeed{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:28px}
+ #social .profileTools{padding:7px;gap:4px}
+ #social .profileTools :is(a,button){padding:8px;font-size:13px}
+ #social .profile h1{font-size:22px}
+ #social .profile .line>div{flex:1;min-width:0}
+ #social .metrics strong{font-size:21px}
+ #social .metrics small{font-size:12px}
+ .epBest{font-size:14px}
+}
+
+#social .profile .profileCounts{margin-top:14px;gap:18px}
+#social .profileCounts button{border:0;padding:2px 0;color:var(--mid)}
+#social .profile .profileActions{margin-top:14px}
+#social .profileActions button{font-size:13px}
+#social .profile h1{font-family:inherit;font-weight:650}
+#social .profileTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+#social .profileTools :is(a,button){justify-content:flex-start}
+@media(max-width:560px){#social .profileTools{grid-template-columns:repeat(2,minmax(0,1fr))}}

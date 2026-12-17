@@ -40,7 +40,7 @@ function localize(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.documentElement.classList.toggle('light',light)
  document.querySelector('.mine').lastChild.nodeValue=tr('我的片单')
- footer.innerHTML=tr(footerCN);footer.querySelector('a').insertAdjacentHTML('beforeend',icon('open'))
+ footer.innerHTML=tr(footerCN);footer.querySelector('a').insertAdjacentHTML('afterbegin',icon('open')+' ')
  input.placeholder=tr('搜索作品、创作者')
  input.setAttribute('aria-label',en?'Search':'搜索')
  const lang=document.querySelector('#lang'),theme=document.querySelector('#theme')
