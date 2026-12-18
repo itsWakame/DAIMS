@@ -96,7 +96,7 @@ async function profilePage(id){
 function mountSocial(){
  const root=$('#social'),epoch=++socialEpoch
  if(!root)return
- const [p,id]=location.hash.slice(1).split('/')
+ const [p,id]=routeHash().slice(1).split('/')
  shownReviews=new Map()
  root.textContent=tx('加载中','Loading')
  ;(async()=>{
@@ -237,7 +237,7 @@ async function act(k,ref){
  if(topic){location.hash=extra===''?'board':'film/'+extra;return}
  }
  if(k==='topic'||k==='reply'){
- const reply=k==='reply',post=reply?threadPosts.get(id):null,scope=reply?String(post.title_id??''):(location.hash.startsWith('#film/')?String(find(location.hash.split('/')[1]).id):'')
+ const reply=k==='reply',post=reply?threadPosts.get(id):null,scope=reply?String(post.title_id??''):(routeHash().startsWith('#film/')?String(find(routeHash().split('/')[1]).id):'')
  sheet(reply?tx('回复','Reply'):tx('发起讨论','New topic'),(reply?'<blockquote>'+quoteText(post.subject||post.body)+'</blockquote>':fieldSocial('subject',tx('标题','Subject'),'maxlength="160"'))+textBox(),async x=>{
  const row=await result(tbl('posts').insert({...x,parent:reply?(post.parent||post.id):null,reply_to:post?.parent?post.id:null,title_id:scope===''?null:Number(scope)}).select('id').single())
  if(!reply)location.hash='thread/'+row.id
