@@ -426,3 +426,15 @@ dialog .scores button{margin:0;min-width:0}
  #social .filmSocial .sortLine{gap:14px}
  .filmSocial{gap:26px}
 }
+
+.editor .formatting{flex-wrap:wrap}
+dialog form .editor .formatting select{width:auto;height:32px;margin:0;padding:0 5px;background:var(--well);color:var(--ink);border:0;font:inherit;font-size:14px}
+.prose img{display:block;max-width:100%;height:auto;margin:12px 0}
+.prose table{border-collapse:collapse}
+.prose :is(ol,ul){padding-left:1.7em}
+.prose ol{list-style:decimal}.prose ul{list-style:disc}
+.prose pre{white-space:pre;overflow-wrap:normal}
+.prose pre code{padding:0}
+.prose :is(h1,h2,h3,h4,h5,h6),#social .prose :is(h1,h2,h3,h4,h5,h6){font-size:var(--heading);line-height:1.35;font-weight:700;font-family:inherit}
+.prose h1{--heading:1.8em}.prose h2{--heading:1.55em}.prose h3{--heading:1.35em}.prose h4{--heading:1.18em}.prose h5{--heading:1.05em}.prose h6{--heading:.95em}
+@media(max-width:600px){.editor .formatting button{min-width:34px;height:36px}}

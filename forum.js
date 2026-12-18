@@ -1,5 +1,11 @@
 let roles=new Map(), owner=false, unread=0, watch={}, postScores=new Map(), threadPosts=new Map()
-const md=window.markdownit({html:false,breaks:true,linkify:false}).disable(['image'])
+const md=window.markdownit({html:false,breaks:true,linkify:false})
+const renderImage=md.renderer.rules.image
+md.renderer.rules.image=(tokens,i,...args)=>{
+ tokens[i].attrSet('loading','lazy')
+ tokens[i].attrSet('referrerpolicy','no-referrer')
+ return renderImage(tokens,i,...args)
+}
 md.validateLink=url=>/^https?:\/\//i.test(url)
 md.renderer.rules.link_open=(tokens,i,opts,env,self)=>{
  tokens[i].attrSet('rel','nofollow ugc noreferrer noopener')
@@ -41,18 +47,65 @@ function editor(area){
  area.focus();area.setSelectionRange(i+a.length,i+a.length+selected.length)
  area.dispatchEvent(new Event('input'))
  }
- const block=prefix=>wrap((area.selectionStart&&area.value[area.selectionStart-1]!=='\n'?'\n':'')+prefix)
- tool('<strong>B</strong>',tx('粗体','Bold'),()=>wrap('**','**'))
+ const selected=()=>area.value.slice(area.selectionStart,area.selectionEnd)
+ function insert(text,start=0,length=text.length,block=false){
+ const i=area.selectionStart,j=area.selectionEnd
+ const before=block&&i?'\n\n'.slice((area.value.slice(0,i).match(/\n*$/)[0]).length):''
+ const after=block&&j<area.value.length?'\n\n'.slice(area.value.slice(j).match(/^\n*/)[0].length):''
+ area.setRangeText(before+text+after,i,j)
+ area.focus()
+ const pos=i+before.length+start
+ area.setSelectionRange(pos,pos+length)
+ area.dispatchEvent(new Event('input'))
+ }
+ function lines(prefix){
+ const text=(selected()||tx('文字','Text')).split('\n').map((line,i)=>prefix(i)+line).join('\n')
+ const n=prefix(0).length
+ insert(text,n,text.length-n,true)
+ }
+ function link(image){
+ const value=selected(),isUrl=/^https?:\/\/\S+$/i.test(value)
+ const url=isUrl?value:'https://'
+ const label=isUrl||!value?(image?tx('图片说明','Alt text'):tx('链接文字','Link text')):value
+ const left=(image?'![':'[')+label+']('
+ insert(left+url+')',isUrl?+image+1:left.length,isUrl?label.length:url.length)
+ }
+ const svg=path=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="'+path+'"/></svg>'
+ tool('<strong>B</strong>',tx('加粗','Bold'),()=>wrap('**','**'))
  tool('<em>I</em>',tx('斜体','Italic'),()=>wrap('*','*'))
- tool('H2',tx('标题','Heading'),()=>block('## '))
- tool(icon('quote'),tx('引用','Quote'),()=>block('> '))
- tool(icon('list'),tx('列表','List'),()=>block('- '))
- tool(icon('link'),tx('链接','Link'),()=>wrap('[','](https://)'))
- tool(icon('code'),tx('代码','Code'),()=>wrap('`','`'))
+ tool('<s>S</s>',tx('删除线','Strikethrough'),()=>wrap('~~','~~'))
+ const heading=document.createElement('select')
+ heading.title=tx('标题级别','Heading level')
+ heading.setAttribute('aria-label',heading.title)
+ heading.add(new Option(tx('标题','Heading'),''))
+ for(let i=1;i<=6;i++)heading.add(new Option('H'+i,i))
+ heading.onchange=()=>{
+ if(!heading.value)return
+ const prefix='#'.repeat(+heading.value)+' '
+ heading.value=''
+ lines(()=>prefix)
+ }
+ tools.append(heading)
+ tool(icon('link'),tx('链接','Link'),()=>link(false))
+ tool(svg('M2 3h20v18H2z M2 17l6-6 4 4 4-5 6 7 M8 7a1 1 0 1 0 .01 0'),tx('插图','Image'),()=>link(true))
+ tool(icon('quote'),tx('引用','Quote'),()=>lines(()=>'> '))
+ tool(icon('list'),tx('无序列表','Bulleted list'),()=>lines(()=>'- '))
+ tool(svg('M9 6h13M9 12h13M9 18h13M2 4l2-1v6M2 15c0-3 5-3 3 0l-3 4h4'),tx('有序列表','Numbered list'),()=>lines(i=>(i+1)+'. '))
+ tool(icon('code'),tx('行内代码','Inline code'),()=>wrap('\x60','\x60'))
+ tool(svg('M2 3h20v18H2z M9 8l-4 4 4 4m6-8 4 4-4 4'),tx('代码块','Code block'),()=>{
+ const code=selected()||tx('代码','Code')
+ const fence='\x60'.repeat(Math.max(3,...(code.match(/\x60+/g)||[]).map(x=>x.length+1)))
+ insert(fence+'\n'+code+'\n'+fence,fence.length+1,code.length,true)
+ })
+ tool(svg('M2 3h20v18H2z M2 9h20M2 15h20M12 9v12'),tx('表格','Table'),()=>{
+ const name=tx('表头','Header'),cell=tx('内容','Cell')
+ insert('| '+name+' | '+name+' |\n| --- | --- |\n| '+cell+' | '+cell+' |',2,name.length,true)
+ })
  const toggle=tool(tx('预览','Preview'),tx('预览','Preview'),()=>{
  out.hidden=!out.hidden;area.hidden=!out.hidden
  out.innerHTML=out.hidden?'':markdown(area.value)
- toggle.textContent=out.hidden?tx('预览','Preview'):tx('编辑','Write')
+ toggle.title=toggle.textContent=out.hidden?tx('预览','Preview'):tx('编辑','Write')
+ toggle.setAttribute("aria-label",toggle.title)
  for(const b of tools.children)if(b!==toggle)b.disabled=!out.hidden
  if(out.hidden)area.focus()
  })
