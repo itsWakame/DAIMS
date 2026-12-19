@@ -140,6 +140,7 @@ function stamp(time){
 function bell(){
  const el=$('#notices')
  el.hidden=!me();el.title=tx('系统消息','Notifications');el.setAttribute('aria-label',el.title)
+ directBell()
  el.innerHTML=icon('bell')+(unread?'<b>'+Math.min(99,unread)+'</b>':'')
 }
 async function checkInbox(){
@@ -152,7 +153,7 @@ async function notices(){
  if(!me())return button('login',tx('登录','Sign in'))
  const rows=await many(()=>tbl('messages').select('*').eq('recipient',me()).order('created_at',{ascending:false}).order('id'))
  const labels={topic:tx('你的讨论获赞了','Your topic got an upvote'),reply:tx('你的回复获赞了','Your reply got an upvote'),review:tx('你的评论获赞了','Your review got an upvote'),accepted:tx('投稿已收录','Submission accepted'),declined:tx('投稿已退回','Submission returned'),admin:tx('你已成为管理员','You are now an administrator')}
- return '<div class="line heading"><h2>'+tx('系统消息','Notifications')+'</h2>'+(rows.some(r=>!r.seen)?button('markAll',tx('全部已读','Mark all read')):'')+'</div>'+rows.map(r=>'<a class="notice '+(r.seen?'':'fresh')+'" href="#'+esc(r.destination)+'" data-message="'+r.id+'"><strong>'+labels[r.kind]+'</strong>'+stamp(r.created_at)+'<span>'+esc(r.detail)+'</span></a>').join('')+(!rows.length?'<p>'+tx('暂无消息','No notifications yet')+'</p>':'')
+ return '<div class="line heading"><h2>'+tx('系统消息','Notifications')+'</h2>'+dmLink('',tx('私信','Messages'))+(rows.some(r=>!r.seen)?button('markAll',tx('全部已读','Mark all read')):'')+'</div>'+rows.map(r=>'<a class="notice '+(r.seen?'':'fresh')+'" href="#'+esc(r.destination)+'" data-message="'+r.id+'"><strong>'+labels[r.kind]+'</strong>'+stamp(r.created_at)+'<span>'+esc(r.detail)+'</span></a>').join('')+(!rows.length?'<p>'+tx('暂无消息','No notifications yet')+'</p>':'')
 }
 main.addEventListener('click',async e=>{
  const id=e.target.closest('[data-message]')?.dataset.message

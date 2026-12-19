@@ -71,6 +71,6 @@ for(const f of films)page('film/'+f.id,f.title+' ('+f.year+')',
  '<p>'+f.type+' · '+f.genre+' · '+link('creator/'+creators.get(f.creator)[0].id,f.creator)+'</p><p>'+f.description+'</p>',f.description)
 write('public-paths.js','window.publicPaths=new Set('+JSON.stringify(urls.map(url=>url.slice(site.length).replace(/\/$/,'')))+');')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
-write('robots.txt','User-agent: *\nAllow: /\n'+['admin','login','register','profile','mine','members','messages','moderate','submissions','verify','board','thread'].map(p=>'Disallow: /'+p+'/').join('\n')+'\n\nSitemap: '+site+'sitemap.xml\n')
+write('robots.txt','User-agent: *\nAllow: /\n'+['admin','login','register','profile','mine','members','messages','chat','moderate','submissions','verify','board','thread'].map(p=>'Disallow: /'+p+'/').join('\n')+'\n\nSitemap: '+site+'sitemap.xml\n')
 write('build-id.txt',createHash('sha256').update(JSON.stringify([process.env.GITHUB_SHA,films])).digest('hex'))
 console.log({films:films.length,creators:creators.size,urls:urls.length})

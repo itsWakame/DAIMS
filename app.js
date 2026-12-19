@@ -53,7 +53,7 @@ let [p,id]=routeHash().slice(1).split('/');p=p||'home'
 if(p==='board'&&id){p='film';history.replaceState(null,'','#film/'+encodeURIComponent(id))}
 $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'+(p==k?'on':'')+'">'+v+'</a>').join('')
 let a=order.map(find).filter(Boolean),f=find(id),html=''
-if(['messages','board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
+if(['messages','chat','board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
 else if(catalogState!=='ready'&&p!=='about')html='<section>'+(catalogState==='loading'?tx('正在加载片库','Loading catalog'):tx('片库暂时无法加载','Catalog unavailable')+' <button data-retry="1">'+tx('重试','Retry')+'</button>')+'</section>'
 else if(['film','creator'].includes(p)&&!f)html='<section>404</section>'
 else if(p=='home')html=(heroes.length?hero(find(heroes[slide])):'')+section('精选作品','library',grid(a.slice(0,4)))+(a.some(x=>x.id===104)?section(tx('平台剧集','Streaming series'),'library/series',grid(a.filter(x=>x.type==='剧集'&&!a.slice(0,4).includes(x)).slice(0,4))):'')+section('AI 全民制作人','library/bili',grid(films.filter(x=>x.collection==='AI全民制作人').slice(0,4)))+section('电影节获奖作品','rank',rows(films.filter(x=>x.award).slice(0,3)))+section(tx('富川电影节选片','From BIFAN'),'library/bifan',grid(a.filter(x=>x.collection==='BIFAN'&&!a.slice(0,4).includes(x)).slice(0,4)))+section('长片与剧集','library/long',grid(films.filter(x=>x.type!=='短片'&&!a.slice(0,4).includes(x)).slice(0,8)))
