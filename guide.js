@@ -117,6 +117,7 @@ const paths={
  paper:'M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6m-6 4h4',
  checklist:'M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9',
  shelf:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
+ mail:'M3 5h18v14H3zM3 6l9 7 9-7',send:'M21 3 10 14M21 3l-7 18-4-7-7-4 18-7',
  bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 21h4',
  bubble:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
  list:'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',

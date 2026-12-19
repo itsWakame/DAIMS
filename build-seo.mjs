@@ -45,7 +45,7 @@ const write=(path,text)=>{
 }
 fs.rmSync('dist',{recursive:true,force:true})
 fs.mkdirSync('dist')
-for(const name of fs.readdirSync('.').filter(n=>/^[\w.-]+\.(js|css|svg)$/.test(n)||['CNAME','art','BingSiteAuth.xml','markdown-it-LICENSE.txt','supabase-LICENSE.txt'].includes(n)))
+for(const name of fs.readdirSync('.').filter(n=>/^[\w.-]+\.(js|css|svg|woff2)$/.test(n)||['CNAME','art','BingSiteAuth.xml','markdown-it-LICENSE.txt','supabase-LICENSE.txt','Inter-LICENSE.txt'].includes(n)))
  fs.cpSync(name,'dist/'+name,{recursive:true})
 const template=read('index.html').replace('<main>', '<script src="public-paths.js"></script><main>')
 const link=(path,label)=>'<a href="/'+path+'/">'+label+'</a>'

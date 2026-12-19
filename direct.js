@@ -16,7 +16,7 @@ async function titleContributors(f){
 
 // Direct messages use a separate private table; system notifications remain unchanged.
 let directUnread=0
-const dmIcon=()=>'<svg aria-hidden="true" class="glyph" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"><path d="M3 4h18v14H3z M3 5l9 7 9-7"/></svg>'
+const dmIcon=()=>icon('mail')
 const dmLink=(id,label)=>'<a class="dmLink" href="#chat'+(id?'/'+id:'')+'">'+dmIcon()+label+'</a>'
 function directBell(){
  const a=$('#directMessages')
@@ -38,9 +38,9 @@ async function conversationList(id){
  return rows.map(r=>{
   const p=accounts.get(r.peer)
   if(!p)return ''
-  return '<a class="conversation '+(r.peer===id?'selected':'')+'" href="#chat/'+r.peer+'">'+avatar(p)+
+  return '<a class="conversation '+(r.peer===id?'selected':'')+'" href="#chat/'+r.peer+'"'+(r.peer===id?' aria-current="page"':'')+'>'+avatar(p)+
    '<div><strong>'+esc(p.nickname)+'</strong><small>'+esc(r.body)+'</small></div>'+
-   (Number(r.unread)?'<b class="dmCount">'+Math.min(Number(r.unread),99)+'</b>':'')+'</a>'
+   '<div class="dmMeta"><time datetime="'+esc(r.created_at)+'">'+esc(dmTime(r.created_at,true))+'</time>'+ (Number(r.unread)?'<b class="dmCount">'+Math.min(Number(r.unread),99)+'</b>':'')+'</div></a>'
  }).join('')||'<p class="dmEmpty">'+tx('暂无会话。可从其他用户主页发起私信。','No conversations yet. Start one from a member profile.')+'</p>'
 }
 async function threadSnapshot(id){
@@ -51,26 +51,37 @@ async function threadSnapshot(id){
  ])
  return {rows,allowed}
 }
-function messageMarkup(rows){
- return rows.map(m=>'<article class="dmMessage '+(m.sender===me()?'sent':'received')+'">'+stamp(m.created_at)+'<p>'+esc(m.body)+'</p></article>').join('')||
-  '<p class="dmEmpty">'+tx('开始聊天','Start a conversation')+'</p>'
+function dmTime(value,shortDate=false){
+ const date=new Date(value),today=new Date()
+ if(shortDate&&date.toDateString()!==today.toDateString())return date.toLocaleDateString(en?'en-GB':'zh-CN',{month:'short',day:'numeric'})
+ return date.toLocaleTimeString(en?'en-GB':'zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})
+}
+function messageMarkup(rows,peerName){
+ let previousDay=''
+ return rows.map(m=>{
+  const date=new Date(m.created_at),day=date.toDateString()
+  const section=day!==previousDay?'<div class="dmDay">'+esc(date.toLocaleDateString(en?'en-GB':'zh-CN',{year:'numeric',month:'long',day:'numeric'}))+'</div>':''
+  previousDay=day
+  const own=m.sender===me()
+  return section+'<article class="dmMessage '+(own?'sent':'received')+'"><div class="dmMessageByline"><strong>'+esc(own?tx('我','You'):peerName)+'</strong><time datetime="'+esc(m.created_at)+'">'+esc(dmTime(m.created_at))+'</time></div><p>'+esc(m.body)+'</p></article>'
+ }).join('')||'<p class="dmEmpty">'+tx('开始聊天','Start a conversation')+'</p>'
 }
 const waitHint=()=>tx('互相关注或收到对方回复后，即可继续发送消息。','You can send more messages after a reply or mutual follow.')
 function composer(allowed){
- return '<form class="dmComposer"><p class="dmHint">'+(allowed?'':waitHint())+'</p><textarea name="dmBody" maxlength="4000" rows="3" required placeholder="'+tx('输入消息…','Write a message…')+'" '+(allowed?'':'disabled')+'></textarea><div><span role="status"></span><button class="primary" '+(allowed?'':'disabled')+'>'+dmIcon()+' '+tx('发送','Send')+'</button></div></form>'
+ return '<form class="dmComposer"><p class="dmHint">'+(allowed?'':waitHint())+'</p><textarea name="dmBody" maxlength="4000" rows="3" required placeholder="'+tx('输入消息…','Write a message…')+'" '+(allowed?'':'disabled')+'></textarea><div><span role="status"></span><button class="primary" '+(allowed?'':'disabled')+'>'+tx('发送','Send')+' '+icon('send')+'</button></div></form>'
 }
 async function chatPage(id){
  if(!me())return button('login',tx('登录后发送私信','Sign in to message'))
  if(id&&(!chatId(id)||id===me()))id=''
  await profileReady
  const list=await conversationList(id)
- let panel='<div class="dmBlank">'+dmIcon()+'<p>'+tx('选择一个会话','Select a conversation')+'</p><a href="#members">'+tx('查找用户','Find members')+'</a></div>'
+ let panel=''
  if(id){
   const [accounts,snapshot]=await Promise.all([people([id]),threadSnapshot(id)])
   const peer=accounts.get(id)
-  if(peer)panel='<div class="dmThread" data-peer="'+id+'"><div class="dmThreadHeader">'+dmLink('',tx('会话','Conversations'))+person(peer)+'</div><div class="dmHistory">'+messageMarkup(snapshot.rows)+'</div>'+composer(snapshot.allowed)+'</div>'
+  if(peer)panel='<div class="dmThread" data-peer="'+id+'" data-peer-name="'+esc(peer.nickname)+'"><div class="dmThreadHeader"><a class="dmLink" href="#chat">'+icon('back')+tx('会话','Conversations')+'</a>'+person(peer)+'</div><div class="dmHistory">'+messageMarkup(snapshot.rows,peer.nickname)+'</div>'+composer(snapshot.allowed)+'</div>'
  }
- return '<div class="dmPage"><div class="dmHeading"><h2>'+tx('私信','Messages')+'</h2><a href="#members">'+icon('members')+' '+tx('找人','Find members')+'</a><a href="#messages">'+icon('bell')+' '+tx('系统消息','Notifications')+'</a></div><div class="dmLayout '+(id?'hasThread':'')+'"><aside class="dmConversations">'+list+'</aside>'+panel+'</div></div>'
+ return '<div class="dmPage"><div class="dmHeading"><h2>'+tx('私信','Messages')+'</h2><a href="#members">'+icon('members')+' '+tx('找人','Find members')+'</a><a href="#messages">'+icon('bell')+' '+tx('系统消息','Notifications')+'</a></div><div class="dmLayout '+(panel?'hasThread':'')+'"><aside class="dmConversations">'+list+'</aside>'+panel+'</div></div>'
 }
 let dmUpdating=false
 async function refreshDirect(){
@@ -88,7 +99,7 @@ async function refreshDirect(){
   if(!container.isConnected||uid!==me())return
   const history=container.querySelector('.dmHistory'),form=container.querySelector('.dmComposer')
   const atBottom=history.scrollHeight-history.scrollTop-history.clientHeight<70
-  const markup=messageMarkup(rows)
+  const markup=messageMarkup(rows,container.querySelector('.dmThread').dataset.peerName)
   if(history.innerHTML!==markup){history.innerHTML=markup;if(atBottom)history.scrollTop=history.scrollHeight}
   if(!form.dataset.sending){
    form.querySelector('textarea').disabled=!allowed

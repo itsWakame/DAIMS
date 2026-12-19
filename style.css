@@ -1,9 +1,11 @@
 /* DAIMS · editorial layout */
+@font-face{font-family:Inter;src:url("Inter-Latin.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--font-ui:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif}
 *{box-sizing:border-box}
 *,*::before,*::after{border-radius:0}
 :root{color-scheme:dark;--bg:#111517;--ink:#eef2f3;--mid:#a1acb1;--rule:#30393d;--paper:#191f22;--well:#20282c;--accent:#86cfbf;--tint:#233d39;--solid:#edf3ef;--invert:#111718}
 :root.light{color-scheme:light;--bg:#f9faf8;--ink:#172326;--mid:#607074;--rule:#dce2df;--paper:#fff;--well:#eef2f0;--accent:#176b62;--tint:#dceee9;--solid:#163c39;--invert:#fff}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",Arial,sans-serif;--hot:var(--accent);--pad:max(5.5vw,(100vw - 1460px)/2)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-ui);--hot:var(--accent);--pad:max(5.5vw,(100vw - 1460px)/2)}
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit;color:inherit}
 button,.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:1px solid var(--rule);padding:9px 16px;font-size:14px;cursor:pointer;line-height:1.4}
@@ -16,7 +18,7 @@ a:hover,b,.row span,h3 span{color:var(--accent)}
 svg{flex-shrink:0;vertical-align:middle}
 p{max-width:740px;line-height:1.9;color:var(--mid)}
 small{display:block;color:var(--mid);font-size:13px;line-height:1.65;margin:5px 0}
-header,nav,header label,.mine,.prefs,.community,.actions,aside,.row,.tabs,.scores,h2,.logo,.kicker{display:flex;align-items:center}
+header,nav,header label,.mine,.prefs,.community,.actions,.copy aside,.row,.tabs,.scores,h2,.logo,.kicker{display:flex;align-items:center}
 header{padding:0 var(--pad);gap:clamp(15px,1.6vw,30px);height:80px;border-bottom:1px solid var(--rule);white-space:nowrap}
 .logo{flex:none;width:114px;margin-right:1.4vw}
 .logo svg{display:block;width:100%;height:auto}
@@ -42,7 +44,7 @@ section{padding:40px 0 16px}
 section+section{margin-top:25px;border-top:1px solid var(--rule)}
 h2{margin:0 0 24px;font-size:24px;letter-spacing:-.03em;gap:12px;line-height:1.3}
 h2 a{margin-left:auto;color:var(--mid);font-size:14px;font-weight:400;letter-spacing:0}
-h1{font:500 clamp(34px,4vw,68px)/1.07 Georgia,"Songti SC",SimSun,serif;margin:22px 0;letter-spacing:-.04em;overflow-wrap:anywhere}
+h1{font:650 clamp(32px,3.8vw,54px)/1.18 var(--font-ui);margin:22px 0;letter-spacing:-.04em;overflow-wrap:anywhere}
 .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5%;align-items:stretch;margin-top:38px;padding-bottom:38px;border-bottom:1px solid var(--rule)}
 .still{display:block;position:relative;overflow:hidden;background:var(--well);min-height:330px}
 .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -50,22 +52,22 @@ h1{font:500 clamp(34px,4vw,68px)/1.07 Georgia,"Songti SC",SimSun,serif;margin:22
 .copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:1vw 0}
 .kicker{color:var(--accent);font-weight:650;font-size:13px;letter-spacing:.1em;gap:14px}
 .kicker:before{content:"";width:34px;height:1px;background:currentColor}
-.copy h1{margin:22px 0 13px;font-size:clamp(42px,4.8vw,80px)}
-.h12 h1{font-size:clamp(72px,7.7vw,132px);line-height:.94}
+.copy h1{margin:22px 0 13px;font-size:clamp(34px,4.3vw,64px)}
+.h12 h1{font-size:clamp(48px,5.8vw,84px);line-height:1.12}
 .meta{font-size:14px;color:var(--mid)}
 .copy p{color:var(--ink);max-width:440px;margin:21px 0 27px;font-size:16px;line-height:1.9}
 .actions{gap:14px}
 .actions>*{min-height:43px;padding-inline:20px}
-aside{margin-top:auto;padding-top:26px;gap:13px;color:var(--mid);font:13px Consolas,monospace}
-aside button{border:none;padding:4px;color:var(--ink)}
-aside button:hover{background:none;color:var(--accent)}
-aside i{height:2px;width:80px;background:var(--rule)}
-aside i:before{content:"";display:block;width:33.333%;height:100%;margin-left:var(--offset);background:var(--accent)}
+.copy aside{margin-top:auto;padding-top:26px;gap:13px;color:var(--mid);font:13px/1.5 var(--font-ui)}
+.copy aside button{border:none;padding:4px;color:var(--ink)}
+.copy aside button:hover{background:none;color:var(--accent)}
+.copy aside i{height:2px;width:80px;background:var(--rule)}
+.copy aside i:before{content:"";display:block;width:33.333%;height:100%;margin-left:var(--offset);background:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 1.6vw}
 article{position:relative}
 .grid article>a{display:block}
 img,.cover{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--well)}
-.cover{display:grid;place-items:center;padding:8%;background:#294444;color:white;font:600 21px/1.25 Georgia,serif;text-align:center}
+.cover{display:grid;place-items:center;padding:8%;background:#294444;color:white;font:600 21px/1.25 var(--font-ui);text-align:center}
 .c29{background:#27374a}
 .grid strong{display:block;font-size:17px;line-height:1.45;font-weight:650;letter-spacing:-.015em}
 .caption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:13px}
@@ -128,8 +130,8 @@ dialog::backdrop{background:#050911a6;backdrop-filter:blur(9px)}
 dialog h2{font-size:23px;letter-spacing:-.03em;margin:3px 0 22px}
 dialog h2:before{display:none}
 dialog #close{height:32px;width:32px;padding:0;margin:0;color:var(--ink);background:var(--well);border:1px solid var(--rule)}
-dialog form label,.light dialog form label{display:block;font:500 14px/1.6 "Segoe UI","Microsoft Yahei",sans-serif;background:none;color:var(--mid);margin:14px 0;padding:0;border:0}
-dialog form :is(input,select,textarea),.light dialog form :is(input,select,textarea){box-sizing:border-box;width:100%;background:var(--well);color:var(--ink);border:1px solid var(--rule);font:400 16px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;padding:11px 14px;margin:6px 0 0;transition:border-color .15s}
+dialog form label,.light dialog form label{display:block;font:500 14px/1.6 var(--font-ui);background:none;color:var(--mid);margin:14px 0;padding:0;border:0}
+dialog form :is(input,select,textarea),.light dialog form :is(input,select,textarea){box-sizing:border-box;width:100%;background:var(--well);color:var(--ink);border:1px solid var(--rule);font:400 16px/1.65 var(--font-ui);padding:11px 14px;margin:6px 0 0;transition:border-color .15s}
 dialog form textarea,.light dialog form textarea{resize:vertical;min-height:140px;height:clamp(175px,28vh,340px);padding:17px 19px;line-height:1.85;display:block;scrollbar-width:thin}
 dialog form textarea.tall,.light dialog form textarea.tall{height:52dvh}
 dialog form :is(input,textarea,select):focus,.light dialog form :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
@@ -182,9 +184,9 @@ dialog form[hidden]{display:none!important}
  .hero{display:flex;flex-direction:column;margin-top:20px;gap:20px;padding-bottom:25px}
  .still{min-height:0}
  .copy{position:relative}
- aside{position:absolute;top:-4px;right:0;gap:7px;padding:0}
- aside i{width:40px}
- .h12 h1{font-size:60px}
+ .copy aside{position:absolute;top:-4px;right:0;gap:7px;padding:0}
+ .copy aside i{width:40px}
+ .h12 h1{font-size:45px}
  .copy h1{margin:20px 0 9px}
  .meta{font-size:13px;text-wrap:balance}
  .copy p{max-width:none}
@@ -235,7 +237,7 @@ dialog form[hidden]{display:none!important}
 }
 @media(max-width:355px){header{flex-wrap:wrap}.prefs{margin-left:auto}.mine{margin-left:auto}.community{margin-left:auto}}
 
-.glyph{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.17em;flex:none;pointer-events:none}
+.glyph{display:inline-block;width:18px;height:18px;vertical-align:-.2em;flex:none;pointer-events:none}
 #theme .glyph,#close .glyph{width:18px;height:18px}
 .guide{margin:32px 0;min-width:0}
 .guide h2{gap:14px;flex-wrap:wrap}
@@ -263,9 +265,7 @@ dialog form.catalogEdit textarea{min-height:104px;height:120px}
 .sourceText{overflow-wrap:anywhere}dialog form .originCheck input[type=checkbox],.light dialog form .originCheck input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 8px 3px 0;accent-color:var(--accent)}
 
 /* Discussions, messages and writing */
-#notices:not([hidden]){position:relative;display:grid;place-items:center;width:34px;height:34px;font-size:18px}
-#notices:hover{background:var(--well)}
-#notices b{position:absolute;top:-2px;right:-3px;padding:1px 5px;background:var(--solid);color:var(--invert);font-size:10px}
+
 .roleTag,.scope{font-size:12px;background:var(--tint);color:var(--accent);padding:4px 9px;line-height:1.45;font-weight:600;letter-spacing:0;vertical-align:middle}
 .roleTag{white-space:nowrap}
 .scores button:disabled{opacity:.42;cursor:default;background:transparent}
@@ -321,7 +321,7 @@ dialog form .editor [hidden]{display:none!important}
 dialog .writebar{gap:12px;padding:2px 3px}
 .writebar output{margin-left:auto}
 @media(max-width:690px){
- #notices:not([hidden]){width:25px;font-size:16px;margin-right:3px}
+
  .topicRow{grid-template-columns:minmax(0,1fr) auto;padding:19px 0;gap:10px}
  .topicRow .byline,.subject{grid-column:1/-1}
  .topicRow .byline{grid-row:1}
@@ -404,7 +404,7 @@ dialog .scores button{margin:0;min-width:0}
 .filmSocial{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
 #social .filmSocial .forum{max-width:none;width:100%;margin:0}
 #social .filmSocial .heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 0 13px;min-height:52px;border-bottom:2px solid var(--ink)}
-#social .filmSocial .heading h2{margin:0;gap:10px;font:700 clamp(21px,2vw,25px)/1.25 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:-.03em}
+#social .filmSocial .heading h2{margin:0;gap:10px;font:700 clamp(21px,2vw,25px)/1.25 var(--font-ui);letter-spacing:-.03em}
 #social .filmSocial .heading h2:before{display:none}
 .filmSocial h2 small{color:var(--mid);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .manageActions{display:flex;gap:6px;flex-wrap:wrap}
@@ -462,54 +462,88 @@ dialog form .editor .formatting select{width:auto;height:32px;margin:0;padding:0
 .titleContributors{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mid)}
 .titleContributors .person{font-size:14px;color:var(--ink)}
 .titleContributors .avatar{width:28px;height:28px;font-size:13px}
-#directMessages:not([hidden]){position:relative;display:grid;place-items:center;width:30px;height:32px}
-#directMessages:hover{background:var(--well)}
-#directMessages b{position:absolute;top:-3px;right:-3px;padding:0 4px;background:var(--solid);color:var(--invert);font-size:10px}
-.dmPage{max-width:1040px;margin:0 auto}
-.dmHeading{display:flex;align-items:center;gap:18px;margin-bottom:16px}
-#social .dmHeading h2{margin:0;margin-right:auto;font-size:25px}
-.dmHeading>a{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mid)}
-.dmLayout{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);border:1px solid var(--rule);min-height:420px;background:var(--paper)}
-.dmConversations{display:block;overflow:auto;max-height:650px;border-right:1px solid var(--rule);min-width:0;margin:0;padding:0}
-.conversation{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--rule)}
+/* Conversation list and transcript share the page surface. */
+#directMessages:not([hidden]),#notices:not([hidden]),#theme,.mine{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;padding:0;
+}
+#directMessages:hover,#notices:hover{color:var(--accent);background:transparent}
+#directMessages b,#notices b{position:absolute;top:-2px;right:-3px;padding:0 4px;min-width:13px;text-align:center;background:var(--accent);color:var(--bg);font-size:10px;font-weight:600;line-height:15px}
+header #theme .glyph,header .glyph,header label>svg,header .mine>svg{width:20px;height:20px;flex:none}
+header .mine{width:auto;gap:7px}
+.dmPage{max-width:1020px;margin:0 auto;padding:8px 0 32px}
+.dmHeading{display:flex;align-items:center;gap:22px;margin:0 0 22px;padding:0 0 17px;border-bottom:1px solid var(--rule)}
+#social .dmHeading h2{margin:0;margin-right:auto;font-size:27px;font-weight:650;letter-spacing:-.025em}
+.dmHeading h2:before{display:none}
+.dmHeading>a{display:inline-flex;align-items:center;gap:7px;color:var(--mid);font-size:13px}
+.dmHeading>a:hover{color:var(--accent)}
+.dmLayout{display:block;max-width:780px}
+.dmLayout.hasThread{display:grid;grid-template-columns:minmax(210px,285px) minmax(0,1fr);gap:34px;max-width:none;align-items:start}
+.dmConversations{display:block;position:static;margin:0;padding:0;max-height:70vh;overflow:auto;min-width:0;font:inherit;color:inherit;scrollbar-width:thin}
+.hasThread .dmConversations{padding-right:12px}
+.conversation{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 8px;border-bottom:1px solid var(--rule);min-width:0}
+.conversation:last-child{border-bottom:0}
 .conversation:hover,.conversation.selected{background:var(--well)}
-.conversation.selected{box-shadow:inset 3px 0 var(--accent)}
-.conversation>div{flex:1;min-width:0}
+.conversation .avatar{width:40px;height:40px;font-size:16px}
+.conversation>div{min-width:0}
 .conversation strong,.conversation small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conversation small{font-size:13px;color:var(--mid);margin-top:5px}
-.dmCount{padding:1px 6px;background:var(--solid);color:var(--invert);font-size:12px}
-.dmBlank{min-height:420px;display:grid;align-content:center;justify-items:center;color:var(--mid)}
-.dmBlank>.glyph{width:36px;height:36px}
-.dmBlank a{color:var(--accent)}
-.dmEmpty{color:var(--mid);padding:16px;font-size:14px;text-align:center}
-.dmThread{display:flex;flex-direction:column;min-width:0}
-.dmThreadHeader{display:flex;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid var(--rule)}
+.conversation strong{font-weight:600;font-size:14px}
+.conversation small{font-size:13px;color:var(--mid);margin:4px 0 0;line-height:1.45}
+.conversation .dmMeta{display:grid;justify-items:end;align-content:center;gap:4px}
+.conversation time{font-size:11px;white-space:nowrap;color:var(--mid)}
+.dmCount{min-width:18px;padding:1px 5px;text-align:center;background:var(--accent);color:var(--bg);font-size:11px;font-weight:600}
+.dmEmpty{color:var(--mid);padding:12px 0;font-size:14px;line-height:1.6}
+.dmThread{min-width:0;display:flex;flex-direction:column}
+.dmThreadHeader{display:flex;align-items:center;gap:12px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
+.dmThreadHeader .person{font-size:16px;font-weight:600}
+.dmThreadHeader .avatar{width:34px;height:34px}
 .dmThreadHeader>.dmLink{display:none}
-.dmHistory{display:flex;flex-direction:column;gap:15px;height:clamp(260px,48vh,480px);overflow:auto;padding:24px 20px;background:var(--bg)}
-.dmMessage{align-self:flex-start;max-width:80%;min-width:0}
-.dmMessage.sent{align-self:flex-end}
-.dmMessage time{display:block;font-size:11px;color:var(--mid);margin-bottom:4px}
-.dmMessage.sent time{text-align:right}
-#social .dmMessage p{padding:10px 13px;margin:0;background:var(--paper);border:1px solid var(--rule);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6}
-#social .dmMessage.sent p{background:var(--tint);border-color:var(--tint)}
-.dmComposer{padding:12px 16px;border-top:1px solid var(--rule)}
-.dmComposer textarea{width:100%;resize:vertical;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);min-height:76px;max-height:240px;outline:none}
-.dmComposer textarea:focus{border-color:var(--accent)}
-.dmComposer>div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-.dmComposer [role=status],.dmHint{font-size:13px;color:var(--mid);margin:0 0 8px}
+.dmHistory{display:flex;flex-direction:column;gap:18px;height:clamp(270px,48vh,510px);overflow:auto;padding:20px 5px 20px 0;scrollbar-width:thin;overscroll-behavior:contain}
+.dmDay{display:flex;align-items:center;gap:12px;color:var(--mid);font-size:12px;line-height:1.5}
+.dmDay::after{content:"";height:1px;background:var(--rule);flex:1}
+.dmMessage{min-width:0}
+.dmMessageByline{display:flex;align-items:baseline;justify-content:flex-start;height:auto;padding:0;margin:0 0 4px;gap:10px;border:0;white-space:normal}
+.dmMessage strong{font-weight:600;font-size:13px}
+.dmMessage.sent strong{color:var(--accent)}
+.dmMessage time{font-size:11px;color:var(--mid)}
+#social .dmMessage p{max-width:none;padding:0;margin:0;border:0;background:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.dmComposer{display:flex;flex-direction:column;gap:9px;padding:13px 0 0;border-top:1px solid var(--rule)}
+.dmComposer textarea{width:100%;resize:vertical;padding:8px 0;border:0;background:transparent;color:var(--ink);min-height:56px;max-height:200px;outline:none;font-size:15px;line-height:1.6}
+.dmComposer:focus-within{border-color:var(--accent)}
+.dmComposer textarea:focus-visible{outline:0}
+.dmComposer>div{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.dmComposer [role=status]{margin-right:auto;font-size:12px;color:var(--mid)}
+#social .dmHint{font-size:13px;color:var(--mid);margin:0}
 .dmHint:empty{display:none}
+#social .dmComposer .primary{padding:8px 14px;gap:7px}
+@media(max-width:1250px){header .mine{width:30px;gap:0}}
 @media(max-width:780px){
  #social .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
  #social .metrics>div{border:0}
  #social .metrics>div:nth-child(n+4){border-top:1px solid var(--rule)}
- .dmLayout{grid-template-columns:minmax(0,1fr);min-height:300px}
- .dmLayout:not(.hasThread) .dmBlank,.dmLayout.hasThread .dmConversations{display:none}
- .dmThreadHeader>.dmLink{display:inline-flex;font-size:12px}
- .dmConversations{border-right:0}
- .dmHeading{gap:8px;flex-wrap:wrap}
+ .dmPage{padding:0 0 16px}
+ .dmHeading{gap:12px;margin-bottom:8px;padding-bottom:14px;flex-wrap:wrap}
  #social .dmHeading h2{font-size:22px}
  .dmHeading a{font-size:12px}
- .dmHistory{padding:16px 12px;height:45dvh}
- .dmMessage{max-width:90%}
- #directMessages:not([hidden]){width:24px;height:28px}
+ .dmLayout.hasThread{display:block}
+ .dmPage:has(.hasThread) .dmHeading,.dmLayout.hasThread .dmConversations{display:none}
+ .dmThreadHeader>.dmLink{display:inline-flex;font-size:13px;padding:7px 0;white-space:nowrap}
+ .dmThreadHeader .person{margin-left:auto;min-width:0}
+ .dmHistory{height:clamp(230px,45dvh,440px);padding:18px 0;gap:17px}
+ .conversation{padding:12px 3px}
+}
+@media(max-width:690px){
+ #directMessages:not([hidden]),#notices:not([hidden]),#theme,header .mine{width:26px;height:32px;margin:0;padding:0}
+ header #theme .glyph,header .glyph,header label>svg,header .mine>svg{width:19px;height:19px}
+ .community{gap:2px}
+}
+
+/* Give the compact header two deliberate rows, then the navigation. */
+@media(max-width:690px){
+ body>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding-top:12px}
+ body>header .logo{grid-row:1;grid-column:1;margin:0!important}
+ body>header .community{grid-row:1;grid-column:2/-1;justify-self:end;margin:0!important}
+ body>header label{grid-row:2;grid-column:1/3;width:100%;margin:0;padding:7px 10px}
+ body>header .mine{grid-row:2;grid-column:3}
+ body>header .prefs{grid-row:2;grid-column:4;margin:0}
+ body>header nav{grid-row:3;grid-column:1/-1;min-width:0}
 }
