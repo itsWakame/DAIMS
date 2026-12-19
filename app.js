@@ -70,11 +70,12 @@ body+='<p>'+a.length+tx(' 部作品',' titles')+'</p>'+grid(a)
 else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','2024 电影节','2023 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
 else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+icon('open')+' '+x.creator+ '<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
-else body='<p>DAIMS 是一个全球 AI 影视作品库。你可以在这里找电影、短片和剧集，记录看过的作品，打分、写评论，和其他观众讨论。</p>'
+else body='<p>DAIMS 是一个全球 AI 影像文化社区。发现世界各地的 AI 电影、短片和剧集，记录观影、评分和评论，参与讨论，与创作者及影像爱好者交流。</p>'
 html='<section><h2>'+title+'</h2>'+body+'</section>'
 }
 main.innerHTML=html
-if(!window.publicPaths||location.hash)document.title=(p=='film'&&f?f.title:pages[p]||'全球 AI 影像志')+' · DAIMS'
+if(p==='home')document.title='DAIMS · '+tx('全球 AI 影像文化社区','A Global Community for AI Screen Culture')
+else if(!window.publicPaths||location.hash)document.title=(p=='film'&&f?f.title:pages[p]||'全球 AI 影像文化社区')+' · DAIMS'
 localize();publicLinks();controls();mountSocial();loadEpisodes(f)
 }
 main.onclick=e=>{

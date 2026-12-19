@@ -47,24 +47,25 @@ fs.rmSync('dist',{recursive:true,force:true})
 fs.mkdirSync('dist')
 for(const name of fs.readdirSync('.').filter(n=>/^[\w.-]+\.(js|css|svg|woff2)$/.test(n)||['CNAME','art','BingSiteAuth.xml','markdown-it-LICENSE.txt','supabase-LICENSE.txt','Inter-LICENSE.txt'].includes(n)))
  fs.cpSync(name,'dist/'+name,{recursive:true})
-const template=read('index.html').replace('<main>', '<script src="public-paths.js"></script><main>')
+const template=read('index.html').replace(/<meta name="description" content="[^"]*">/,'').replace('<main>', '<script src="public-paths.js"></script><main>')
 const link=(path,label)=>'<a href="/'+path+'/">'+label+'</a>'
 const cards=items=>'<ul>'+items.map(f=>'<li>'+link('film/'+f.id,f.title)+' · '+f.year+' · '+f.creator+'</li>').join('')+'</ul>'
 const nav=categories.map(([k,t])=>link('library/'+k,t)).join(' · ')
-function page(path,title,body,description=title+'，浏览 DAIMS 全球 AI 影视作品库。'){
+function page(path,title,body,description=title+' · DAIMS 全球 AI 影像文化社区。'){
  const dir=path?path+'/':'',url=site+dir
  urls.push(url)
- const head='<base href="/"><title>'+title+' · DAIMS</title><link rel="canonical" href="'+url+'"><meta name="description" content="'+description+'">'
+ const pageTitle=path?title+' · DAIMS':'DAIMS · '+title
+ const head='<base href="/"><title>'+pageTitle+'</title><link rel="canonical" href="'+url+'"><meta name="description" content="'+description+'">'
  const html=template.replace(/<title>.*?<\/title>/,()=>head)
  .replace('<main></main>',()=>'<main><section><h1>'+title+'</h1>'+body+'</section></main>')
 
  write(dir+'index.html',html)
 }
-page('','全球 AI 影像志',nav+cards(films.slice(-16).reverse()),'发现全球 AI 电影、短片和剧集，浏览创作者、作品资料、评分和评论。')
+page('','全球 AI 影像文化社区',nav+cards(films.slice(-16).reverse()),'DAIMS 是一个全球 AI 影像文化社区，汇聚全球 AI 电影、短片和剧集，提供作品发现、评分、评论、讨论与创作者交流。')
 page('library','作品库',nav+cards(films))
 for(const [k,t,test] of categories)page('library/'+k,t,cards(films.filter(test)))
 page('rank','影视榜单','<p>按观众评分查看短片、电影和剧集榜单。</p>'+nav)
-page('about','关于 DAIMS','<p>DAIMS 收录全球 AI 电影、短片与剧集，提供作品资料、观众评分和讨论。</p>')
+page('about','关于 DAIMS','<p>DAIMS 是一个全球 AI 影像文化社区。发现世界各地的 AI 电影、短片和剧集，记录观影、评分和评论，参与讨论，与创作者及影像爱好者交流。</p>','DAIMS 是一个全球 AI 影像文化社区，汇聚全球 AI 电影、短片和剧集，提供作品发现、评分、评论、讨论与创作者交流。')
 page('people','创作者','<ul>'+[...creators].map(([name,list])=>'<li>'+link('creator/'+list[0].id,name)+'</li>').join('')+'</ul>')
 for(const [name,list] of creators)page('creator/'+list[0].id,name,cards(list),name+' 的影视作品，包括 '+list.slice(0,4).map(f=>f.title).join('、')+'。')
 for(const f of films)page('film/'+f.id,f.title+' ('+f.year+')',
