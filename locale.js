@@ -1,7 +1,7 @@
 const dictionary={
-发现:'Discover',作品库:'Library',榜单:'Charts',创作者:'Creators',我的片单:'My list',搜索作品:'Search titles','全球 AI 影像文化社区':'A Global Community for AI Screen Culture',精选作品:'Featured titles',精选:"Spotlight",电影节获奖作品:'Festival winners',长片与剧集:'Features & series',查看全部:'View all',查看详情:'View details',加入片单:'My list',已加入:'In my list',上一部:'Previous',下一部:'Next',切换片单:'Toggle watchlist',
+发现:'Discover',作品库:'Library',榜单:'Charts',创作者:'Creators',观影记录:'Viewing history',搜索作品:'Search titles','全球 AI 影像文化社区':'A Global Community for AI Screen Culture',精选作品:'Featured titles',精选:"Spotlight",电影节获奖作品:'Festival winners',长片与剧集:'Features & series',查看全部:'View all',查看详情:'View details',标记想看:'Want to watch',加入片单:'Add to list',上一部:'Previous',下一部:'Next',切换观影状态:'Toggle viewing status',
 全部题材:'All genres',全部年份:'All years',全部记录:'All activity',全部:'All',短片:'Short',电影:'Feature',剧集:'Series',动画:'Animation',剧情:'Drama',科幻:'Sci-fi',奇幻:'Fantasy',成长:'Coming of age',悬疑:'Mystery',爱情:'Romance',惊悚:'Thriller',实验:'Experimental',电影节:'Festival',想看:'Watchlist',在看:'Watching',看过:'Watched',已评分:'Rated',有短评:'Reviewed',我的评分:'My rating',未评分:'Not rated',我的短评:'My review',保存短评:'Save review',删除:'Delete',已保存:'Saved',已清空:'Cleared',资料来源:'Source',观看作品:'Watch',发行年份:'Released',中国神话:'Chinese Mythology',中央广播电视总台:'China Media Group','6 集':'6 episodes',补天:'Mending the Sky',逐日:'Chasing the Sun',奔月:'Flying to the Moon',填海:'Filling the Sea',治水:'Taming the Flood',尝百草:'Tasting the Herbs',
-'关于 DAIMS':'About DAIMS','搜索作品、创作者':'Search titles or creators','部作品　·　电影节短片按入选年份标记':'titles · Festival shorts use selection year','按官方放映室顺序，同奖项不分先后':'Festival program order. Titles sharing an award are unranked.','再次点击当前分数可取消评分':'Tap the same score again to remove it.','记录一下你的观影感受…':'What did you think?','给作品打分后，这里会生成你的个人榜单。':'Rate a title to start your personal chart.','这里暂时没有作品。':'No titles here yet.','浏览全部作品':'Browse the library','从片单移除？评分和短评会保留。':'Remove from your list? Your rating and review will stay.','删除这条短评？':'Delete this review?','浏览器未允许存储，本次更改仅在当前页面有效。':'Storage unavailable. Changes will last only until reload.',
+'关于 DAIMS':'About DAIMS','搜索作品、创作者':'Search titles or creators','部作品　·　电影节短片按入选年份标记':'titles · Festival shorts use selection year','按官方放映室顺序，同奖项不分先后':'Festival program order. Titles sharing an award are unranked.','再次点击当前分数可取消评分':'Tap the same score again to remove it.','记录一下你的观影感受…':'What did you think?','给作品打分后，这里会生成你的个人榜单。':'Rate a title to start your personal chart.','这里暂时没有作品。':'No titles here yet.','浏览全部作品':'Browse the library','清除观影状态？评分和短评会保留。':'Clear viewing status? Your rating and review will stay.','删除这条短评？':'Delete this review?','浏览器未允许存储，本次更改仅在当前页面有效。':'Storage unavailable. Changes will last only until reload.',
 }
 const summaries=`Parisians step aside as Marcel strides confidently through the city. An accordion melody brings two lonely hearts together.
 A wolf leaves traces in a snowbound trailer park. A familiar fairy tale takes an unfamiliar turn.
@@ -40,7 +40,7 @@ const footerCN=footer.innerHTML
 function localize(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.documentElement.classList.toggle('light',light)
- document.querySelector('.mine').lastChild.nodeValue=tr('我的片单')
+ document.querySelector('.mine').lastChild.nodeValue=tr('观影记录')
  footer.innerHTML=tr(footerCN);footer.querySelector('a').insertAdjacentHTML('afterbegin',icon('open')+' ')
  input.placeholder=tr('搜索作品、创作者')
  input.setAttribute('aria-label',en?'Search':'搜索')

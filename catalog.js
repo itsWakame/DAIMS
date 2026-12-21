@@ -51,6 +51,12 @@ function approvedOrigin(id,m){
 function readTitle({id,metadata:m}) {
   if (!Number.isSafeInteger(id) || id<0 || !m || !m.title || !m.creator || !m.type || !m.genre || !m.description || !Number.isInteger(m.year)) throw Error('Invalid title')
   const f={id,year:m.year,collection:esc(m.collection),aliases:esc(m.aliases)}
+  // Earlier Runway editions were imported with only a screening-room URL.
+  if(/^https:\/\/aiff?\.runwayml\.com\/screening-room(?:[?#/]|$)/i.test(m.source||'')){
+    if(!f.collection)f.collection='Runway AI Film Festival'
+    const edition=m.source.match(/(?:[?&]year=|#aiff)(\d{4})/)
+    if(edition)f.festivalYear=Number(edition[1])
+  }
   if(Number.isInteger(m.festivalYear))f.festivalYear=m.festivalYear
   for(const k of ['title','creator','genre','type','description','runtime','award']){
     if(m[k]!=null) f[k]=esc(m[k])

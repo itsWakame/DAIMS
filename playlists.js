@@ -3,7 +3,7 @@ async function listItems(ids){
  for(let i=0;i<ids.length;i+=50)items.push(...await many(()=>tbl('list_items').select('*').in('list_id',ids.slice(i,i+50)).order('added_at').order('title_id')))
  return items.filter(x=>find(x.title_id))
 }
-const listNav=()=>'<div class="listNav"><a href="#lists">'+tx('片单广场','Discover lists')+'</a><a href="#lists/mine">'+tx('我的片单','My lists')+'</a><a href="#lists/saved">'+tx('收藏的片单','Saved lists')+'</a><a href="#mine">'+tx('观影记录','Viewing history')+'</a></div>'
+const listNav=()=>'<div class="listNav"><a href="#lists">'+tx('片单广场','Discover lists')+'</a><a href="#lists/mine">'+tx('我的片单','My lists')+'</a><a href="#lists/saved">'+tx('收藏的片单','Saved lists')+'</a></div>'
 async function listsPage(id){
  const privatePage=['mine','saved'].includes(id)
  if(privatePage&&!me())return listNav()+button('login',tx('登录后查看','Sign in'))
@@ -79,6 +79,7 @@ const festivalGroups=[
  ['WAIFF','世界 AI 电影节','World AI Film Festival']
 ]
 function festivalChart(a){
+ a=[...a].sort((x,y)=>x.id-y.id)
  const choices=festivalGroups.filter(([key])=>a.some(f=>festivalMatch(f,key)))
  let selected=choices.find(([key])=>filter.festival===key)||choices[0]
  if(!selected)selected=['','','']
@@ -88,5 +89,5 @@ function festivalChart(a){
  const year=years.includes(Number(filter.festivalYear))?Number(filter.festivalYear):years[0]
  const nav='<div class="festivalTabs"><button data-key="rank" class="'+(!filter.rank||filter.rank==='TOP 50'?'active':'')+'">TOP 50</button>'+choices.map(([key,cn,en])=>'<button data-festival="'+esc(key)+'" class="'+(filter.rank==='festivals'&&key===selected[0]?'active':'')+'">'+tx(cn,en)+'</button>').join('')+'<button data-key="rank" class="'+(filter.rank==='我的评分'?'active':'')+'">我的评分</button></div>'
  if(filter.rank!=='festivals')return nav+(!filter.rank||filter.rank==='TOP 50'?topChart(a):rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true))
- return nav+'<div class="festivalYears">'+years.map(y=>'<button data-festival-year="'+y+'" class="'+(y===year?'active':'')+'">'+y+'</button>').join('')+'</div>'+titles.filter(f=>edition(f)===year).map(f=>{const award=selected[0]==='WAIFF'&&f.id===3?tx('最佳影片、最佳奇幻影片','Best Film, Best Fantasy Film'):selected[0]==='WAIFF'&&f.id===99?tx('最佳动作影片','Best Action Film'):f.award?awardLabel(f):tx('入选','Official selection');return '<a class="row" href="#film/'+f.id+'">'+art(f)+'<div>'+f.title+'<small>'+f.creator+'</small></div><span>'+esc(award)+'</span></a>'}).join('')
+ return nav+'<div class="festivalYears">'+years.map(y=>'<button data-festival-year="'+y+'" class="'+(y===year?'active':'')+'">'+y+' · '+titles.filter(f=>edition(f)===y).length+'</button>').join('')+'</div>'+titles.filter(f=>edition(f)===year).map(f=>{const award=selected[0]==='WAIFF'&&f.id===3?tx('最佳影片、最佳奇幻影片','Best Film, Best Fantasy Film'):selected[0]==='WAIFF'&&f.id===99?tx('最佳动作影片','Best Action Film'):f.award?awardLabel(f):tx('入选','Official selection');return '<a class="row" href="#film/'+f.id+'">'+art(f)+'<div>'+f.title+'<small>'+f.creator+'</small></div><span>'+esc(award)+'</span></a>'}).join('')
 }
