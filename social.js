@@ -91,7 +91,7 @@ async function profilePage(id){
  return `<div class="memberProfile"><div class="profile"><div class="line">${avatar(p)}<div><h1>${esc(p.nickname)} ${badge(id)}</h1><small>${p.registered_at?tx('注册于 ','Joined ')+dateOf(p.registered_at):''}</small><p>${esc(p.bio)}</p></div></div>
  <div class="line profileCounts">${button('following',following.length+tx(' 关注',' following'),id)}${button('followers',followers.length+tx(' 粉丝',' followers'),id)}</div><div class="line profileActions">${action}${roleControl(id)}</div></div>
  <div class="metrics">${metrics.map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')}</div>
- <div class="profileTools">${self?'<a href="#submissions">'+icon('paper')+' '+tx('我的投稿','My submissions')+ '</a>'+dmLink('',tx('私信','Messages')):''}${self&&admin?'<a class="primary" href="#moderate">'+icon('checklist')+' '+tx('管理投稿','Review submissions')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+icon('shelf')+' '+tx('管理作品','Manage catalog')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
+ <div class="profileTools">${self?'<a href="#submissions">'+icon('paper')+' '+tx('我的投稿','My submissions')+ '</a><a href="#lists/mine">'+icon('shelf')+' '+tx('我的片单','My lists')+'</a>'+dmLink('',tx('私信','Messages')):''}${self&&admin?'<a class="primary" href="#moderate">'+icon('checklist')+' '+tx('管理投稿','Review submissions')+ '</a> '+(owner?button('addTitle',icon('add')+tx(' 添加作品',' Add title'),'','primary'):'')+'<a href="#admin">'+icon('shelf')+' '+tx('管理作品','Manage catalog')+ '</a>':''}<a href="#members">${icon('members')} ${tx('找人','Find members')}</a></div>
  <div class="profileFeed"><div class="profileSide">${contributions?'<section>'+contributions.html+'</section>':''}<section>${discussionList}</section></div><section>
  <h2>${icon('star')}${tx('评价历史','Activity')}<span>${history.length}</span></h2>
  ${history.map(x=>{const c=comments.find(r=>r.title_id===x.title_id);return c?review(c,true):'<div class="entry line">'+titleLink(x.title_id)+' <b>'+icon('star')+' '+x.score+'</b><small>'+dateOf(x.rated_at)+'</small></div>'}).join('')||'<p class="feedEmpty">'+tx('还没有评分或评论','No ratings or reviews yet.')+'</p>'}</section></div></div>`
@@ -105,6 +105,7 @@ function mountSocial(){
  ;(async()=>{
  let html=''
  if(p==='film'){const blocks=await Promise.allSettled([titleContributors(find(id)).catch(()=>''),filmSocial(find(id)),board(id)]);html='<div class="filmSocial">'+blocks.map(x=>x.status==='fulfilled'?x.value:'<p>'+tx('暂时无法加载','Unavailable')+'</p>').join('')+'</div>'}
+ if(p==='lists')html=await listsPage(id)
  if(p==='messages')html=await notices()
  if(p==='chat')html=await chatPage(id)
  if(p==='profile')html=await profilePage(id)
@@ -165,6 +166,7 @@ async function resizeAvatar(file){
 const fieldSocial=(name,label,attrs='')=>'<label>'+label+'<input required name="'+name+'" '+attrs+'></label>'
 const textBox=(val='')=>'<textarea name="body" required rows="8" placeholder="'+tx('写下你的想法…','Write your thoughts…')+'">'+esc(val)+'</textarea>'
 async function act(k,ref){
+ if(k.startsWith('list'))return listAction(k,ref)
  const [id,extra]=ref.split(':'),c=shownReviews.get(id)
  if(k==='jump'){const el=document.getElementById('post-'+id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.animate([{background:'var(--tint)'},{background:'transparent'}],{duration:1400})}return}
  if(k==='hot'||k==='new'){hot=k==='hot';mountSocial();return}

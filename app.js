@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',board:'讨论区'},heroes=[12,65,7],order=[111,118,104,122,109,105,110,106,134,108,90,99,103,89,83,85,88,84,81,74,77,82,67,65,51,57,50,55,70,71,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
+const $=s=>document.querySelector(s),main=$('main'),input=$('input'),pages={home:'发现',library:'作品库',rank:'榜单',people:'创作者',lists:'片单广场',board:'讨论区'},heroes=[12,65,7],order=[111,118,104,122,109,105,110,106,134,108,90,99,103,89,83,85,88,84,81,74,77,82,67,65,51,57,50,55,70,71,60,61,62,63,66,68,69,64,52,53,54,56,58,59,10,2,6,8,4,3,16,1,5,11,14,18,15,9,13,17,19,20,21,7,12,0]
 for(const f of films)if(!order.includes(f.id))order.push(f.id)
 let slide=0,filter={},q='',db={}
 try{db=JSON.parse(localStorage.aims1||'{}')}catch{}
@@ -29,7 +29,7 @@ function hero(f){
 function section(name,href,content){return '<section><h2>'+name+'<a href="#'+href+'">' +icon('open')+' 查看全部'+ '</a></h2>'+content+'</section>'}
 function rows(a,personal=false){return a.map((f,i)=>`<a class="row" href="#film/${f.id}"><b>${String(i+1).padStart(2,'0')}</b>${art(f)}<div>${f.title}<small>${f.creator}</small></div><span>${personal?icon('star')+' '+get(f).score:f.year+' · '+awardLabel(f)}</span></a>`).join('')||'<p>给作品打分后，这里会生成你的个人榜单。</p>'}
 function tabs(key,arr){return '<div class="tabs">'+arr.map((v,i)=>'<button data-key="'+key+'" class="'+((filter[key]||arr[0])===v?'active':'')+'">'+v+'</button>').join('')+'</div>'}
-function detail(f){let d=get(f);return `<section><a href="#library">${icon('back')} 作品库</a><div class="detail"><div>${art(f,'detail')}<p>${f.collection==='央视频'||f.collection==='CCTV-1'?(f.collection==='央视频'?tx('央视频','Yangshipin'):'CCTV-1')+' · '+f.year:f.collection==='BIFAN'?tx('富川国际奇幻电影节 · AI 竞赛','BIFAN · AI Competition')+' · '+(f.source.match(/sc_year=(\d{4})/)?.[1]||f.year)+(f.id===99?tx(' · WAIFF 最佳 AI 动作片',' · WAIFF Best AI Action Film'):''):f.collection==='Venice Critics’ Week'?tx('威尼斯国际影评人周 · 开幕短片','Venice Critics’ Week · Opening short')+' · '+f.year:f.collection==='Runway AI Film Festival'?tx('Runway AI 电影节 · ','Runway AI Film Festival · ')+f.year:f.award?tx('Runway AI 电影节 · ','Runway AI Festival · ')+f.year+' · '+awardLabel(f):'发行年份 · '+f.year}</p>${f.watchUrl?'<a class="primary" target="_blank" rel="noopener" href="'+f.watchUrl+'">'+icon('play')+' '+(f.type==='剧集'?'从第一集看':'观看作品')+'</a>':''}</div><div><b>${meta(f)}</b><h1>${f.title}</h1><a href="#creator/${f.id}">${icon("open")} ${f.creator}</a><p>${f.description}</p><div class="tabs">${['想看','在看','看过'].map(x=>'<button data-status class="'+(d.status==x?'active':'')+'">'+x+'</button>').join('')}</div><h3>DAIMS　${summary(f)}</h3><h3>我的评分　<span>${d.score?d.score+' / 10':'未评分'}</span></h3><div class="scores">${Array.from({length:10},(_,i)=>'<button '+(!eligible(f)&&d.score!==i+1?'disabled ':'')+'data-score="'+(i+1)+'" class="'+(i<d.score?'lit':'')+'">'+(i+1)+'</button>').join('')}</div><small>${eligible(f)?'再次点击当前分数可取消评分':tx('先选「在看」或「看过」再评分','Choose Watching or Watched to rate')}</small></div></div></section>${episodeGuide(f)}<section id="social"></section>`}
+function detail(f){let d=get(f);return `<section><a href="#library">${icon('back')} 作品库</a><div class="detail"><div>${art(f,'detail')}<p>${f.collection==='央视频'||f.collection==='CCTV-1'?(f.collection==='央视频'?tx('央视频','Yangshipin'):'CCTV-1')+' · '+f.year:f.collection==='BIFAN'?tx('富川国际奇幻电影节 · AI 竞赛','BIFAN · AI Competition')+' · '+(f.source.match(/sc_year=(\d{4})/)?.[1]||f.year)+(f.id===99?tx(' · WAIFF 最佳 AI 动作片',' · WAIFF Best AI Action Film'):''):f.collection==='Venice Critics’ Week'?tx('威尼斯国际影评人周 · 开幕短片','Venice Critics’ Week · Opening short')+' · '+f.year:f.collection==='Runway AI Film Festival'?tx('Runway AI 电影节 · ','Runway AI Film Festival · ')+f.year:f.award?f.collection+' · '+f.year+' · '+awardLabel(f):'发行年份 · '+f.year}</p>${f.watchUrl?'<a class="primary" target="_blank" rel="noopener" href="'+f.watchUrl+'">'+icon('play')+' '+(f.type==='剧集'?'从第一集看':'观看作品')+'</a>':''}</div><div><b>${meta(f)}</b><h1>${f.title}</h1><a href="#creator/${f.id}">${icon("open")} ${f.creator}</a><p>${f.description}</p><div class="tabs">${['想看','在看','看过'].map(x=>'<button data-status class="'+(d.status==x?'active':'')+'">'+x+'</button>').join('')}</div><button data-act="listAdd" data-ref="${f.id}">${icon('shelf')} ${tx('加入自建片单','Add to custom list')}</button><h3>DAIMS　${summary(f)}</h3><h3>我的评分　<span>${d.score?d.score+' / 10':'未评分'}</span></h3><div class="scores">${Array.from({length:10},(_,i)=>'<button '+(!eligible(f)&&d.score!==i+1?'disabled ':'')+'data-score="'+(i+1)+'" class="'+(i<d.score?'lit':'')+'">'+(i+1)+'</button>').join('')}</div><small>${eligible(f)?'再次点击当前分数可取消评分':tx('先选「在看」或「看过」再评分','Choose Watching or Watched to rate')}</small></div></div></section>${episodeGuide(f)}<section id="social"></section>`}
 function resetFilters(){filter={};q=input.value='';render()}
 function routeHash(){
  return location.hash||(window.publicPaths?'#'+location.pathname.slice(1).replace(/\/$/,''):'#home')
@@ -53,7 +53,7 @@ let [p,id]=routeHash().slice(1).split('/');p=p||'home'
 if(p==='board'&&id){p='film';history.replaceState(null,'','#film/'+encodeURIComponent(id))}
 $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'+(p==k?'on':'')+'">'+v+'</a>').join('')
 let a=order.map(find).filter(Boolean),f=find(id),html=''
-if(['messages','chat','board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
+if(['lists','messages','chat','board','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
 else if(catalogState!=='ready'&&p!=='about')html='<section>'+(catalogState==='loading'?tx('正在加载片库','Loading catalog'):tx('片库暂时无法加载','Catalog unavailable')+' <button data-retry="1">'+tx('重试','Retry')+'</button>')+'</section>'
 else if(['film','creator'].includes(p)&&!f)html='<section>404</section>'
 else if(p=='home')html=(heroes.length?hero(find(heroes[slide])):'')+section('精选作品','library',grid(a.slice(0,4)))+(a.some(x=>x.id===104)?section(tx('平台剧集','Streaming series'),'library/series',grid(a.filter(x=>x.type==='剧集'&&!a.slice(0,4).includes(x)).slice(0,4))):'')+section('AI 全民制作人','library/bili',grid(films.filter(x=>x.collection==='AI全民制作人').slice(0,4)))+section('电影节获奖作品','rank',rows(films.filter(x=>x.award).slice(0,3)))+section(tx('富川电影节选片','From BIFAN'),'library/bifan',grid(a.filter(x=>x.collection==='BIFAN'&&!a.slice(0,4).includes(x)).slice(0,4)))+section('长片与剧集','library/long',grid(films.filter(x=>x.type!=='短片'&&!a.slice(0,4).includes(x)).slice(0,8)))
@@ -66,8 +66,8 @@ if(Array.isArray(category)){title=category[0];a=a.filter(category[1])}
 body=(window.publicPaths&&!id?'<p><a href="/library/short/">'+tx('短片','Shorts')+'</a> · <a href="/library/movies/">'+tx('电影','Movies')+'</a> · <a href="/library/series/">'+tx('剧集','Series')+'</a></p>':'')+tabs('type',['全部','短片','电影','剧集'])+tabs('genre',['全部题材',...new Set(films.map(x=>x.genre))])+tabs('year',['全部年份',...new Set(films.map(x=>String(x.year)).sort().reverse())])
 a=a.filter(x=>[...labels(x),x.original,x.creator,x.genre,x.collection,x.aliases,JSON.stringify(parts(x)),x.description,english([x.title,x.genre,x.creator,x.description].join(" "))].join(' ').toLowerCase().includes(q.toLowerCase())&&['type','genre','year'].every(k=>!filter[k]||filter[k].startsWith('全部')||filter[k]==x[k]))
 body+='<p>'+a.length+tx(' 部作品',' titles')+'</p>'+grid(a)
-}else if(p=='mine'){let k=filter.mine;body=tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
-else if(p=='rank'){let r=filter.rank;body=tabs('rank',['TOP 50','2026 电影节','2025 电影节','2024 电影节','2023 电影节','我的评分'])+(!r||r==='TOP 50'?topChart(a):r=='我的评分'?rows(a.filter(x=>get(x).score).sort((x,y)=>get(y).score-get(x).score),true):'<p>Runway AI Festival · 按官方放映室顺序，同奖项不分先后</p>'+rows(films.filter(x=>x.award&&x.year==(r||'2026').slice(0,4))))}
+}else if(p=='mine'){let k=filter.mine;body='<div class="listNav"><a href="#lists/mine">'+tx('自建片单','My custom lists')+'</a><a href="#lists">'+tx('片单广场','Discover lists')+'</a></div>'+tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
+else if(p=='rank'){body=festivalChart(a)}
 else if(p=='people')body='<div class="people">'+films.map(x=>'<a href="#creator/'+x.id+'">'+icon('open')+' '+x.creator+ '<small>'+x.title+'</small></a>').join('')+'</div>'
 else if(p=='creator'&&f)body=grid(a.filter(x=>x.creator==f.creator))
 else body='<p>DAIMS 是一个全球 AI 影像文化社区。发现世界各地的 AI 电影、短片和剧集，记录观影、评分和评论，参与讨论，与创作者及影像爱好者交流。</p>'
@@ -79,12 +79,14 @@ else if(!window.publicPaths||location.hash)document.title=(p=='film'&&f?f.title:
 localize();publicLinks();controls();mountSocial();loadEpisodes(f)
 }
 main.onclick=e=>{
-let b=e.target.closest('button');if(!b||b.closest('#social'))return
+let b=e.target.closest('button');if(!b||b.closest('#social')||b.dataset.act)return
 let t=b.dataset,f=find(routeHash().split('/')[1]),draft=$('main textarea')?.value
 if(t.retry){loadCatalog();return}
 if(t.ep)return rateEpisode(f,t.ep)
 if(t.group!==undefined){filter.group=Number(t.group);if($('#epBody'))$('#epBody').innerHTML=epContent(f);else $('.guide').outerHTML=episodeGuide(f);return}
-if(t.step)slide=(slide+Number(t.step)+heroes.length)%heroes.length
+if(t.festival){filter.rank='festivals';filter.festival=t.festival;delete filter.festivalYear}
+else if(t.festivalYear)filter.festivalYear=t.festivalYear
+else if(t.step)slide=(slide+Number(t.step)+heroes.length)%heroes.length
 else if(t.add){let x=find(t.add);if(get(x).status&&!confirm(tr('从片单移除？评分和短评会保留。')))return;return setStatus(x,get(x).status?'':'想看')}
 else if(t.key)filter[t.key]=b.dataset.value
 else if(t.score)return rate(f,+t.score)
