@@ -110,6 +110,7 @@ function mountSocial(){
  if(p==='chat')html=await chatPage(id)
  if(p==='profile')html=await profilePage(id)
  if(p==='board')html=await board()
+ if(p==='event')html=await board(null,id)
  if(p==='thread')html=await thread(id)
  if(p==='members'){
  const list=await many(()=>tbl('profiles').select('*').order('registered_at',{ascending:true,nullsFirst:false}).order('id'))
@@ -176,6 +177,7 @@ async function act(k,ref){
  return
  }
  if(!me()){afterLogin=false;panel('login');return}
+ if(k==='eventCreate'||k==='eventEnter')return eventEditor(k,id)
  if(k==='importList'){
  const rows=localEntries()
  if(!rows.length)return

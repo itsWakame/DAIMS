@@ -171,16 +171,19 @@ function postControls(t){
  const score=postScores.get(t.id)||{}
  return '<div class="postVotes">'+[1,-1].map(n=>'<button type="button" data-act="postvote" data-ref="'+t.id+':'+n+'" aria-pressed="'+(score.mine===n)+'" aria-label="'+(n===1?tx('赞','Upvote'):tx('踩','Downvote'))+'" '+(me()===t.author?'disabled':'')+'>'+icon(n===1?'up':'down')+' '+(n===1?score.ups||0:score.downs||0)+'</button>').join('')+'</div>'
 }
-async function board(id){
+async function board(id,eventId){
  const f=id&&find(id)
  if(id&&!f)return '404'
- const items=await many(()=>{const req=tbl('posts').select('id,subject,parent,author,created_at,title_id').order('created_at',{ascending:false}).order('id');return f?req.eq('title_id',f.id):req})
- const roots=items.filter(t=>!t.parent&&(t.title_id==null||find(t.title_id)))
+ const events=f?null:await many(()=>tbl('events').select('id,name,prize,starts_at,ends_at'+(eventId?',body':'')).order('ends_at',{ascending:false}).order('id')).catch(()=>null)
+ if(eventId&&!events?.some(e=>e.id===eventId))return '404'
+ const hub=f?'':events?await eventSection(events,eventId):'<p>'+tx('活动暂不可用','Events unavailable')+'</p>'
+ const items=await many(()=>{const req=tbl('posts').select('id,subject,parent,author,created_at,title_id'+(events?',event_id':'')).order('created_at',{ascending:false}).order('id');return f?req.eq('title_id',f.id):req})
+ const roots=items.filter(t=>(!eventId||t.event_id===eventId)&&!t.parent&&(t.title_id==null||find(t.title_id)))
  const [accounts]=await Promise.all([people(roots.map(t=>t.author)),loadScores(roots)])
  const counts=new Map()
  items.forEach(x=>counts.set(x.parent,(counts.get(x.parent)||0)+1))
- return '<div class="forum"><div class="line heading"><h2>'+ (f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions'))+'<small>'+roots.length+'</small></h2>'+button('topic',icon('add')+' '+(f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic')),id||'','primary')+'</div>'+
- (roots.map(t=>'<div class="topicRow"><div class="byline">'+person(accounts.get(t.author))+stamp(t.created_at)+'</div><a class="subject" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="scope">'+(t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</div><div class="activity">'+postControls(t)+'<a class="count" href="#thread/'+t.id+'">'+icon('bubble')+' '+(counts.get(t.id)||0)+'</a></div></div>').join('')||'<div class="emptyBoard">'+icon('bubble')+'<p>'+tx('还没有讨论','No topics yet')+'</p></div>')+'</div>'
+ return hub+'<div class="forum"><div class="line heading"><h2>'+ (eventId?tx('参与文章','Entries'):f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions'))+'<small>'+roots.length+'</small></h2>'+(eventId?'':button('topic',icon('add')+' '+(f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic')),id||'','primary'))+'</div>'+
+ (roots.map(t=>'<div class="topicRow"><div class="byline">'+person(accounts.get(t.author))+stamp(t.created_at)+'</div><a class="subject" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="scope">'+(t.event_id?'<a href="#event/'+t.event_id+'">'+esc(events.find(e=>e.id===t.event_id)?.name||tx('活动','Event'))+'</a>':t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</div><div class="activity">'+postControls(t)+'<a class="count" href="#thread/'+t.id+'">'+icon('bubble')+' '+(counts.get(t.id)||0)+'</a></div></div>').join('')||'<div class="emptyBoard">'+icon('bubble')+'<p>'+tx('还没有讨论','No topics yet')+'</p></div>')+'</div>'
 }
 async function thread(id){
  const root=await result(tbl('posts').select('*').eq('id',id).is('parent',null).single())
@@ -197,7 +200,7 @@ async function thread(id){
  markdown(t.body)+'<div class="postFoot">'+postControls(t)+button('reply',icon('bubble')+' '+tx('回复','Reply'),t.id)+
  (owner||t.author===me()?button(t.parent?'deleteReply':'deleteTopic',tx('删除','Delete'),t.id+':'+(t.title_id??''),'push'):'')+'</div></div>'
  }
- return '<div class="thread"><a href="#'+(root.title_id==null?'board':'film/'+root.title_id)+'">'+icon('back')+' '+(root.title_id==null?tx('全部讨论','All discussions'):find(root.title_id).title)+'</a><h1>'+esc(root.subject)+'</h1>'+show(root)+'<h3>'+tx('回复','Replies')+' · '+replies.length+'</h3>'+replies.map(show).join('')+'</div>'
+ return '<div class="thread"><a href="#'+(root.event_id?'event/'+root.event_id:root.title_id==null?'board':'film/'+root.title_id)+'">'+icon('back')+' '+(root.event_id?tx('返回活动','Back to event'):root.title_id==null?tx('全部讨论','All discussions'):find(root.title_id).title)+'</a><h1>'+esc(root.subject)+'</h1>'+show(root)+'<h3>'+tx('回复','Replies')+' · '+replies.length+'</h3>'+replies.map(show).join('')+'</div>'
 }
 function eligible(f){return ['在看','看过'].includes(get(f).status)}
 async function setStatus(f,status){
