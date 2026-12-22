@@ -3,7 +3,7 @@ async function listItems(ids){
  for(let i=0;i<ids.length;i+=50)items.push(...await many(()=>tbl('list_items').select('*').in('list_id',ids.slice(i,i+50)).order('added_at').order('title_id')))
  return items.filter(x=>find(x.title_id))
 }
-const listNav=()=>'<div class="listNav"><a href="#lists">'+tx('片单广场','Discover lists')+'</a><a href="#lists/mine">'+tx('我的片单','My lists')+'</a><a href="#lists/saved">'+tx('收藏的片单','Saved lists')+'</a></div>'
+const listNav=()=>'<div class="listNav">'+[['#lists',tx('发现','Explore')],['#lists/mine',tx('我的片单','My lists')],['#lists/saved',tx('收藏的片单','Saved')]].map(([href,name])=>'<a href="'+href+'"'+(routeHash()===href?' aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'
 async function listsPage(id){
  const privatePage=['mine','saved'].includes(id)
  if(privatePage&&!me())return listNav()+button('login',tx('登录后查看','Sign in'))
@@ -15,12 +15,13 @@ async function listsPage(id){
  })
  const visible=id==='saved'?lists.filter(l=>saved.some(s=>s.list_id===l.id)):lists
  const [items,authors]=await Promise.all([listItems(visible.map(l=>l.id)),people(visible.map(l=>l.owner_id))])
- return '<div class="listPage"><div class="line heading"><h2>'+tx(id==='mine'?'我的片单':id==='saved'?'收藏的片单':'片单广场',id==='mine'?'My lists':id==='saved'?'Saved lists':'Discover lists')+'</h2>'+button('listCreate',icon('add')+' '+tx('创建片单','Create list'),'','primary')+'</div>'+listNav()+
+ return '<div class="listPage"><div class="line heading"><h2>'+tx('片单广场','Film lists')+'</h2>'+button('listCreate',icon('add')+' '+tx('创建片单','Create list'),'','primary')+'</div>'+listNav()+
  '<div class="listGrid">'+(visible.map(l=>{
  const titles=items.filter(i=>i.list_id===l.id).map(i=>find(i.title_id))
  const author=authors.get(l.owner_id)
- return '<article class="listTile"><a href="#lists/'+l.id+'"><div class="listCover">'+(titles.length?titles.slice(0,4).map(f=>art(f,'card')).join(''):icon('shelf'))+'</div><strong>'+esc(l.name)+'</strong></a><small>'+esc(author?.nickname||'')+' · '+titles.length+' '+tx('部作品','titles')+(l.is_public?'':' · '+tx('私人','Private'))+'</small><p>'+esc(l.description)+'</p></article>'
- }).join('')||'<p>'+tx('暂无片单','No lists yet')+'</p>')+'</div></div>'
+ const count=titles.length+' '+tx('部作品',titles.length===1?'title':'titles')
+ return '<article class="listTile"><a href="#lists/'+l.id+'"><div class="listCover">'+(titles.length?titles.slice(0,3).map(f=>art(f,'card')).join(''):icon('shelf'))+'</div></a><div class="listBy"><a href="#profile/'+l.owner_id+'">'+esc(author?.nickname||tx('用户','Member'))+'</a><span>'+count+(l.is_public?'':' · '+tx('私人','Private'))+'</span></div><a href="#lists/'+l.id+'"><strong>'+esc(l.name)+'</strong></a><p>'+esc(l.description)+'</p></article>'
+ }).join('')||'<p class="listBlank">'+(id==='saved'?tx('还没有收藏片单','No saved lists yet.'):tx('暂无片单','No lists yet.'))+'</p>')+'</div></div>'
 }
 async function listDetail(id){
  if(!/^[0-9a-f-]{36}$/i.test(id))return '<p>404</p>'

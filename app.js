@@ -51,7 +51,7 @@ function render(){
 films.forEach(present)
 let [p,id]=routeHash().slice(1).split('/');p=p||'home'
 if(p==='board'&&id){p='film';history.replaceState(null,'','#film/'+encodeURIComponent(id))}
-$('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'+(p==k||p==='event'&&k==='board'?'on':'')+'">'+v+'</a>').join('')
+$('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" class="'+(p==k||p==='event'&&k==='board'?'on':'')+'">'+(en?({home:'Home',library:'Library',rank:'Charts',people:'Creators',lists:'Lists',board:'Forum'}[k]||v):({lists:'片单',board:'讨论',library:'片库'}[k]||v))+'</a>').join('')
 let a=order.map(find).filter(Boolean),f=find(id),html=''
 if(['lists','messages','chat','board','event','thread','profile','members','admin','moderate','submissions'].includes(p))html='<section id="social"></section>'
 else if(catalogState!=='ready'&&p!=='about')html='<section>'+(catalogState==='loading'?tx('正在加载片库','Loading catalog'):tx('片库暂时无法加载','Catalog unavailable')+' <button data-retry="1">'+tx('重试','Retry')+'</button>')+'</section>'

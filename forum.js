@@ -182,7 +182,7 @@ async function board(id,eventId){
  const [accounts]=await Promise.all([people(roots.map(t=>t.author)),loadScores(roots)])
  const counts=new Map()
  items.forEach(x=>counts.set(x.parent,(counts.get(x.parent)||0)+1))
- return hub+'<div class="forum"><div class="line heading"><h2>'+ (eventId?tx('参与文章','Entries'):f?tx('作品讨论','Title discussion'):tx('全部讨论','All discussions'))+'<small>'+roots.length+'</small></h2>'+(eventId?'':button('topic',icon('add')+' '+(f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New global topic')),id||'','primary'))+'</div>'+
+ return hub+'<div class="forum"><div class="line heading"><h2>'+ (eventId?tx('参与文章','Entries'):f?tx('作品讨论','Title discussion'):tx('全部讨论','Discussions'))+'<small>'+roots.length+'</small></h2>'+(eventId?'':button('topic',icon('add')+' '+(f?tx('发起作品讨论','New title topic'):tx('发起全站讨论','New topic')),id||'','primary'))+'</div>'+
  (roots.map(t=>'<div class="topicRow"><div class="byline">'+person(accounts.get(t.author))+stamp(t.created_at)+'</div><a class="subject" href="#thread/'+t.id+'">'+esc(t.subject)+'</a><div class="scope">'+(t.event_id?'<a href="#event/'+t.event_id+'">'+esc(events.find(e=>e.id===t.event_id)?.name||tx('活动','Event'))+'</a>':t.title_id==null?tx('全站','Global'):titleLink(t.title_id))+'</div><div class="activity">'+postControls(t)+'<a class="count" href="#thread/'+t.id+'">'+icon('bubble')+' '+(counts.get(t.id)||0)+'</a></div></div>').join('')||'<div class="emptyBoard">'+icon('bubble')+'<p>'+tx('还没有讨论','No topics yet')+'</p></div>')+'</div>'
 }
 async function thread(id){

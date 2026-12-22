@@ -40,9 +40,12 @@ const footerCN=footer.innerHTML
 function localize(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.documentElement.classList.toggle('light',light)
- document.querySelector('.mine').lastChild.nodeValue=tr('观影记录')
+ const historyLink=document.querySelector('.mine')
+ historyLink.lastChild.nodeValue=historyLink.title=tr('观影记录')
+ historyLink.setAttribute('aria-label',historyLink.title)
  footer.innerHTML=tr(footerCN);footer.querySelector('a').insertAdjacentHTML('afterbegin',icon('open')+' ')
- input.placeholder=tr('搜索作品、创作者')
+ input.title=tr('搜索作品、创作者')
+ input.placeholder=en?'Search':'搜索'
  input.setAttribute('aria-label',en?'Search':'搜索')
  const lang=document.querySelector('#lang'),theme=document.querySelector('#theme')
  lang.textContent=en?'中文':'EN'
