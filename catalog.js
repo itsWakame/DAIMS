@@ -176,8 +176,9 @@ function creatorIndex(items){
 }
 
 function normalLanguages(s){
- const aliases=new Map(Object.entries({english:'英语',chinese:'中文',mandarin:'汉语普通话',普通话:'汉语普通话',portuguese:'葡萄牙语',japanese:'日语',korean:'韩语',french:'法语',german:'德语',spanish:'西班牙语',cantonese:'粤语',silent:'无对白'}))
- return [...new Set(splitTags(s).map(x=>aliases.get(x.toLowerCase())||x))].join('、')
+ const aliases=new Map(Object.entries({english:'英语',chinese:'中文',mandarin:'中文',普通话:'中文',汉语普通话:'中文',汉语:'中文',国语:'中文',粤语:'粤语',广东话:'粤语',廣東話:'粤语',粵語:'粤语',portuguese:'葡萄牙语',japanese:'日语',korean:'韩语',french:'法语',german:'德语',spanish:'西班牙语',cantonese:'粤语',silent:'无对白'}))
+ const regional=/^(?:四川|湖南|陕西|山西|东北|山东|河南|河北|北京|天津|重庆|上海|湖北|武汉|成都|南京|贵州|云南|长沙|西安|江浙|江苏|福建|温州|闽南|潮汕|客家|苏州|杭州|上海本地)(?:方言|话|腔)$/
+ return [...new Set(splitTags(s).map(x=>aliases.get(x.toLowerCase())||(regional.test(x)||/^(?:沪语|吴语|闽南语|客家语|四川方言|Sichuanese|Mandarin Chinese)$/i.test(x)?'中文':x)))].join('、')
 }
 
 // Match explicit unit names only. A hosting platform or a festival is not an author.
@@ -188,7 +189,7 @@ function cmgUnit(name){
 }
 
 const languageEvidence={
- "1044":["汉语普通话、粤语、四川话","https://epaper.tianjinwe.com/tjrb/html/2026-12/22/content_143096_4133542.htm","持械入宋"],
+ "1044":["中文、粤语","https://epaper.tianjinwe.com/tjrb/html/2026-12/22/content_143096_4133542.htm","持械入宋"],
  "0": [
   "英语",
   "https://filmfreeway.com/AFaceOnlyAMotherCouldLove",

@@ -639,5 +639,3 @@ main img[src*="art/heritage-"]{object-fit:contain;background:#151819}
 .filterRow .tabs button{font-size:14px;padding:7px 11px}
 .filterRow .tabs button.active{color:var(--paper);background:var(--ink)}
 @media(max-width:600px){.filterRow{grid-template-columns:1fr;gap:5px}.filterRow .tabs button{padding:7px 9px;font-size:13px}}
-
-.detail .creditUnit{display:block;margin:0 0 8px}
