@@ -38,6 +38,24 @@ function publicLinks(){
  if(!window.publicPaths)return
  for(const a of document.querySelectorAll('a[href^="#"]'))a.href='/'+a.getAttribute('href')
 }
+function libraryFilters(items){
+ const row=(key,label,options)=>{
+  const selected=filter[key]||''
+  return '<div class="filterRow"><strong>'+label+'</strong><div class="tabs">'+['',...options].map(value=>{
+   const active=value===selected
+   return '<button type="button" data-choice="'+key+'" data-option="'+esc(value)+'" aria-pressed="'+active+'" class="'+(active?'active':'')+'">'+(value?esc(value):tx('全部','All'))+'</button>'
+  }).join('')+'</div></div>'
+ }
+ const used=new Set(items.flatMap(x=>splitTags(x.genre)))
+ return '<div class="libraryFilters">'+row('type',tx('形式','Format'),['短片','电影','剧集'])+
+ row('genre',tx('类型','Genre'),[...genres,'其他'].filter(g=>used.has(g)))+
+ row('language',tx('语言','Language'),[...new Set(items.flatMap(x=>splitTags(x.language||'待核实')))])+
+ row('year',tx('年份','Year'),[...new Set(items.map(x=>String(x.year)))].sort().reverse())+'</div>'
+}
+function matchesLibrary(f){
+ return (!filter.type||filter.type===f.type)&&(!filter.genre||splitTags(f.genre).includes(filter.genre))&&
+ (!filter.language||splitTags(f.language||'待核实').includes(filter.language))&&(!filter.year||String(f.year)===filter.year)
+}
 function render(){
  if(window.publicPaths&&!location.hash&&catalogState!=='ready')return
 films.forEach(present)
@@ -56,9 +74,11 @@ else{
 let title=pages[p]||({mine:'观影记录',about:'关于 DAIMS',creator:profile?.name})[p]||'DAIMS',body=''
 if(p=='library'){
 const category={short:[tx('短片','Shorts'),x=>x.type==='短片'],movies:[tx('电影','Movies'),x=>x.type==='电影'],series:[tx('平台剧集','Streaming series'),x=>x.type==='剧集'],bifan:[tx('富川电影节选片','From BIFAN'),x=>x.collection==='BIFAN'],bili:['AI 全民制作人',x=>x.collection==='AI全民制作人'],long:[tx('长片与剧集','Movies and series'),x=>x.type!=='短片']}[id]
-if(Array.isArray(category)){title=category[0];a=a.filter(category[1])}
-body=(window.publicPaths&&!id?'<p><a href="#library/short">'+tx('短片','Shorts')+'</a> · <a href="#library/movies">'+tx('电影','Movies')+'</a> · <a href="#library/series">'+tx('剧集','Series')+'</a></p>':'')+tabs('type',['全部','短片','电影','剧集'])+tabs('genre',['全部题材',...new Set(films.flatMap(x=>splitTags(x.genre)))])+tabs('language',['全部语言',...new Set(films.flatMap(x=>splitTags(x.language))),'待核实'])+tabs('year',['全部年份',...new Set(films.map(x=>String(x.year)).sort().reverse())])
-a=a.filter(x=>[...labels(x),x.original,x.creator,x.language,x.genre,x.collection,x.aliases,JSON.stringify(parts(x)),x.description,english([x.title,x.genre,x.creator,x.description].join(" "))].join(' ').toLowerCase().includes(q.toLowerCase())&&['type','genre','language','year'].every(k=>!filter[k]||filter[k].startsWith('全部')||(['genre','language'].includes(k)?splitTags(x[k]||'待核实').includes(filter[k]):filter[k]==x[k])))
+if(['short','movies','series'].includes(id)){
+ if(filter.type===undefined)filter.type={short:'短片',movies:'电影',series:'剧集'}[id]
+}else if(Array.isArray(category)){title=category[0];a=a.filter(category[1])}
+body=libraryFilters(a)
+a=a.filter(x=>[...labels(x),x.original,x.creator,x.language,x.genre,x.collection,x.aliases,JSON.stringify(parts(x)),x.description,english([x.title,x.genre,x.creator,x.description].join(" "))].join(' ').toLowerCase().includes(q.toLowerCase())&&matchesLibrary(x))
 body+='<p>'+a.length+tx(' 部作品',' titles')+'</p>'+grid(a)
 }else if(p=='mine'){let k=filter.mine;body=tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
 else if(p=='rank'){body=festivalChart(a)}
@@ -75,6 +95,11 @@ localize();publicLinks();controls();mountSocial();loadEpisodes(f)
 main.onclick=e=>{
 let b=e.target.closest('button');if(!b||b.closest('#social')||b.dataset.act)return
 let t=b.dataset,f=find(routeHash().split('/')[1]),draft=$('main textarea')?.value
+if(t.choice){
+ filter[t.choice]=filter[t.choice]===t.option?'':t.option
+ if(t.choice==='type'&&/^#library\/(short|movies|series)$/.test(routeHash()))history.replaceState(null,'',location.protocol==='file:'?'#library':'/#library')
+ render();return
+}
 if(t.retry){loadCatalog();return}
 if(t.ep)return rateEpisode(f,t.ep)
 if(t.group!==undefined){filter.group=Number(t.group);if($('#epBody'))$('#epBody').innerHTML=epContent(f);else $('.guide').outerHTML=episodeGuide(f);return}

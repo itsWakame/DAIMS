@@ -632,3 +632,10 @@ main img[src*="art/heritage-"]{object-fit:contain;background:#151819}
 .tagChoices{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.tagChoices button{padding:5px 9px;font-size:13px}.tagChoices button[aria-pressed=true]{background:var(--accent);color:var(--paper)}dialog label[hidden],.coverPreview[hidden]{display:none!important}.coverPreview{max-width:100%;width:280px;height:155px;object-fit:contain;background:var(--well)}
 
 .credits{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+
+.libraryFilters{border-top:2px solid var(--ink)}
+.filterRow{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.filterRow strong{font-size:14px}.filterRow .tabs{margin:0;gap:4px}
+.filterRow .tabs button{font-size:14px;padding:7px 11px}
+.filterRow .tabs button.active{color:var(--paper);background:var(--ink)}
+@media(max-width:600px){.filterRow{grid-template-columns:1fr;gap:5px}.filterRow .tabs button{padding:7px 9px;font-size:13px}}
