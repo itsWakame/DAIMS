@@ -626,3 +626,5 @@ body>header .mine{flex:none;justify-content:center}
 @media(max-width:390px){#social>.forum>.heading h2,#social>.eventHub>.heading h2{font-size:19px;gap:5px}#social>.forum>.heading h2 small{margin:0;font-size:12px}}
 
 main img[src*="art/hongguo-"]{object-fit:contain!important;background:#191d20}
+
+main img[src*="art/heritage-"]{object-fit:contain;background:#151819}
