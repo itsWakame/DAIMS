@@ -102,6 +102,7 @@ function countText(f){
  if(!groups.length&&f.type!=='剧集')return ''
  if(!groups.length||groups.some(x=>!x[2]))return tx('集数待定','Episodes TBA')
  const n=groups.reduce((n,x)=>n+x[2],0)
+ if(({45:20,67:20,1046:14})[f.id]===n)return tx('已核实至第 '+n+' 集','Verified through episode '+n)
  if(f.type==='电影')return tx(n+' 部',n+' films')
  return tx(([20,32,42].includes(f.id)?'全 ':'已收录 ')+n+' 集',n+(n===1?' episode':' episodes'))
 }
@@ -142,7 +143,7 @@ async function editCatalog(f){
  field('title',tx('原名','Original title'))+field('aliases',tx('别名','Aliases'))+
  '<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(k=>'<option value="'+k+'" '+(k===raw.type?'selected':'')+'>'+tr(k)+'</option>').join('')+'</select></label>'+
  field('year',tx('年份','Year'),'type="number" min="1800" max="2199" required')+
- field('creator',tx('创作者','Creator'),'required')+field('genre',tx('题材','Genre'),'required')+
+ field('creator',tx('创作者','Creator'),'required')+field('genre',tx('题材（顿号分隔）','Genres (comma separated)'),'required')+
  field('runtime',tx('片长','Runtime'))+field('collection',tx('所属合集','Collection'))+field('award',tx('奖项','Award'))+field('credit',tx('封面来源','Cover credit'))+
  field('source',tx('原作者或官方署名页（仅供核对）','Creator or official credits URL (reference only)'),'type="url" required pattern="https://.+"')+field('watchUrl',tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)'),'type="url" pattern="https://.+"')+
  field('img',tx('封面网址或站内路径','Cover URL or local path'),'',raw.img?.startsWith('data:')?'':raw.img)+
@@ -160,7 +161,7 @@ async function editCatalog(f){
  return [cn,eng,Number(total)||Math.max(a,b)||null,cnList,enList,kind,rowKey]
  })
  const {upload,...m}=x
- m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
+ m.genre=splitTags(m.genre).join("、");m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
  originReview(m)
  if(upload.size)m.img=await coverData(upload)
  else if(!m.img&&raw.img?.startsWith('data:'))m.img=raw.img
@@ -195,11 +196,10 @@ function validCover(url){
 async function coverData(file){
  if(file.size>12000000)throw Error(tx('图片不能超过 12 MB','Maximum size 12 MB'))
  const img=await createImageBitmap(file),c=document.createElement('canvas')
- c.width=960;c.height=540
- const scale=Math.max(960/img.width,540/img.height)
- c.getContext('2d').drawImage(img,(960-img.width*scale)/2,(540-img.height*scale)/2,img.width*scale,img.height*scale)
+ const ratio=Math.min(1,1280/img.width,1280/img.height);c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio))
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height)
  img.close()
- return c.toDataURL('image/jpeg',.8)
+ for(let q of [.85,.7,.5,.35]){const data=c.toDataURL('image/jpeg',q);if(data.length<580000)return data}throw Error('Image too large')
 }
 
 
@@ -258,4 +258,44 @@ function rateEpisode(f,ref){
  if(form.isConnected){dialog.close();await loadEpisodes(f)}
  }catch{dialog.querySelector('[role=status]').textContent=tx('评分未保存，请检查观看状态或稍后重试。','Rating failed. Check your watch status or try later.');form.querySelectorAll('button').forEach(b=>b.disabled=!eligible(f)&&b.dataset.n!=='0')}
  }
+}
+
+const splitTags=s=>[...new Set(String(s||'').split(/[,，、;；|/·]+/).map(t=>t.trim()).filter(Boolean))]
+function titleInputs(v={}){
+ return '<label>'+tx('题材标签','Genre tags')+'<input name="genre" required maxlength="180" value="'+esc(v.genre||'')+'" placeholder="'+tx('用逗号分隔，可多选','Separate with commas')+'"></label><div class="tagChoices"></div>'+
+ '<label>'+tx('片长（分:秒）','Runtime (min:sec)')+'<input name="runtime" placeholder="03:25" pattern="[0-9]{1,4}:[0-5][0-9]" value="'+esc(v.runtime||'')+'"></label>'+
+ '<label>'+tx('正片集数','Episodes')+'<input name="episodeCount" type="number" min="1" max="5000" value="'+esc(v.episodeCount||'')+'"></label>'+
+ '<label>'+tx('上传封面（剧集请用首集）','Cover image (episode 1 for series)')+'<input name="coverFile" type="file" accept="image/png,image/jpeg,image/webp"></label><img class="coverPreview" hidden alt="">'
+}
+function bindTitleInputs(form,v={}){
+ const el=form.elements,genre=el.genre,box=form.querySelector('.tagChoices')
+ if(!box)return
+ const sync=()=>{
+ const series=el.type.value==='剧集'
+ for(const f of [el.runtime,el.episodeCount]){
+ f.disabled=f.closest('label').hidden=(f===el.runtime)===series;f.required=!f.disabled
+ }
+ }
+ el.type.onchange=sync;sync()
+ const preview=form.querySelector('.coverPreview')
+ const show=url=>{preview.hidden=!url;if(url)preview.src=url}
+ show(validCover(v.img)?v.img:'')
+ el.coverFile.onchange=async()=>{const file=el.coverFile.files[0];if(file)try{show(await coverData(file))}catch(e){alert(e.message);el.coverFile.value='';show('')}else show(validCover(v.img)?v.img:'')}
+ for(const t of ['剧情','科幻','悬疑','奇幻','古装','历史','武侠','神话','爱情','动画','惊悚','喜剧','动作','冒险']){
+ const b=document.createElement('button');b.type='button';b.textContent=tr(t)
+ b.onclick=()=>{let a=splitTags(genre.value);genre.value=(a.includes(t)?a.filter(x=>x!==t):a.concat(t)).join('、');genre.oninput()}
+ b.dataset.tag=t;box.append(b)
+ }
+ genre.oninput=()=>{for(const b of box.children)b.setAttribute('aria-pressed',splitTags(genre.value).includes(b.dataset.tag))}
+ genre.oninput()
+}
+async function prepareTitle(x,v={}){
+ const file=x.coverFile;delete x.coverFile
+ x.genre=splitTags(x.genre).join('、')
+ if(/^0+:00$/.test(x.runtime))throw Error(tx('片长不能为零','Runtime must be positive'))
+ if(!x.genre)throw Error(tx('请选择题材','Choose a genre'))
+ if(file?.size)x.img=await coverData(file)
+ else if(validCover(v.img))x.img=v.img
+ if(x.type==='剧集'){x.groups=[['第一季','Season 1',Number(x.episodeCount)]];delete x.runtime}
+ else delete x.episodeCount
 }

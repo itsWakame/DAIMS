@@ -73,7 +73,7 @@ async function submissions(manage,state){
  (items.filter(x=>x.status===state).map(x=>{
  const v=x.entry
  return `<article class="submission"><small>${dateOf(x.created_at)}　·　${esc(v.year)}　·　${esc(tr(v.type))}　·　${esc(v.genre)}</small>
- <h3>${esc(v.title)}</h3><div>${esc(v.creator)}</div>
+ <div>${esc(v.runtime||(v.type==='剧集'&&Array.isArray(v.groups)&&v.groups.every(Array.isArray)?countText(v):''))}</div>${validCover(v.img)?'<img class="coverPreview" src="'+esc(v.img)+'">':''}<h3>${esc(v.title)}</h3><div>${esc(v.creator)}</div>
  <p>${esc(v.description)}</p><p>AI　${esc(v.ai)}</p>
  <p class="sourceText">${tx('投稿来源','Submitted source')}　${esc(v.url)}</p>
  ${manage?'<small>'+esc(x.email)+'</small>':''}
@@ -88,12 +88,13 @@ function decide(k,id){
  await result(rpc('decide',{sid:id,decision:'declined',revised:null,reason:x.body.trim()}))
  })
  const field=(key,label,attrs='')=>fieldSocial(key,label,'value="'+esc(v[key])+'" '+attrs)
- sheet(tx('编辑并收录','Edit & publish'),field('title',tx('原名','Original title'))+field('zh',tx('中文名','Chinese title'))+field('englishTitle',tx('英文名','English title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+field('genre',tx('题材','Genre'))+field('url',tx('原作者发布页（仅供核对）','Original source (reference only)'),'type="url" pattern="https://.+"')+'<label>'+tx('中文简介','Chinese synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label><label>'+tx('英文简介','English synopsis')+'<textarea required name="en"></textarea></label><label>'+tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)')+'<input type="url" name="watchUrl" value="'+esc(videoPage(v.url))+'"></label>'+sourceCheck(),async x=>{
+ const reviewForm=sheet(tx('编辑并收录','Edit & publish'),field('title',tx('原名','Original title'))+field('zh',tx('中文名','Chinese title'))+field('englishTitle',tx('英文名','English title'))+'<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(t=>'<option value="'+t+'" '+(v.type===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label>'+field('creator',tx('创作者','Creator'))+field('year',tx('年份','Year'),'type="number" min="1900" max="2100"')+titleInputs(v)+field('url',tx('原作者发布页（仅供核对）','Original source (reference only)'),'type="url" pattern="https://.+"')+'<label>'+tx('中文简介','Chinese synopsis')+'<textarea required name="description">'+esc(v.description)+'</textarea></label><label>'+tx('英文简介','English synopsis')+'<textarea required name="en"></textarea></label><label>'+tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)')+'<input type="url" name="watchUrl" value="'+esc(videoPage(v.url))+'"></label>'+sourceCheck(),async x=>{
  const {url,...entry}=x
+ await prepareTitle(entry,v)
  entry.source=url;originReview(entry)
  await result(rpc('decide',{sid:id,decision:'accepted',reason:'',revised:{...entry,year:Number(x.year)}}))
  await loadCatalog()
  location.hash='moderate/accepted'
  })
+ bindTitleInputs(reviewForm,v)
 }
-

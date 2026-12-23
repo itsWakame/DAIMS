@@ -58,7 +58,7 @@ function panel(mode){
  else if(submit)html=`<h2>${tx('投稿条目','Submit a title')}</h2><form>
  ${field('title',tx('作品名称','Title'))}
  <label>${tx('作品类型','Format')}<select name="type">${['短片','电影','剧集'].map(k=>'<option value="'+k+'">'+tr(k)+'</option>').join('')}</select></label>
- ${field('genre',tx('题材','Genre'))}
+ ${titleInputs()}
  ${field('creator',tx('创作者或团队','Creator or studio'))}
  ${field('year',tx('年份','Year'),'number',4,'min="1900" max="2100"')}
  ${field('url',tx('原作者发布页（剧集请填第一集）','Original creator’s post (episode 1 for series)'),'url',700,'pattern="https://.+" placeholder="https://"')}
@@ -82,6 +82,7 @@ function panel(mode){
  }
  if(!submit)$('#switch').onclick=()=>panel(signup?'login':'signup')
  const form=dialog.querySelector('form'),msg=dialog.querySelector('[role=status]')
+ if(submit)bindTitleInputs(form)
  editTools(form)
  form.onsubmit=async e=>{
  e.preventDefault()
@@ -91,6 +92,7 @@ function panel(mode){
  try{
  if(!api)throw Error('Offline')
  if(submit){
+ await prepareTitle(item)
  const {data,error}=await api.rpc('daims_submit',{item})
  if(error)throw error
  form.hidden=true
