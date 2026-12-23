@@ -28,8 +28,9 @@ On a distant planet, farming robots carry humanity’s hopes for survival. Tom P
 films.forEach(f=>{if(summaries[f.id])dictionary[f.description]=summaries[f.id]})
 Object.assign(dictionary,{'武侠':'Martial arts','AI 全民制作人':'Bilibili AI Creators'});for(const f of films)if(f.en)dictionary[f.description]=f.en
 dictionary['从第一集看']='Start at episode 1';dictionary['番外']='Special';dictionary['本期选片']='In focus';dictionary['动作']='Action';Object.assign(dictionary,{'一等奖':'First Prize','Grand Prix':'Grand Prix','评论':'Reviews','评分':'Rating'});dictionary['讨论区']='Discuss';dictionary['DAIMS 是一个全球 AI 影像文化社区。发现世界各地的 AI 电影、短片和剧集，记录观影、评分和评论，参与讨论，与创作者及影像爱好者交流。']='DAIMS is a global community for AI screen culture. Discover AI films, shorts and series from around the world, log your viewing, rate and review titles, join discussions, and connect with creators and fellow film enthusiasts.'
-Object.assign(dictionary,{'片单广场':'Discover lists','电影节':'Festivals'})
+Object.assign(dictionary,{'历史':'History','央视网（发布）':'CCTV.com (publisher)','苔米、乌米、糯米、丽米':'Taimi, Wumi, Nuomi & Limi','片单广场':'Discover lists','电影节':'Festivals'})
 const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
+Object.assign(dictionary,{非遗:'Heritage',民俗:'Folklore',戏曲:'Opera',古装:'Period',建筑:'Architecture',亲情:'Family',自然:'Nature',人文:'Culture',历史:'History'})
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g')
 const english=s=>s.replace(pattern,k=>dictionary[k]).replace('1 titles ·','1 title ·')
 let en=false,light=true
