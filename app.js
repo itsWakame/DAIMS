@@ -38,6 +38,7 @@ function publicLinks(){
  if(!window.publicPaths)return
  for(const a of document.querySelectorAll('a[href^="#"]')){
  let path=a.getAttribute('href').slice(1)
+ if(path==='library'||path.startsWith('library/')){a.href='/#'+path;continue}
  if(path==='home')path=''
  if(path.startsWith('creator/')){
  const f=find(path.split('/')[1])
@@ -63,7 +64,7 @@ let title=pages[p]||({mine:'观影记录',about:'关于 DAIMS',creator:f?.creato
 if(p=='library'){
 const category={short:[tx('短片','Shorts'),x=>x.type==='短片'],movies:[tx('电影','Movies'),x=>x.type==='电影'],series:[tx('平台剧集','Streaming series'),x=>x.type==='剧集'],bifan:[tx('富川电影节选片','From BIFAN'),x=>x.collection==='BIFAN'],bili:['AI 全民制作人',x=>x.collection==='AI全民制作人'],long:[tx('长片与剧集','Movies and series'),x=>x.type!=='短片']}[id]
 if(Array.isArray(category)){title=category[0];a=a.filter(category[1])}
-body=(window.publicPaths&&!id?'<p><a href="/library/short/">'+tx('短片','Shorts')+'</a> · <a href="/library/movies/">'+tx('电影','Movies')+'</a> · <a href="/library/series/">'+tx('剧集','Series')+'</a></p>':'')+tabs('type',['全部','短片','电影','剧集'])+tabs('genre',['全部题材',...new Set(films.map(x=>x.genre))])+tabs('year',['全部年份',...new Set(films.map(x=>String(x.year)).sort().reverse())])
+body=(window.publicPaths&&!id?'<p><a href="#library/short">'+tx('短片','Shorts')+'</a> · <a href="#library/movies">'+tx('电影','Movies')+'</a> · <a href="#library/series">'+tx('剧集','Series')+'</a></p>':'')+tabs('type',['全部','短片','电影','剧集'])+tabs('genre',['全部题材',...new Set(films.map(x=>x.genre))])+tabs('year',['全部年份',...new Set(films.map(x=>String(x.year)).sort().reverse())])
 a=a.filter(x=>[...labels(x),x.original,x.creator,x.genre,x.collection,x.aliases,JSON.stringify(parts(x)),x.description,english([x.title,x.genre,x.creator,x.description].join(" "))].join(' ').toLowerCase().includes(q.toLowerCase())&&['type','genre','year'].every(k=>!filter[k]||filter[k].startsWith('全部')||filter[k]==x[k]))
 body+='<p>'+a.length+tx(' 部作品',' titles')+'</p>'+grid(a)
 }else if(p=='mine'){let k=filter.mine;body=tabs('mine',['全部记录','想看','在看','看过','已评分'])+grid(a.filter(x=>{let d=get(x);return k=='已评分'?d.score:!k||k=='全部记录'?d.score||d.status:d.status==k}))}
