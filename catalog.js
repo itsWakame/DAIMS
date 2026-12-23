@@ -138,12 +138,21 @@ function creditNames(value){
 function catalogInfo(f,m){
  const raw=f.id===40&&!m.edited&&m.creator==='铃雨云AIGC'?'铃雨云AIGC × 云层 YunCeng':m.creator
  const names=creditNames(raw).map(n=>({__proto__:null,'江苏总站':'中央广播电视总台江苏总站','中央广播电视台CGTN':'CGTN','Odair FALECO':'Odair Faléco','Dave CLARK':'Dave Clark'}[n]||n))
- f.credits=names.map(esc)
- f.creator=f.credits.join('、')||esc(raw)
+ f.units=creditNames(raw).filter(cmgUnit).map(esc)
+ f.credits=names.map(n=>cmgUnit(n)?cmgName:esc(n))
+ f.publisher=raw==='央视网（发布）'?cmgName:''
+
+ f.creator=[...new Set(f.credits)].join('、')||esc(raw)
  f.genre=genreList(m.genre)
  if(f.genre==='其他'&&[1039,1040].includes(f.id))f.genre='艺术'
  f.aliases+=' '+esc(m.genre)+' '+esc(raw)
- f.language=esc(normalLanguages(m.language||({21:'英语',98:'葡萄牙语',105:'中文'}[f.id]||'')))
+ if(f.units.length||f.publisher)f.aliases+=' 央视 总台 CGTN CCTV CGTV CMG China Media Group '+cmgName
+ const known=languageEvidence[f.id]
+ const match=known&&known[2]===m.title
+ const spoken=normalLanguages(m.language)||(match?known[0]:'')
+ f.language=esc(spoken)
+ f.languageSource=match&&spoken===known[0]?known[1]:''
+
  if(f.id===1005&&m.img==='https://i.ytimg.com/vi/5NEz8M5t8zA/hqdefault.jpg')f.img='art/verified-1005.jpg'
  return f
 }
@@ -156,14 +165,138 @@ function creatorIndex(items){
  const id=String(f.id)+(i?'-'+i:'')
  if(!byName.has(key))byName.set(key,{name,id,works:[]})
  const person=byName.get(key)
+ if(name===cmgName&&f.id===105)person.id=id
  byId.set(id,person)
  if(!person.works.includes(f)){person.works.push(f);f.authors.push(person)}
  })
  }
+ const cmg=byName.get(cmgName)
+ if(cmg)cmg.published=items.filter(x=>x.publisher===cmgName)
  return {byName,byId}
 }
 
 function normalLanguages(s){
  const aliases=new Map(Object.entries({english:'英语',chinese:'中文',mandarin:'汉语普通话',普通话:'汉语普通话',portuguese:'葡萄牙语',japanese:'日语',korean:'韩语',french:'法语',german:'德语',spanish:'西班牙语',cantonese:'粤语',silent:'无对白'}))
  return [...new Set(splitTags(s).map(x=>aliases.get(x.toLowerCase())||x))].join('、')
+}
+
+// Match explicit unit names only. A hosting platform or a festival is not an author.
+const cmgName='中央广播电视总台'
+const cmgUnits=new Set([cmgName,'中央广播电视台','中国中央电视台','中央电视台','央视','央视频','央视网','央视国际网络有限公司','中国国际电视台','中国环球电视网','中央广播电视总台视听新媒体中心','中央广播电视总台江苏总站','江苏总站','中央广播电视台CGTN','中央广播电视总台CGTN','CGTN新媒体部','CGTN','CGTV','CCTV','CMG','CHINA MEDIA GROUP','CHINA CENTRAL TELEVISION','CHINA GLOBAL TELEVISION NETWORK'])
+function cmgUnit(name){
+ return cmgUnits.has(name.normalize('NFKC').trim().toUpperCase().replace(/\s+/g,' '))
+}
+
+const languageEvidence={
+ "1044":["汉语普通话、粤语、四川话","https://epaper.tianjinwe.com/tjrb/html/2026-12/22/content_143096_4133542.htm","持械入宋"],
+ "0": [
+  "英语",
+  "https://filmfreeway.com/AFaceOnlyAMotherCouldLove",
+  "A Face Only A Mother Could Love"
+ ],
+ "1": [
+  "无对白",
+  "https://vurchel.com/v/51953/the-well-dorian-daniel",
+  "THE WELL"
+ ],
+ "2": [
+  "无对白",
+  "https://vurchel.com/v/51955/where-knights-fall-mathery",
+  "Where Knights Fall"
+ ],
+ "5": [
+  "英语",
+  "https://vurchel.com/v/51944/little-mes-lucas-levitan-fabian-jimenez",
+  "Little Mes"
+ ],
+ "8": [
+  "无对白",
+  "https://vurchel.com/v/51957/divine-retribution-minju-choi",
+  "살(煞) - Divine Retribution"
+ ],
+ "21": [
+  "英语",
+  "https://www.youtube.com/watch?v=80R_aGJMR3A",
+  "Where the Robots Grow"
+ ],
+ "50": [
+  "英语",
+  "https://vurchel.com/v/27613/get-me-out-daniel-antebi",
+  "Get Me Out / 囚われて"
+ ],
+ "51": [
+  "无对白",
+  "https://vurchel.com/v/27596/pounamu-samuel-schrag",
+  "Pounamu"
+ ],
+ "53": [
+  "英语",
+  "https://vurchel.com/v/27627/where-do-grandmas-go-when-they-get-lost-leo-cannone",
+  "Where Do Grandmas Go When They Get Lost?"
+ ],
+ "55": [
+  "西班牙语",
+  "https://vurchel.com/v/27622/animitas-emeric-leprince",
+  "Animitas"
+ ],
+ "56": [
+  "无对白",
+  "https://lbbonline.com/news/animate-starting-on-organic-elements-with-johnnie-semerad",
+  "A Tree Once Grew Here"
+ ],
+ "57": [
+  "英语",
+  "https://vurchel.com/v/27625/dear-mom-johans-saldana-guadalupe-katie-luo",
+  "Dear Mom"
+ ],
+ "59": [
+  "无对白",
+  "https://vurchel.com/v/27601/separation-rufus-dye-montefiore-luke-dye-montefiore-alice-boyd",
+  "Separation"
+ ],
+ "73": [
+  "英语",
+  "https://filmfreeway.com/Generation227",
+  "Generation"
+ ],
+ "77": [
+  "无对白",
+  "https://www.premiersplans.org/en/film/plstc",
+  "PLSTC"
+ ],
+ "98": [
+  "葡萄牙语",
+  "https://filmfreeway.com/SinucadeBicoCornered",
+  "Cornered"
+ ],
+ "99": [
+  "英语",
+  "https://letterboxd.com/film/a-dollar-story/",
+  "A Dollar Story"
+ ],
+ "103": [
+  "英语",
+  "https://www.filmfestbremen.com/en/movies/the-eggregores-theory/",
+  "The Eggregores' Theory"
+ ],
+ "105": [
+  "中文",
+  "https://www.cctv.com/2024/03/10/ARTI3yIlJQqtk0E4TZBcxpJm240310.shtml",
+  "千秋诗颂"
+ ],
+ "129": [
+  "无对白",
+  "https://vurchel.com/v/26432/kiss-crash-adam-cole",
+  "Kiss/Crash"
+ ],
+ "132": [
+  "韩语",
+  "https://koreafilmfest.com/en/film/one-more-pumpkin/",
+  "One More Pumpkin"
+ ],
+ "1003": [
+  "英语",
+  "https://filmfreeway.com/ClothesofDeception",
+  "Clothes of Deception"
+ ]
 }

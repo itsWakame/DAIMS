@@ -28,7 +28,7 @@ do {
  total-=rows.length
 }while(total>0)
 if(!films.length)throw Error('Empty catalog, retaining previous deployment')
-const creators=creatorIndex(films).byName
+const directory=creatorIndex(films),creators=directory.byName
 const categories=[
  ['short','短片',f=>f.type==='短片'],['movies','电影',f=>f.type==='电影'],
  ['series','剧集',f=>f.type==='剧集'],['long','长片与剧集',f=>f.type!=='短片'],
@@ -64,8 +64,13 @@ page('rank','影视榜单','<p>按观众评分查看短片、电影和剧集榜�
 page('about','关于 DAIMS','<p>DAIMS 是一个全球 AI 影像文化社区。发现世界各地的 AI 电影、短片和剧集，记录观影、评分和评论，参与讨论，与创作者及影像爱好者交流。</p>','DAIMS 是一个全球 AI 影像文化社区，汇聚全球 AI 电影、短片和剧集，提供作品发现、评分、评论、讨论与创作者交流。')
 page('people','创作者','<ul>'+[...creators.values()].map(({name,id})=>'<li>'+link('creator/'+id,name)+'</li>').join('')+'</ul>')
 for(const {name,id,works:list} of creators.values())page('creator/'+id,name,cards(list),name+' 的影视作品，包括 '+list.slice(0,4).map(f=>f.title).join('、')+'。')
+for(const [alias,person] of directory.byId){
+ if(alias===person.id)continue
+ const dest='/creator/'+person.id+'/'
+ write('creator/'+alias+'/index.html','<!doctype html><meta charset="utf-8"><link rel="canonical" href="'+site+dest.slice(1)+'"><meta http-equiv="refresh" content="0;url='+dest+'"><a href="'+dest+'">'+person.name+'</a>')
+}
 for(const f of films)page('film/'+f.id,f.title+' ('+f.year+')',
- '<p>'+f.type+' · '+f.genre+' · '+(f.authors.map(x=>link('creator/'+x.id,x.name)).join('、')||f.creator)+'</p><p>'+f.description+'</p>',f.description)
+ '<p>'+f.type+' · '+f.genre+(f.language?' · '+f.language:'')+' · '+(f.authors.map(x=>link('creator/'+x.id,x.name)).join('、')||f.creator)+'</p><p>'+f.description+'</p>',f.description)
 write('public-paths.js','window.publicPaths=new Set('+JSON.stringify(urls.map(url=>url.slice(site.length).replace(/\/$/,'')))+');')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\n'+['admin','login','register','profile','mine','members','messages','chat','moderate','submissions','verify','board','thread'].map(p=>'Disallow: /'+p+'/').join('\n')+'\n\nSitemap: '+site+'sitemap.xml\n')
