@@ -72,7 +72,7 @@ async function submissions(manage,state){
  return '<div class="line heading"><h2>'+ (manage?tx('管理投稿','Review submissions'):tx('我的投稿','My submissions'))+'</h2>'+ (manage?'<a href="#admin">'+icon('open')+' '+tx('管理作品','Catalog')+ '</a>':button('submit',icon('add')+tx(' 投稿',' Submit'),'','primary'))+'</div><div class="states">'+Object.entries(labels).map(([k,v])=>'<a class="'+(k===state?'current':'')+'" href="#'+page+'/'+k+'">'+v+' '+items.filter(i=>i.status===k).length+'</a>').join('')+'</div>'+
  (items.filter(x=>x.status===state).map(x=>{
  const v=x.entry
- return `<article class="submission"><small>${dateOf(x.created_at)}　·　${esc(v.year)}　·　${esc(tr(v.type))}　·　${esc(v.genre)}</small>
+ return `<article class="submission"><small>${dateOf(x.created_at)}　·　${esc(v.year)}　·　${esc(tr(v.type))}　·　${esc(v.genre)} · ${esc(v.language||tx("语言待核实","Language unverified"))}</small>
  <div>${esc(v.runtime||(v.type==='剧集'&&Array.isArray(v.groups)&&v.groups.every(Array.isArray)?countText(v):''))}</div>${validCover(v.img)?'<img class="coverPreview" src="'+esc(v.img)+'">':''}<h3>${esc(v.title)}</h3><div>${esc(v.creator)}</div>
  <p>${esc(v.description)}</p><p>AI　${esc(v.ai)}</p>
  <p class="sourceText">${tx('投稿来源','Submitted source')}　${esc(v.url)}</p>

@@ -136,6 +136,7 @@ async function editCatalog(f){
  if(f.id===40)raw.creator=unescapeText(f.creator)
  for(const k of ['img','source','watchUrl','description','aliases'])raw[k]=unescapeText(k==='description'?f.baseDescription:f[k])
  }
+ if(f){raw.genre=f.genre;raw.language=f.language;raw.aliases=[...new Set([record.metadata.aliases,record.metadata.genre!==f.genre?record.metadata.genre:null].filter(Boolean))].join(" ")}
  const names=f?labels(f).map(unescapeText):['','']
  const field=(key,name,attrs='',value=raw[key]??'')=>'<label>'+name+'<input name="'+key+'" value="'+esc(value)+'" '+attrs+'></label>'
  const desc=(key,name,v)=>'<label class="full">'+name+'<textarea required name="'+key+'">'+esc(v)+'</textarea></label>'
@@ -143,7 +144,7 @@ async function editCatalog(f){
  field('title',tx('原名','Original title'))+field('aliases',tx('别名','Aliases'))+
  '<label>'+tx('作品类型','Format')+'<select name="type">'+['短片','电影','剧集'].map(k=>'<option value="'+k+'" '+(k===raw.type?'selected':'')+'>'+tr(k)+'</option>').join('')+'</select></label>'+
  field('year',tx('年份','Year'),'type="number" min="1800" max="2199" required')+
- field('creator',tx('创作者','Creator'),'required')+field('genre',tx('题材（顿号分隔）','Genres (comma separated)'),'required')+
+ field('creator',tx('创作者（多人用顿号分隔）','Creators (separate with semicolons)'),'required')+field('language',tx('原声语言','Original language'),' ',raw.language||f?.language||'')+field('genre',tx('题材（顿号分隔）','Genres (comma separated)'),'required')+
  field('runtime',tx('片长','Runtime'))+field('collection',tx('所属合集','Collection'))+field('award',tx('奖项','Award'))+field('credit',tx('封面来源','Cover credit'))+
  field('source',tx('原作者或官方署名页（仅供核对）','Creator or official credits URL (reference only)'),'type="url" required pattern="https://.+"')+field('watchUrl',tx('B 站 / YouTube 正片（剧集第一集，可留空）','Bilibili / YouTube video (episode 1, optional)'),'type="url" pattern="https://.+"')+
  field('img',tx('封面网址或站内路径','Cover URL or local path'),'',raw.img?.startsWith('data:')?'':raw.img)+
@@ -161,7 +162,7 @@ async function editCatalog(f){
  return [cn,eng,Number(total)||Math.max(a,b)||null,cnList,enList,kind,rowKey]
  })
  const {upload,...m}=x
- m.genre=splitTags(m.genre).join("、");m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
+ m.genre=checkedGenres(m.genre);m.language=normalLanguages(m.language);m.year=Number(m.year);m.title=m.title.trim()||m.zh;m.groups=groups;m.edited=true
  originReview(m)
  if(upload.size)m.img=await coverData(upload)
  else if(!m.img&&raw.img?.startsWith('data:'))m.img=raw.img
@@ -262,7 +263,7 @@ function rateEpisode(f,ref){
 
 const splitTags=s=>[...new Set(String(s||'').split(/[,，、;；|/·]+/).map(t=>t.trim()).filter(Boolean))]
 function titleInputs(v={}){
- return '<label>'+tx('题材标签','Genre tags')+'<input name="genre" required maxlength="180" value="'+esc(v.genre||'')+'" placeholder="'+tx('用逗号分隔，可多选','Separate with commas')+'"></label><div class="tagChoices"></div>'+
+ return '<label>'+tx('原声语言（用顿号分隔）','Original languages (comma separated)')+'<input name="language" maxlength="100" value="'+esc(v.language||'')+'"></label><label>'+tx('类型（最多三项）','Genres (up to 3)')+'<input name="genre" required maxlength="180" value="'+esc(v.genre||'')+'" placeholder="'+tx('用逗号分隔，可多选','Separate with commas')+'"></label><div class="tagChoices"></div>'+
  '<label>'+tx('片长（分:秒）','Runtime (min:sec)')+'<input name="runtime" placeholder="03:25" pattern="[0-9]{1,4}:[0-5][0-9]" value="'+esc(v.runtime||'')+'"></label>'+
  '<label>'+tx('正片集数','Episodes')+'<input name="episodeCount" type="number" min="1" max="5000" value="'+esc(v.episodeCount||'')+'"></label>'+
  '<label>'+tx('上传封面（剧集请用首集）','Cover image (episode 1 for series)')+'<input name="coverFile" type="file" accept="image/png,image/jpeg,image/webp"></label><img class="coverPreview" hidden alt="">'
@@ -281,9 +282,9 @@ function bindTitleInputs(form,v={}){
  const show=url=>{preview.hidden=!url;if(url)preview.src=url}
  show(validCover(v.img)?v.img:'')
  el.coverFile.onchange=async()=>{const file=el.coverFile.files[0];if(file)try{show(await coverData(file))}catch(e){alert(e.message);el.coverFile.value='';show('')}else show(validCover(v.img)?v.img:'')}
- for(const t of ['剧情','科幻','悬疑','奇幻','古装','历史','武侠','神话','爱情','动画','惊悚','喜剧','动作','冒险']){
+ for(const t of genres){
  const b=document.createElement('button');b.type='button';b.textContent=tr(t)
- b.onclick=()=>{let a=splitTags(genre.value);genre.value=(a.includes(t)?a.filter(x=>x!==t):a.concat(t)).join('、');genre.oninput()}
+ b.onclick=()=>{let a=splitTags(genre.value);if(a.length>=3&&!a.includes(t)){alert(tx('最多选择三项','Select up to three genres'));return}genre.value=(a.includes(t)?a.filter(x=>x!==t):a.concat(t)).join('、');genre.oninput()}
  b.dataset.tag=t;box.append(b)
  }
  genre.oninput=()=>{for(const b of box.children)b.setAttribute('aria-pressed',splitTags(genre.value).includes(b.dataset.tag))}
@@ -291,11 +292,17 @@ function bindTitleInputs(form,v={}){
 }
 async function prepareTitle(x,v={}){
  const file=x.coverFile;delete x.coverFile
- x.genre=splitTags(x.genre).join('、')
+ x.genre=checkedGenres(x.genre);x.language=normalLanguages(x.language)
  if(/^0+:00$/.test(x.runtime))throw Error(tx('片长不能为零','Runtime must be positive'))
- if(!x.genre)throw Error(tx('请选择题材','Choose a genre'))
+ if(x.genre==='其他')throw Error(tx('请选择题材','Choose a genre'))
  if(file?.size)x.img=await coverData(file)
  else if(validCover(v.img))x.img=v.img
  if(x.type==='剧集'){x.groups=[['第一季','Season 1',Number(x.episodeCount)]];delete x.runtime}
  else delete x.episodeCount
+}
+
+function checkedGenres(s){
+ const tags=splitTags(s).map(t=>genres.find(g=>g===t||tr(g).toLowerCase()===t.toLowerCase()))
+ if(tags.length>3||!tags.length||tags.some(t=>!t))throw Error(tx('请从类型中选择一至三项','Select one to three listed genres'))
+ return [...new Set(tags)].join('、')
 }

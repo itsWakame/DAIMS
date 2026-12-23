@@ -75,7 +75,7 @@ function readTitle({id,metadata:m}) {
     if(id===40)f.creator='铃雨云AIGC × 云层 YunCeng'
     if(id===71)f.aliases='我的地狱'
   }
-  return f
+  return catalogInfo(f,m)
 }
 let catalogRequest=0
 async function loadCatalog(){
@@ -121,4 +121,49 @@ async function loadCatalog(){
     console.warn('DAIMS: catalog unavailable',error.message)
     render()
   }
+}
+
+// Shared by the browser and the static page builder. Keep original credits for provenance.
+const genres='剧情 喜剧 动作 爱情 科幻 动画 悬疑 惊悚 恐怖 犯罪 纪录片 音乐 家庭 儿童 历史 战争 奇幻 冒险 武侠 古装 戏曲 实验 艺术'.split(' ')
+function genreList(value){
+ const values=String(value).split(/[,，、;；|/·]+/).map(t=>t.trim()).map(t=>({亲情:'家庭',神话:'奇幻',成长:'剧情',工艺:'艺术',非遗:'艺术',建筑:'艺术',民俗:'艺术'}[t]||t))
+ return [...new Set(values.filter(t=>genres.includes(t)))].slice(0,3).join('、')||'其他'
+}
+function creditNames(value){
+ const raw=String(value).trim()
+ if(raw==='央视网（发布）')return []
+
+ return [...new Set(raw.replaceAll("Dorian & Daniel","Dorian ＆ Daniel").split(/\s*(?:、|，|;|；|×|\n|\|)\s*|,\s+|\s+(?:&|and|\/)\s+/).map(v=>v.trim().replaceAll('Dorian ＆ Daniel','Dorian & Daniel').replace(/（(?:AI视频制作|策划)）$/,'')).filter(Boolean))]
+}
+function catalogInfo(f,m){
+ const raw=f.id===40&&!m.edited&&m.creator==='铃雨云AIGC'?'铃雨云AIGC × 云层 YunCeng':m.creator
+ const names=creditNames(raw).map(n=>({__proto__:null,'江苏总站':'中央广播电视总台江苏总站','中央广播电视台CGTN':'CGTN','Odair FALECO':'Odair Faléco','Dave CLARK':'Dave Clark'}[n]||n))
+ f.credits=names.map(esc)
+ f.creator=f.credits.join('、')||esc(raw)
+ f.genre=genreList(m.genre)
+ if(f.genre==='其他'&&[1039,1040].includes(f.id))f.genre='艺术'
+ f.aliases+=' '+esc(m.genre)+' '+esc(raw)
+ f.language=esc(normalLanguages(m.language||({21:'英语',98:'葡萄牙语',105:'中文'}[f.id]||'')))
+ if(f.id===1005&&m.img==='https://i.ytimg.com/vi/5NEz8M5t8zA/hqdefault.jpg')f.img='art/verified-1005.jpg'
+ return f
+}
+function creatorIndex(items){
+ const byName=new Map(),byId=new Map()
+ for(const f of [...items].sort((a,b)=>a.id-b.id)){
+ f.authors=[]
+ f.credits.forEach((name,i)=>{
+ const key=name.normalize('NFC').replace(/\s+/g,' ').toLowerCase()
+ const id=String(f.id)+(i?'-'+i:'')
+ if(!byName.has(key))byName.set(key,{name,id,works:[]})
+ const person=byName.get(key)
+ byId.set(id,person)
+ if(!person.works.includes(f)){person.works.push(f);f.authors.push(person)}
+ })
+ }
+ return {byName,byId}
+}
+
+function normalLanguages(s){
+ const aliases=new Map(Object.entries({english:'英语',chinese:'中文',mandarin:'汉语普通话',普通话:'汉语普通话',portuguese:'葡萄牙语',japanese:'日语',korean:'韩语',french:'法语',german:'德语',spanish:'西班牙语',cantonese:'粤语',silent:'无对白'}))
+ return [...new Set(splitTags(s).map(x=>aliases.get(x.toLowerCase())||x))].join('、')
 }

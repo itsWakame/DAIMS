@@ -630,3 +630,5 @@ main img[src*="art/hongguo-"]{object-fit:contain!important;background:#191d20}
 main img[src*="art/heritage-"]{object-fit:contain;background:#151819}
 
 .tagChoices{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.tagChoices button{padding:5px 9px;font-size:13px}.tagChoices button[aria-pressed=true]{background:var(--accent);color:var(--paper)}dialog label[hidden],.coverPreview[hidden]{display:none!important}.coverPreview{max-width:100%;width:280px;height:155px;object-fit:contain;background:var(--well)}
+
+.credits{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}

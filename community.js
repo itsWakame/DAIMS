@@ -59,7 +59,7 @@ function panel(mode){
  ${field('title',tx('作品名称','Title'))}
  <label>${tx('作品类型','Format')}<select name="type">${['短片','电影','剧集'].map(k=>'<option value="'+k+'">'+tr(k)+'</option>').join('')}</select></label>
  ${titleInputs()}
- ${field('creator',tx('创作者或团队','Creator or studio'))}
+ ${field('creator',tx('创作者或团队（多人用顿号分隔）','Creators (separate with semicolons)'))}
  ${field('year',tx('年份','Year'),'number',4,'min="1900" max="2100"')}
  ${field('url',tx('原作者发布页（剧集请填第一集）','Original creator’s post (episode 1 for series)'),'url',700,'pattern="https://.+" placeholder="https://"')}
  ${field('ai',tx('AI 参与制作的环节','How was AI used?'),'text',350)}
